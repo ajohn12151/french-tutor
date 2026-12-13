@@ -1,0 +1,62 @@
+import { coreMastery } from "./srs";
+import { getProfile, totalImmersionMinutes } from "./store";
+
+/**
+ * Whether speaking practice (Talk) is unlocked yet.
+ *
+ * Per the comprehension-before-production method this app follows: you never
+ * speak above what you understand. Mastering the frequency-core deck is the
+ * in-app proxy for "understood hours" of vocabulary; the immersion log is the
+ * proxy for understood hours of connected speech. Both are required, except
+ * when Placement already shows real comprehension (a language you didn't
+ * start from zero) — same rule for everyone, just a different starting point.
+ */
+
+export const GATE_CONFIG = {
+  /** Fraction of the frequency-core deck that must be at FSRS State.Review. */
+  coreFractionRequired: 0.8,
+  /** Minutes of self-logged external immersion required. */
+  minImmersionMinutes: 20 * 60,
+};
+
+export interface GateStatus {
+  unlocked: boolean;
+  reason: "placement_credit" | "threshold_met" | "locked";
+  coreMastered: number;
+  coreTotal: number;
+  immersionMinutes: number;
+  requiredImmersionMinutes: number;
+}
+
+export function talkGate(lang: string): GateStatus {
+  const profile = getProfile();
+  const { mastered, total } = coreMastery(lang);
+  const immersionMinutes = totalImmersionMinutes(lang);
+
+  // Placement measured real comprehension already — a language you didn't
+  // start from zero clears the gate immediately, same as everyone else would
+  // once their numbers catch up.
+  if (profile.placed_at && profile.cefr_level !== "A0") {
+    return {
+      unlocked: true,
+      reason: "placement_credit",
+      coreMastered: mastered,
+      coreTotal: total,
+      immersionMinutes,
+      requiredImmersionMinutes: GATE_CONFIG.minImmersionMinutes,
+    };
+  }
+
+  const coreOk = total > 0 && mastered / total >= GATE_CONFIG.coreFractionRequired;
+  const immersionOk = immersionMinutes >= GATE_CONFIG.minImmersionMinutes;
+  const unlocked = coreOk && immersionOk;
+
+  return {
+    unlocked,
+    reason: unlocked ? "threshold_met" : "locked",
+    coreMastered: mastered,
+    coreTotal: total,
+    immersionMinutes,
+    requiredImmersionMinutes: GATE_CONFIG.minImmersionMinutes,
+  };
+}

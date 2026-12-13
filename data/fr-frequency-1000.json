@@ -1,0 +1,6010 @@
+{
+  "source": "hermitdave/FrequencyWords — OpenSubtitles 2018 French (fr_50k)",
+  "sourceUrl": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/fr_50k.txt",
+  "license": "MIT",
+  "note": "Film/TV dialogue frequency. Chosen as a spoken-language proxy: the ~94% coverage figure for the first 1000 words applies to conversation, not written text. Glosses are NOT included — they are generated on demand by the tutor in context, because a single out-of-context English gloss per French word is actively misleading.",
+  "fetchedAt": "2026-08-11T21:23:12.176Z",
+  "count": 1000,
+  "words": [
+    {
+      "rank": 1,
+      "word": "de",
+      "count": 8435682,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 2,
+      "word": "je",
+      "count": 8308698,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 3,
+      "word": "est",
+      "count": 6942248,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 4,
+      "word": "pas",
+      "count": 5833676,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 5,
+      "word": "le",
+      "count": 5305591,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 6,
+      "word": "que",
+      "count": 5083052,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 7,
+      "word": "la",
+      "count": 4825603,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 8,
+      "word": "vous",
+      "count": 4500162,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 9,
+      "word": "tu",
+      "count": 4434920,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 10,
+      "word": "un",
+      "count": 4360896,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 11,
+      "word": "c'",
+      "count": 4184576,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 12,
+      "word": "à",
+      "count": 4119959,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 13,
+      "word": "et",
+      "count": 4110855,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 14,
+      "word": "il",
+      "count": 4025241,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 15,
+      "word": "a",
+      "count": 3679682,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 16,
+      "word": "l'",
+      "count": 3675406,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 17,
+      "word": "ne",
+      "count": 3343288,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 18,
+      "word": "les",
+      "count": 3046663,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 19,
+      "word": "j'",
+      "count": 2981242,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 20,
+      "word": "en",
+      "count": 2925411,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 21,
+      "word": "on",
+      "count": 2756346,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 22,
+      "word": "ça",
+      "count": 2742676,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 23,
+      "word": "une",
+      "count": 2717481,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 24,
+      "word": "d'",
+      "count": 2603041,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 25,
+      "word": "ce",
+      "count": 2533544,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 26,
+      "word": "qu'",
+      "count": 2520219,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 27,
+      "word": "pour",
+      "count": 2475533,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 28,
+      "word": "ai",
+      "count": 2437065,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 29,
+      "word": "n'",
+      "count": 2300252,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 30,
+      "word": "des",
+      "count": 1902327,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 31,
+      "word": "qui",
+      "count": 1665879,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 32,
+      "word": "mais",
+      "count": 1641141,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 33,
+      "word": "dans",
+      "count": 1508883,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 34,
+      "word": "nous",
+      "count": 1504467,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 35,
+      "word": "elle",
+      "count": 1476885,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 36,
+      "word": "me",
+      "count": 1446772,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 37,
+      "word": "bien",
+      "count": 1438129,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 38,
+      "word": "si",
+      "count": 1409401,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 39,
+      "word": "du",
+      "count": 1337227,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 40,
+      "word": "y",
+      "count": 1320695,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 41,
+      "word": "suis",
+      "count": 1303070,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 42,
+      "word": "non",
+      "count": 1290498,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 43,
+      "word": "t'",
+      "count": 1257857,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 44,
+      "word": "avec",
+      "count": 1256800,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 45,
+      "word": "tout",
+      "count": 1243107,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 46,
+      "word": "plus",
+      "count": 1214520,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 47,
+      "word": "mon",
+      "count": 1195613,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 48,
+      "word": "m'",
+      "count": 1141238,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 49,
+      "word": "te",
+      "count": 1127735,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 50,
+      "word": "au",
+      "count": 1109359,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 51,
+      "word": "fait",
+      "count": 1054966,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 52,
+      "word": "moi",
+      "count": 1048758,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 53,
+      "word": "s'",
+      "count": 1037629,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 54,
+      "word": "oui",
+      "count": 1001703,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 55,
+      "word": "va",
+      "count": 989526,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 56,
+      "word": "était",
+      "count": 985841,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 57,
+      "word": "as",
+      "count": 974673,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 58,
+      "word": "faire",
+      "count": 966573,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 59,
+      "word": "ils",
+      "count": 945659,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 60,
+      "word": "sur",
+      "count": 939169,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 61,
+      "word": "quoi",
+      "count": 894291,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 62,
+      "word": "se",
+      "count": 867737,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 63,
+      "word": "comme",
+      "count": 864987,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 64,
+      "word": "sais",
+      "count": 851748,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 65,
+      "word": "être",
+      "count": 743252,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 66,
+      "word": "veux",
+      "count": 738917,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 67,
+      "word": "ici",
+      "count": 725494,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 68,
+      "word": "ma",
+      "count": 716527,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 69,
+      "word": "toi",
+      "count": 707904,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 70,
+      "word": "est-ce",
+      "count": 707256,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 71,
+      "word": "dit",
+      "count": 701414,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 72,
+      "word": "lui",
+      "count": 689708,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 73,
+      "word": "votre",
+      "count": 677006,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 74,
+      "word": "es",
+      "count": 662531,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 75,
+      "word": "pourquoi",
+      "count": 657070,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 76,
+      "word": "où",
+      "count": 643564,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 77,
+      "word": "là",
+      "count": 643024,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 78,
+      "word": "rien",
+      "count": 638070,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 79,
+      "word": "cette",
+      "count": 626319,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 80,
+      "word": "sont",
+      "count": 609102,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 81,
+      "word": "quand",
+      "count": 598113,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 82,
+      "word": "peux",
+      "count": 594578,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 83,
+      "word": "dire",
+      "count": 586553,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 84,
+      "word": "son",
+      "count": 585229,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 85,
+      "word": "avez",
+      "count": 552796,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 86,
+      "word": "vais",
+      "count": 542593,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 87,
+      "word": "alors",
+      "count": 542173,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 88,
+      "word": "ton",
+      "count": 540446,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 89,
+      "word": "comment",
+      "count": 528569,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 90,
+      "word": "par",
+      "count": 519463,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 91,
+      "word": "ou",
+      "count": 497358,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 92,
+      "word": "chose",
+      "count": 490339,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 93,
+      "word": "bon",
+      "count": 483364,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 94,
+      "word": "ont",
+      "count": 471659,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 95,
+      "word": "merci",
+      "count": 471415,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 96,
+      "word": "juste",
+      "count": 465932,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 97,
+      "word": "très",
+      "count": 462324,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 98,
+      "word": "jamais",
+      "count": 436873,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 99,
+      "word": "été",
+      "count": 432574,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 100,
+      "word": "aussi",
+      "count": 427827,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 101,
+      "word": "avoir",
+      "count": 427178,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 102,
+      "word": "vraiment",
+      "count": 423339,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 103,
+      "word": "voir",
+      "count": 419803,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 104,
+      "word": "même",
+      "count": 411247,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 105,
+      "word": "sa",
+      "count": 408233,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 106,
+      "word": "oh",
+      "count": 408070,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 107,
+      "word": "maintenant",
+      "count": 402585,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 108,
+      "word": "tous",
+      "count": 399645,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 109,
+      "word": "peut",
+      "count": 393199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 110,
+      "word": "deux",
+      "count": 388269,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 111,
+      "word": "ces",
+      "count": 388071,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 112,
+      "word": "êtes",
+      "count": 376665,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 113,
+      "word": "allez",
+      "count": 374660,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 114,
+      "word": "ta",
+      "count": 373455,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 115,
+      "word": "autre",
+      "count": 370961,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 116,
+      "word": "peu",
+      "count": 354756,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 117,
+      "word": "temps",
+      "count": 354330,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 118,
+      "word": "quelque",
+      "count": 353553,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 119,
+      "word": "fais",
+      "count": 353373,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 120,
+      "word": "toujours",
+      "count": 345760,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 121,
+      "word": "encore",
+      "count": 342386,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 122,
+      "word": "notre",
+      "count": 339810,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 123,
+      "word": "mes",
+      "count": 332672,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 124,
+      "word": "besoin",
+      "count": 329446,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 125,
+      "word": "avait",
+      "count": 320073,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 126,
+      "word": "accord",
+      "count": 315183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 127,
+      "word": "faut",
+      "count": 313023,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 128,
+      "word": "dois",
+      "count": 310780,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 129,
+      "word": "vie",
+      "count": 310140,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 130,
+      "word": "peut-être",
+      "count": 306785,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 131,
+      "word": "aller",
+      "count": 303502,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 132,
+      "word": "fois",
+      "count": 297685,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 133,
+      "word": "vu",
+      "count": 290541,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 134,
+      "word": "donc",
+      "count": 281973,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 135,
+      "word": "sans",
+      "count": 281163,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 136,
+      "word": "monde",
+      "count": 277005,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 137,
+      "word": "étais",
+      "count": 276408,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 138,
+      "word": "parce",
+      "count": 273723,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 139,
+      "word": "avant",
+      "count": 272706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 140,
+      "word": "sûr",
+      "count": 271047,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 141,
+      "word": "trop",
+      "count": 265575,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 142,
+      "word": "quelqu'",
+      "count": 265286,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 143,
+      "word": "parler",
+      "count": 262709,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 144,
+      "word": "personne",
+      "count": 260005,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 145,
+      "word": "avais",
+      "count": 257602,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 146,
+      "word": "père",
+      "count": 257456,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 147,
+      "word": "crois",
+      "count": 251561,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 148,
+      "word": "après",
+      "count": 250383,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 149,
+      "word": "aux",
+      "count": 244896,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 150,
+      "word": "dieu",
+      "count": 242078,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 151,
+      "word": "ouais",
+      "count": 241407,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 152,
+      "word": "ses",
+      "count": 240780,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 153,
+      "word": "pense",
+      "count": 240390,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 154,
+      "word": "eu",
+      "count": 238206,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 155,
+      "word": "aime",
+      "count": 237696,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 156,
+      "word": "leur",
+      "count": 236536,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 157,
+      "word": "homme",
+      "count": 236357,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 158,
+      "word": "viens",
+      "count": 233234,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 159,
+      "word": "vrai",
+      "count": 233001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 160,
+      "word": "femme",
+      "count": 232974,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 161,
+      "word": "ok",
+      "count": 228115,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 162,
+      "word": "doit",
+      "count": 227951,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 163,
+      "word": "veut",
+      "count": 227166,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 164,
+      "word": "ans",
+      "count": 225795,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 165,
+      "word": "mal",
+      "count": 219886,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 166,
+      "word": "chez",
+      "count": 218436,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 167,
+      "word": "déjà",
+      "count": 214718,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 168,
+      "word": "depuis",
+      "count": 214022,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 169,
+      "word": "beaucoup",
+      "count": 211787,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 170,
+      "word": "vos",
+      "count": 211081,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 171,
+      "word": "bonne",
+      "count": 209592,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 172,
+      "word": "mort",
+      "count": 208796,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 173,
+      "word": "mieux",
+      "count": 205274,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 174,
+      "word": "vas",
+      "count": 203968,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 175,
+      "word": "mère",
+      "count": 202937,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 176,
+      "word": "sera",
+      "count": 202795,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 177,
+      "word": "dis",
+      "count": 201949,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 178,
+      "word": "fille",
+      "count": 201540,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 179,
+      "word": "tes",
+      "count": 199689,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 180,
+      "word": "gens",
+      "count": 198558,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 181,
+      "word": "quel",
+      "count": 193928,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 182,
+      "word": "vois",
+      "count": 193613,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 183,
+      "word": "désolé",
+      "count": 191841,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 184,
+      "word": "ca",
+      "count": 189898,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 185,
+      "word": "voilà",
+      "count": 189677,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 186,
+      "word": "avons",
+      "count": 186788,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 187,
+      "word": "petit",
+      "count": 186600,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 188,
+      "word": "maison",
+      "count": 185035,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 189,
+      "word": "soit",
+      "count": 179962,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 190,
+      "word": "cela",
+      "count": 177397,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 191,
+      "word": "autres",
+      "count": 175480,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 192,
+      "word": "toute",
+      "count": 174066,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 193,
+      "word": "soir",
+      "count": 172574,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 194,
+      "word": "passé",
+      "count": 172214,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 195,
+      "word": "prendre",
+      "count": 170367,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 196,
+      "word": "jour",
+      "count": 170304,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 197,
+      "word": "monsieur",
+      "count": 164959,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 198,
+      "word": "nos",
+      "count": 164465,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 199,
+      "word": "savoir",
+      "count": 163428,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 200,
+      "word": "choses",
+      "count": 163193,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 201,
+      "word": "salut",
+      "count": 160990,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 202,
+      "word": "cet",
+      "count": 160783,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 203,
+      "word": "nom",
+      "count": 160549,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 204,
+      "word": "argent",
+      "count": 159413,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 205,
+      "word": "bonjour",
+      "count": 156301,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 206,
+      "word": "nuit",
+      "count": 155789,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 207,
+      "word": "raison",
+      "count": 153137,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 208,
+      "word": "moins",
+      "count": 153102,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 209,
+      "word": "arrive",
+      "count": 152291,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 210,
+      "word": "maman",
+      "count": 151089,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 211,
+      "word": "reste",
+      "count": 150311,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 212,
+      "word": "moment",
+      "count": 149622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 213,
+      "word": "voulais",
+      "count": 149394,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 214,
+      "word": "seul",
+      "count": 149265,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 215,
+      "word": "aider",
+      "count": 148607,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 216,
+      "word": "air",
+      "count": 148370,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 217,
+      "word": "entre",
+      "count": 147420,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 218,
+      "word": "papa",
+      "count": 146818,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 219,
+      "word": "passe",
+      "count": 144680,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 220,
+      "word": "aurais",
+      "count": 143292,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 221,
+      "word": "problème",
+      "count": 141208,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 222,
+      "word": "ah",
+      "count": 140158,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 223,
+      "word": "peur",
+      "count": 139829,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 224,
+      "word": "regarde",
+      "count": 138016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 225,
+      "word": "voulez",
+      "count": 137416,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 226,
+      "word": "gars",
+      "count": 136154,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 227,
+      "word": "trouvé",
+      "count": 135198,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 228,
+      "word": "fils",
+      "count": 134600,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 229,
+      "word": "attends",
+      "count": 134144,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 230,
+      "word": "savez",
+      "count": 133759,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 231,
+      "word": "jusqu'",
+      "count": 133102,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 232,
+      "word": "trouver",
+      "count": 132646,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 233,
+      "word": "trois",
+      "count": 132625,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 234,
+      "word": "assez",
+      "count": 132619,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 235,
+      "word": "famille",
+      "count": 132352,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 236,
+      "word": "dû",
+      "count": 132063,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 237,
+      "word": "eh",
+      "count": 131788,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 238,
+      "word": "toutes",
+      "count": 131387,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 239,
+      "word": "plaît",
+      "count": 131162,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 240,
+      "word": "pourrait",
+      "count": 130894,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 241,
+      "word": "travail",
+      "count": 130261,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 242,
+      "word": "pris",
+      "count": 129066,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 243,
+      "word": "pu",
+      "count": 128934,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 244,
+      "word": "tête",
+      "count": 128754,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 245,
+      "word": "quelle",
+      "count": 128659,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 246,
+      "word": "sait",
+      "count": 128125,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 247,
+      "word": "sommes",
+      "count": 127717,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 248,
+      "word": "appelle",
+      "count": 127367,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 249,
+      "word": "quelques",
+      "count": 127034,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 250,
+      "word": "faites",
+      "count": 125636,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 251,
+      "word": "partir",
+      "count": 125282,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 252,
+      "word": "vite",
+      "count": 125063,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 253,
+      "word": "arrête",
+      "count": 124854,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 254,
+      "word": "seule",
+      "count": 124521,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 255,
+      "word": "serait",
+      "count": 123944,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 256,
+      "word": "voiture",
+      "count": 123524,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 257,
+      "word": "enfants",
+      "count": 123384,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 258,
+      "word": "tuer",
+      "count": 121829,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 259,
+      "word": "merde",
+      "count": 121318,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 260,
+      "word": "hé",
+      "count": 121065,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 261,
+      "word": "pendant",
+      "count": 121060,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 262,
+      "word": "idée",
+      "count": 120671,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 263,
+      "word": "chance",
+      "count": 120655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 264,
+      "word": "parle",
+      "count": 120341,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 265,
+      "word": "aurait",
+      "count": 120181,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 266,
+      "word": "part",
+      "count": 119964,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 267,
+      "word": "elles",
+      "count": 118978,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 268,
+      "word": "jours",
+      "count": 118455,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 269,
+      "word": "grand",
+      "count": 117213,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 270,
+      "word": "aujourd'hui",
+      "count": 117159,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 271,
+      "word": "venir",
+      "count": 116762,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 272,
+      "word": "ami",
+      "count": 116639,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 273,
+      "word": "demain",
+      "count": 116541,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 274,
+      "word": "hein",
+      "count": 116301,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 275,
+      "word": "tard",
+      "count": 115148,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 276,
+      "word": "puis",
+      "count": 115038,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 277,
+      "word": "truc",
+      "count": 114959,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 278,
+      "word": "passer",
+      "count": 114718,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 279,
+      "word": "petite",
+      "count": 114295,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 280,
+      "word": "tant",
+      "count": 113917,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 281,
+      "word": "connais",
+      "count": 113815,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 282,
+      "word": "combien",
+      "count": 113220,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 283,
+      "word": "mec",
+      "count": 113219,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 284,
+      "word": "sens",
+      "count": 112925,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 285,
+      "word": "pouvez",
+      "count": 112615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 286,
+      "word": "porte",
+      "count": 110258,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 287,
+      "word": "sortir",
+      "count": 109313,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 288,
+      "word": "super",
+      "count": 108980,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 289,
+      "word": "heure",
+      "count": 108452,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 290,
+      "word": "contre",
+      "count": 108451,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 291,
+      "word": "coup",
+      "count": 108065,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 292,
+      "word": "comprends",
+      "count": 107885,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 293,
+      "word": "entendu",
+      "count": 107777,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 294,
+      "word": "vient",
+      "count": 107616,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 295,
+      "word": "allons",
+      "count": 106551,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 296,
+      "word": "ensemble",
+      "count": 106057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 297,
+      "word": "nouveau",
+      "count": 105566,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 298,
+      "word": "amour",
+      "count": 104503,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 299,
+      "word": "importe",
+      "count": 104429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 300,
+      "word": "sang",
+      "count": 103824,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 301,
+      "word": "désolée",
+      "count": 102105,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 302,
+      "word": "cas",
+      "count": 100615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 303,
+      "word": "sous",
+      "count": 100518,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 304,
+      "word": "rester",
+      "count": 99983,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 305,
+      "word": "amis",
+      "count": 99948,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 306,
+      "word": "prends",
+      "count": 99491,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 307,
+      "word": "fini",
+      "count": 98823,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 308,
+      "word": "hommes",
+      "count": 98230,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 309,
+      "word": "tué",
+      "count": 98218,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 310,
+      "word": "question",
+      "count": 97869,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 311,
+      "word": "partie",
+      "count": 97788,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 312,
+      "word": "histoire",
+      "count": 97363,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 313,
+      "word": "devrais",
+      "count": 97220,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 314,
+      "word": "aide",
+      "count": 96574,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 315,
+      "word": "dernière",
+      "count": 96425,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 316,
+      "word": "demande",
+      "count": 95954,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 317,
+      "word": "chercher",
+      "count": 95887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 318,
+      "word": "pensais",
+      "count": 95747,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 319,
+      "word": "genre",
+      "count": 95698,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 320,
+      "word": "seulement",
+      "count": 95569,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 321,
+      "word": "police",
+      "count": 95229,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 322,
+      "word": "car",
+      "count": 94921,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 323,
+      "word": "mois",
+      "count": 94016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 324,
+      "word": "frère",
+      "count": 94005,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 325,
+      "word": "laisser",
+      "count": 93545,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 326,
+      "word": "aucun",
+      "count": 93134,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 327,
+      "word": "mettre",
+      "count": 92980,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 328,
+      "word": "eux",
+      "count": 92010,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 329,
+      "word": "laisse",
+      "count": 91272,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 330,
+      "word": "chaque",
+      "count": 91035,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 331,
+      "word": "ville",
+      "count": 90067,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 332,
+      "word": "arrivé",
+      "count": 89653,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 333,
+      "word": "devrait",
+      "count": 89639,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 334,
+      "word": "parlé",
+      "count": 89232,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 335,
+      "word": "avez-vous",
+      "count": 88861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 336,
+      "word": "vont",
+      "count": 88659,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 337,
+      "word": "longtemps",
+      "count": 88619,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 338,
+      "word": "aucune",
+      "count": 87577,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 339,
+      "word": "heures",
+      "count": 87343,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 340,
+      "word": "bébé",
+      "count": 86634,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 341,
+      "word": "place",
+      "count": 86562,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 342,
+      "word": "revoir",
+      "count": 86062,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 343,
+      "word": "putain",
+      "count": 85798,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 344,
+      "word": "compris",
+      "count": 85603,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 345,
+      "word": "ni",
+      "count": 84992,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 346,
+      "word": "savais",
+      "count": 84626,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 347,
+      "word": "leurs",
+      "count": 84050,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 348,
+      "word": "étaient",
+      "count": 83848,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 349,
+      "word": "attention",
+      "count": 83667,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 350,
+      "word": "donner",
+      "count": 83428,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 351,
+      "word": "affaire",
+      "count": 83076,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 352,
+      "word": "endroit",
+      "count": 82941,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 353,
+      "word": "pourrais",
+      "count": 82579,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 354,
+      "word": "corps",
+      "count": 82565,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 355,
+      "word": "façon",
+      "count": 82429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 356,
+      "word": "donné",
+      "count": 82427,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 357,
+      "word": "est-il",
+      "count": 82359,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 358,
+      "word": "voici",
+      "count": 82156,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 359,
+      "word": "train",
+      "count": 82087,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 360,
+      "word": "dont",
+      "count": 81842,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 361,
+      "word": "écoute",
+      "count": 81813,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 362,
+      "word": "yeux",
+      "count": 81633,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 363,
+      "word": "trouve",
+      "count": 81473,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 364,
+      "word": "pouvoir",
+      "count": 81369,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 365,
+      "word": "type",
+      "count": 81069,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 366,
+      "word": "perdu",
+      "count": 80940,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 367,
+      "word": "premier",
+      "count": 80900,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 368,
+      "word": "première",
+      "count": 80647,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 369,
+      "word": "côté",
+      "count": 80162,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 370,
+      "word": "point",
+      "count": 80138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 371,
+      "word": "tellement",
+      "count": 80089,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 372,
+      "word": "main",
+      "count": 79961,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 373,
+      "word": "tiens",
+      "count": 79293,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 374,
+      "word": "sois",
+      "count": 79031,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 375,
+      "word": "enfant",
+      "count": 78904,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 376,
+      "word": "vieux",
+      "count": 78652,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 377,
+      "word": "matin",
+      "count": 78600,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 378,
+      "word": "venu",
+      "count": 77238,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 379,
+      "word": "pardon",
+      "count": 77144,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 380,
+      "word": "là-bas",
+      "count": 76653,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 381,
+      "word": "suite",
+      "count": 76545,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 382,
+      "word": "vers",
+      "count": 76542,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 383,
+      "word": "minutes",
+      "count": 76229,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 384,
+      "word": "demandé",
+      "count": 76129,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 385,
+      "word": "venez",
+      "count": 76029,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 386,
+      "word": "devant",
+      "count": 75940,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 387,
+      "word": "dr",
+      "count": 75475,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 388,
+      "word": "enfin",
+      "count": 75391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 389,
+      "word": "arrêter",
+      "count": 74860,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 390,
+      "word": "cause",
+      "count": 74747,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 391,
+      "word": "nouvelle",
+      "count": 74677,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 392,
+      "word": "attendez",
+      "count": 74608,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 393,
+      "word": "chambre",
+      "count": 74591,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 394,
+      "word": "droit",
+      "count": 74535,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 395,
+      "word": "parti",
+      "count": 74523,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 396,
+      "word": "mis",
+      "count": 74511,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 397,
+      "word": "eau",
+      "count": 74267,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 398,
+      "word": "compte",
+      "count": 74243,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 399,
+      "word": "dirait",
+      "count": 74046,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 400,
+      "word": "terre",
+      "count": 74029,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 401,
+      "word": "belle",
+      "count": 74001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 402,
+      "word": "espère",
+      "count": 73948,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 403,
+      "word": "aimerais",
+      "count": 73931,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 404,
+      "word": "loin",
+      "count": 73779,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 405,
+      "word": "as-tu",
+      "count": 73213,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 406,
+      "word": "mari",
+      "count": 72921,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 407,
+      "word": "donne",
+      "count": 72911,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 408,
+      "word": "fin",
+      "count": 72794,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 409,
+      "word": "croire",
+      "count": 72465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 410,
+      "word": "mme",
+      "count": 72376,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 411,
+      "word": "aura",
+      "count": 72059,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 412,
+      "word": "gros",
+      "count": 71871,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 413,
+      "word": "boulot",
+      "count": 71509,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 414,
+      "word": "plutôt",
+      "count": 71199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 415,
+      "word": "chérie",
+      "count": 71179,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 416,
+      "word": "prêt",
+      "count": 70737,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 417,
+      "word": "filles",
+      "count": 70420,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 418,
+      "word": "bureau",
+      "count": 70339,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 419,
+      "word": "mourir",
+      "count": 70130,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 420,
+      "word": "hier",
+      "count": 69937,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 421,
+      "word": "possible",
+      "count": 69891,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 422,
+      "word": "jouer",
+      "count": 69516,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 423,
+      "word": "demander",
+      "count": 69293,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 424,
+      "word": "celui",
+      "count": 69179,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 425,
+      "word": "voulait",
+      "count": 68950,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 426,
+      "word": "beau",
+      "count": 67782,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 427,
+      "word": "jeune",
+      "count": 67609,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 428,
+      "word": "euh",
+      "count": 67392,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 429,
+      "word": "dehors",
+      "count": 67348,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 430,
+      "word": "docteur",
+      "count": 67286,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 431,
+      "word": "a-t-il",
+      "count": 67118,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 432,
+      "word": "confiance",
+      "count": 67045,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 433,
+      "word": "appeler",
+      "count": 67001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 434,
+      "word": "années",
+      "count": 66836,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 435,
+      "word": "vérité",
+      "count": 66327,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 436,
+      "word": "école",
+      "count": 66151,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 437,
+      "word": "chef",
+      "count": 66020,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 438,
+      "word": "femmes",
+      "count": 66013,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 439,
+      "word": "propos",
+      "count": 65929,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 440,
+      "word": "semaine",
+      "count": 65429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 441,
+      "word": "vivre",
+      "count": 64664,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 442,
+      "word": "regardez",
+      "count": 64586,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 443,
+      "word": "feu",
+      "count": 64459,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 444,
+      "word": "journée",
+      "count": 63963,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 445,
+      "word": "madame",
+      "count": 63463,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 446,
+      "word": "hey",
+      "count": 63364,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 447,
+      "word": "téléphone",
+      "count": 62803,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 448,
+      "word": "près",
+      "count": 62659,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 449,
+      "word": "affaires",
+      "count": 62509,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 450,
+      "word": "meilleur",
+      "count": 62322,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 451,
+      "word": "devez",
+      "count": 62051,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 452,
+      "word": "dessus",
+      "count": 62027,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 453,
+      "word": "mains",
+      "count": 61954,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 454,
+      "word": "penses",
+      "count": 61741,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 455,
+      "word": "prie",
+      "count": 61306,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 456,
+      "word": "équipe",
+      "count": 61172,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 457,
+      "word": "vas-y",
+      "count": 61165,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 458,
+      "word": "grande",
+      "count": 61118,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 459,
+      "word": "manger",
+      "count": 60951,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 460,
+      "word": "arriver",
+      "count": 60824,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 461,
+      "word": "dur",
+      "count": 60815,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 462,
+      "word": "guerre",
+      "count": 60533,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 463,
+      "word": "ait",
+      "count": 60333,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 464,
+      "word": "appelé",
+      "count": 60257,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 465,
+      "word": "marche",
+      "count": 60060,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 466,
+      "word": "sécurité",
+      "count": 59750,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 467,
+      "word": "garçon",
+      "count": 59725,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 468,
+      "word": "essaie",
+      "count": 59674,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 469,
+      "word": "important",
+      "count": 59641,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 470,
+      "word": "dites",
+      "count": 59498,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 471,
+      "word": "exactement",
+      "count": 59442,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 472,
+      "word": "font",
+      "count": 59434,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 473,
+      "word": "fort",
+      "count": 59357,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 474,
+      "word": "presque",
+      "count": 59183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 475,
+      "word": "plein",
+      "count": 59129,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 476,
+      "word": "derrière",
+      "count": 59059,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 477,
+      "word": "ben",
+      "count": 59042,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 478,
+      "word": "mariage",
+      "count": 58910,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 479,
+      "word": "parents",
+      "count": 58708,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 480,
+      "word": "capitaine",
+      "count": 58413,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 481,
+      "word": "dernier",
+      "count": 58399,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 482,
+      "word": "fou",
+      "count": 58314,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 483,
+      "word": "ceux",
+      "count": 58210,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 484,
+      "word": "tomber",
+      "count": 57627,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 485,
+      "word": "attendre",
+      "count": 57610,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 486,
+      "word": "vue",
+      "count": 57392,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 487,
+      "word": "pensé",
+      "count": 57366,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 488,
+      "word": "souviens",
+      "count": 57155,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 489,
+      "word": "envie",
+      "count": 56862,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 490,
+      "word": "fête",
+      "count": 56661,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 491,
+      "word": "jeu",
+      "count": 56566,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 492,
+      "word": "génial",
+      "count": 56189,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 493,
+      "word": "pays",
+      "count": 55567,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 494,
+      "word": "garde",
+      "count": 55293,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 495,
+      "word": "cours",
+      "count": 54886,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 496,
+      "word": "bientôt",
+      "count": 54494,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 497,
+      "word": "ii",
+      "count": 54338,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 498,
+      "word": "numéro",
+      "count": 54135,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 499,
+      "word": "personnes",
+      "count": 54104,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 500,
+      "word": "cinq",
+      "count": 54092,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 501,
+      "word": "parfait",
+      "count": 53772,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 502,
+      "word": "excusez-moi",
+      "count": 53742,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 503,
+      "word": "laissé",
+      "count": 53626,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 504,
+      "word": "ainsi",
+      "count": 53523,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 505,
+      "word": "retour",
+      "count": 53349,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 506,
+      "word": "semble",
+      "count": 53159,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 507,
+      "word": "autant",
+      "count": 53097,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 508,
+      "word": "peine",
+      "count": 53089,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 509,
+      "word": "minute",
+      "count": 53057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 510,
+      "word": "essayé",
+      "count": 52897,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 511,
+      "word": "plan",
+      "count": 52873,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 512,
+      "word": "instant",
+      "count": 52720,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 513,
+      "word": "serai",
+      "count": 52686,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 514,
+      "word": "prison",
+      "count": 52666,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 515,
+      "word": "penser",
+      "count": 52612,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 516,
+      "word": "essayer",
+      "count": 52345,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 517,
+      "word": "prend",
+      "count": 52147,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 518,
+      "word": "arme",
+      "count": 52139,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 519,
+      "word": "mauvais",
+      "count": 52116,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 520,
+      "word": "mot",
+      "count": 52103,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 521,
+      "word": "travailler",
+      "count": 51814,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 522,
+      "word": "quatre",
+      "count": 51716,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 523,
+      "word": "rentrer",
+      "count": 51544,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 524,
+      "word": "regarder",
+      "count": 51486,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 525,
+      "word": "choix",
+      "count": 51014,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 526,
+      "word": "êtes-vous",
+      "count": 50919,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 527,
+      "word": "parfois",
+      "count": 50714,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 528,
+      "word": "film",
+      "count": 50463,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 529,
+      "word": "abord",
+      "count": 50320,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 530,
+      "word": "voyez",
+      "count": 50199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 531,
+      "word": "faute",
+      "count": 50187,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 532,
+      "word": "facile",
+      "count": 50015,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 533,
+      "word": "croyais",
+      "count": 49992,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 534,
+      "word": "bas",
+      "count": 49872,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 535,
+      "word": "changer",
+      "count": 49767,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 536,
+      "word": "entendre",
+      "count": 49655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 537,
+      "word": "plaisir",
+      "count": 49365,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 538,
+      "word": "heureux",
+      "count": 49316,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 539,
+      "word": "entrer",
+      "count": 49076,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 540,
+      "word": "voudrais",
+      "count": 49061,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 541,
+      "word": "es-tu",
+      "count": 48889,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 542,
+      "word": "propre",
+      "count": 48778,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 543,
+      "word": "étiez",
+      "count": 48770,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 544,
+      "word": "tour",
+      "count": 48730,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 545,
+      "word": "fera",
+      "count": 48729,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 546,
+      "word": "ensuite",
+      "count": 48619,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 547,
+      "word": "garder",
+      "count": 48491,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 548,
+      "word": "agent",
+      "count": 48468,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 549,
+      "word": "allait",
+      "count": 48398,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 550,
+      "word": "lit",
+      "count": 48374,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 551,
+      "word": "travaille",
+      "count": 48194,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 552,
+      "word": "adore",
+      "count": 47930,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 553,
+      "word": "amie",
+      "count": 47899,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 554,
+      "word": "rendre",
+      "count": 47887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 555,
+      "word": "allons-y",
+      "count": 47877,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 556,
+      "word": "route",
+      "count": 47877,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 557,
+      "word": "lieu",
+      "count": 47846,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 558,
+      "word": "année",
+      "count": 47747,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 559,
+      "word": "voit",
+      "count": 47662,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 560,
+      "word": "commence",
+      "count": 47401,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 561,
+      "word": "service",
+      "count": 47219,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 562,
+      "word": "devoir",
+      "count": 47066,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 563,
+      "word": "attend",
+      "count": 46971,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 564,
+      "word": "drôle",
+      "count": 46916,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 565,
+      "word": "difficile",
+      "count": 46667,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 566,
+      "word": "sûre",
+      "count": 46585,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 567,
+      "word": "pire",
+      "count": 46569,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 568,
+      "word": "pos",
+      "count": 46544,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 569,
+      "word": "peuvent",
+      "count": 46475,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 570,
+      "word": "sujet",
+      "count": 46448,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 571,
+      "word": "état",
+      "count": 46353,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 572,
+      "word": "ceci",
+      "count": 46192,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 573,
+      "word": "impossible",
+      "count": 46058,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 574,
+      "word": "sorte",
+      "count": 45976,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 575,
+      "word": "perdre",
+      "count": 45792,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 576,
+      "word": "dollars",
+      "count": 45519,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 577,
+      "word": "voulu",
+      "count": 45504,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 578,
+      "word": "morte",
+      "count": 45457,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 579,
+      "word": "ira",
+      "count": 45398,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 580,
+      "word": "faisait",
+      "count": 45293,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 581,
+      "word": "bizarre",
+      "count": 45211,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 582,
+      "word": "oublié",
+      "count": 44936,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 583,
+      "word": "arrêtez",
+      "count": 44843,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 584,
+      "word": "ferai",
+      "count": 44832,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 585,
+      "word": "serais",
+      "count": 44830,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 586,
+      "word": "tôt",
+      "count": 44694,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 587,
+      "word": "inquiète",
+      "count": 44638,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 588,
+      "word": "payer",
+      "count": 44636,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 589,
+      "word": "coeur",
+      "count": 44598,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 590,
+      "word": "dès",
+      "count": 44598,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 591,
+      "word": "pouvais",
+      "count": 44535,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 592,
+      "word": "reviens",
+      "count": 44478,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 593,
+      "word": "chien",
+      "count": 44449,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 594,
+      "word": "suffit",
+      "count": 44353,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 595,
+      "word": "prenez",
+      "count": 44352,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 596,
+      "word": "pensez",
+      "count": 44223,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 597,
+      "word": "café",
+      "count": 44063,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 598,
+      "word": "calme",
+      "count": 44023,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 599,
+      "word": "cherche",
+      "count": 43990,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 600,
+      "word": "montrer",
+      "count": 43938,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 601,
+      "word": "parles",
+      "count": 43864,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 602,
+      "word": "photo",
+      "count": 43835,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 603,
+      "word": "ferme",
+      "count": 43771,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 604,
+      "word": "problèmes",
+      "count": 43735,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 605,
+      "word": "the",
+      "count": 43705,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 606,
+      "word": "cœur",
+      "count": 43691,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 607,
+      "word": "sûrement",
+      "count": 43604,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 608,
+      "word": "verre",
+      "count": 43564,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 609,
+      "word": "aimes",
+      "count": 43476,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 610,
+      "word": "devons",
+      "count": 43474,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 611,
+      "word": "veulent",
+      "count": 43466,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 612,
+      "word": "doute",
+      "count": 43368,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 613,
+      "word": "musique",
+      "count": 43317,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 614,
+      "word": "courant",
+      "count": 43257,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 615,
+      "word": "sauf",
+      "count": 43211,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 616,
+      "word": "moyen",
+      "count": 43094,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 617,
+      "word": "nouvelles",
+      "count": 43001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 618,
+      "word": "puis-je",
+      "count": 42958,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 619,
+      "word": "avis",
+      "count": 42822,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 620,
+      "word": "sauver",
+      "count": 42781,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 621,
+      "word": "hôpital",
+      "count": 42773,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 622,
+      "word": "questions",
+      "count": 42732,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 623,
+      "word": "meurtre",
+      "count": 42615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 624,
+      "word": "sérieux",
+      "count": 42566,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 625,
+      "word": "seconde",
+      "count": 42558,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 626,
+      "word": "trucs",
+      "count": 42548,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 627,
+      "word": "comprendre",
+      "count": 42495,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 628,
+      "word": "allais",
+      "count": 42452,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 629,
+      "word": "esprit",
+      "count": 42339,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 630,
+      "word": "cool",
+      "count": 42254,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 631,
+      "word": "mlle",
+      "count": 42249,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 632,
+      "word": "marché",
+      "count": 42176,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 633,
+      "word": "fous",
+      "count": 42174,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 634,
+      "word": "laisse-moi",
+      "count": 42013,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 635,
+      "word": "haut",
+      "count": 42011,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 636,
+      "word": "salle",
+      "count": 41868,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 637,
+      "word": "malade",
+      "count": 41746,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 638,
+      "word": "changé",
+      "count": 41591,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 639,
+      "word": "gentil",
+      "count": 41586,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 640,
+      "word": "allé",
+      "count": 41502,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 641,
+      "word": "six",
+      "count": 41391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 642,
+      "word": "simple",
+      "count": 41316,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 643,
+      "word": "john",
+      "count": 41222,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 644,
+      "word": "semaines",
+      "count": 41083,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 645,
+      "word": "celle",
+      "count": 41072,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 646,
+      "word": "jack",
+      "count": 41049,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 647,
+      "word": "appris",
+      "count": 41022,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 648,
+      "word": "seigneur",
+      "count": 40977,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 649,
+      "word": "dîner",
+      "count": 40925,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 650,
+      "word": "sors",
+      "count": 40866,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 651,
+      "word": "commencé",
+      "count": 40850,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 652,
+      "word": "suppose",
+      "count": 40694,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 653,
+      "word": "chemin",
+      "count": 40491,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 654,
+      "word": "partout",
+      "count": 40420,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 655,
+      "word": "bras",
+      "count": 40381,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 656,
+      "word": "cul",
+      "count": 40257,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 657,
+      "word": "prochaine",
+      "count": 40242,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 658,
+      "word": "visage",
+      "count": 39958,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 659,
+      "word": "h",
+      "count": 39905,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 660,
+      "word": "meilleure",
+      "count": 39793,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 661,
+      "word": "face",
+      "count": 39743,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 662,
+      "word": "soirée",
+      "count": 39649,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 663,
+      "word": "roi",
+      "count": 39490,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 664,
+      "word": "surtout",
+      "count": 39488,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 665,
+      "word": "retard",
+      "count": 39464,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 666,
+      "word": "écrit",
+      "count": 39335,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 667,
+      "word": "livre",
+      "count": 39271,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 668,
+      "word": "rapport",
+      "count": 39270,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 669,
+      "word": "chéri",
+      "count": 39264,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 670,
+      "word": "message",
+      "count": 39241,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 671,
+      "word": "voulez-vous",
+      "count": 39216,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 672,
+      "word": "vaut",
+      "count": 39050,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 673,
+      "word": "ferais",
+      "count": 39008,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 674,
+      "word": "morts",
+      "count": 38988,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 675,
+      "word": "boire",
+      "count": 38949,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 676,
+      "word": "soyez",
+      "count": 38926,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 677,
+      "word": "président",
+      "count": 38910,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 678,
+      "word": "plait",
+      "count": 38693,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 679,
+      "word": "bois",
+      "count": 38577,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 680,
+      "word": "sinon",
+      "count": 38576,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 681,
+      "word": "erreur",
+      "count": 38428,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 682,
+      "word": "new",
+      "count": 38345,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 683,
+      "word": "ecoute",
+      "count": 38316,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 684,
+      "word": "mr",
+      "count": 38242,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 685,
+      "word": "rentre",
+      "count": 38212,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 686,
+      "word": "rendez-vous",
+      "count": 38209,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 687,
+      "word": "devait",
+      "count": 38107,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 688,
+      "word": "revenir",
+      "count": 38040,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 689,
+      "word": "joue",
+      "count": 37977,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 690,
+      "word": "pauvre",
+      "count": 37944,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 691,
+      "word": "devenir",
+      "count": 37910,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 692,
+      "word": "s",
+      "count": 37881,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 693,
+      "word": "rencontrer",
+      "count": 37801,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 694,
+      "word": "sort",
+      "count": 37668,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 695,
+      "word": "commencer",
+      "count": 37646,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 696,
+      "word": "pouvait",
+      "count": 37606,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 697,
+      "word": "occupe",
+      "count": 37524,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 698,
+      "word": "entends",
+      "count": 37509,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 699,
+      "word": "souvent",
+      "count": 37426,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 700,
+      "word": "pièce",
+      "count": 37391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 701,
+      "word": "reçu",
+      "count": 37374,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 702,
+      "word": "grave",
+      "count": 37363,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 703,
+      "word": "mets",
+      "count": 37355,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 704,
+      "word": "intérieur",
+      "count": 37333,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 705,
+      "word": "honneur",
+      "count": 37223,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 706,
+      "word": "dormir",
+      "count": 37219,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 707,
+      "word": "an",
+      "count": 37176,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 708,
+      "word": "faux",
+      "count": 37004,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 709,
+      "word": "messieurs",
+      "count": 36835,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 710,
+      "word": "groupe",
+      "count": 36747,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 711,
+      "word": "rêve",
+      "count": 36646,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 712,
+      "word": "carte",
+      "count": 36617,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 713,
+      "word": "aviez",
+      "count": 36607,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 714,
+      "word": "appel",
+      "count": 36462,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 715,
+      "word": "manque",
+      "count": 36432,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 716,
+      "word": "envoyé",
+      "count": 36334,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 717,
+      "word": "début",
+      "count": 36194,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 718,
+      "word": "sam",
+      "count": 36188,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 719,
+      "word": "puisse",
+      "count": 36184,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 720,
+      "word": "écoutez",
+      "count": 36099,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 721,
+      "word": "laissez-moi",
+      "count": 36081,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 722,
+      "word": "bonsoir",
+      "count": 35996,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 723,
+      "word": "content",
+      "count": 35995,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 724,
+      "word": "secret",
+      "count": 35927,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 725,
+      "word": "venue",
+      "count": 35831,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 726,
+      "word": "cher",
+      "count": 35798,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 727,
+      "word": "dis-moi",
+      "count": 35752,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 728,
+      "word": "effet",
+      "count": 35720,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 729,
+      "word": "voyons",
+      "count": 35712,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 730,
+      "word": "sac",
+      "count": 35663,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 731,
+      "word": "continue",
+      "count": 35623,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 732,
+      "word": "acheter",
+      "count": 35367,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 733,
+      "word": "voix",
+      "count": 35335,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 734,
+      "word": "certains",
+      "count": 35311,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 735,
+      "word": "occuper",
+      "count": 35303,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 736,
+      "word": "noël",
+      "count": 35247,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 737,
+      "word": "gagner",
+      "count": 35232,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 738,
+      "word": "grâce",
+      "count": 35130,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 739,
+      "word": "maître",
+      "count": 35027,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 740,
+      "word": "prix",
+      "count": 35016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 741,
+      "word": "mauvaise",
+      "count": 34877,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 742,
+      "word": "général",
+      "count": 34861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 743,
+      "word": "âge",
+      "count": 34813,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 744,
+      "word": "long",
+      "count": 34770,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 745,
+      "word": "rue",
+      "count": 34669,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 746,
+      "word": "tirer",
+      "count": 34659,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 747,
+      "word": "apprendre",
+      "count": 34657,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 748,
+      "word": "cheveux",
+      "count": 34619,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 749,
+      "word": "noir",
+      "count": 34578,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 750,
+      "word": "promis",
+      "count": 34465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 751,
+      "word": "avaient",
+      "count": 34446,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 752,
+      "word": "patron",
+      "count": 34391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 753,
+      "word": "avocat",
+      "count": 34342,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 754,
+      "word": "force",
+      "count": 34289,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 755,
+      "word": "accident",
+      "count": 34178,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 756,
+      "word": "dix",
+      "count": 34151,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 757,
+      "word": "probablement",
+      "count": 34122,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 758,
+      "word": "laissez",
+      "count": 34008,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 759,
+      "word": "bout",
+      "count": 33935,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 760,
+      "word": "ordre",
+      "count": 33869,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 761,
+      "word": "armes",
+      "count": 33850,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 762,
+      "word": "cru",
+      "count": 33759,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 763,
+      "word": "déteste",
+      "count": 33715,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 764,
+      "word": "retrouver",
+      "count": 33686,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 765,
+      "word": "millions",
+      "count": 33596,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 766,
+      "word": "incroyable",
+      "count": 33500,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 767,
+      "word": "voyage",
+      "count": 33467,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 768,
+      "word": "ailleurs",
+      "count": 33452,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 769,
+      "word": "oublie",
+      "count": 33375,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 770,
+      "word": "ressemble",
+      "count": 33348,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 771,
+      "word": "bienvenue",
+      "count": 33329,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 772,
+      "word": "disparu",
+      "count": 33306,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 773,
+      "word": "protéger",
+      "count": 33233,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 774,
+      "word": "utiliser",
+      "count": 33138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 775,
+      "word": "situation",
+      "count": 33091,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 776,
+      "word": "petits",
+      "count": 33083,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 777,
+      "word": "aurai",
+      "count": 33057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 778,
+      "word": "veux-tu",
+      "count": 32911,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 779,
+      "word": "connaissez",
+      "count": 32816,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 780,
+      "word": "simplement",
+      "count": 32775,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 781,
+      "word": "scène",
+      "count": 32705,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 782,
+      "word": "sœur",
+      "count": 32449,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 783,
+      "word": "prête",
+      "count": 32407,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 784,
+      "word": "oncle",
+      "count": 32390,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 785,
+      "word": "devriez",
+      "count": 32217,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 786,
+      "word": "liste",
+      "count": 32199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 787,
+      "word": "soeur",
+      "count": 32041,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 788,
+      "word": "complètement",
+      "count": 32034,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 789,
+      "word": "dos",
+      "count": 31944,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 790,
+      "word": "armée",
+      "count": 31939,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 791,
+      "word": "paix",
+      "count": 31914,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 792,
+      "word": "battre",
+      "count": 31889,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 793,
+      "word": "york",
+      "count": 31805,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 794,
+      "word": "crime",
+      "count": 31784,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 795,
+      "word": "anniversaire",
+      "count": 31734,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 796,
+      "word": "finir",
+      "count": 31715,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 797,
+      "word": "réussi",
+      "count": 31714,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 798,
+      "word": "agit",
+      "count": 31654,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 799,
+      "word": "i",
+      "count": 31645,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 800,
+      "word": "retourner",
+      "count": 31576,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 801,
+      "word": "sale",
+      "count": 31573,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 802,
+      "word": "libre",
+      "count": 31568,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 803,
+      "word": "bouge",
+      "count": 31554,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 804,
+      "word": "contrôle",
+      "count": 31553,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 805,
+      "word": "rappelle",
+      "count": 31538,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 806,
+      "word": "arrêté",
+      "count": 31461,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 807,
+      "word": "hôtel",
+      "count": 31438,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 808,
+      "word": "idiot",
+      "count": 31388,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 809,
+      "word": "okay",
+      "count": 31277,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 810,
+      "word": "rencontré",
+      "count": 31211,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 811,
+      "word": "restez",
+      "count": 31133,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 812,
+      "word": "absolument",
+      "count": 31103,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 813,
+      "word": "mots",
+      "count": 31001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 814,
+      "word": "victime",
+      "count": 30971,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 815,
+      "word": "impression",
+      "count": 30923,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 816,
+      "word": "décidé",
+      "count": 30860,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 817,
+      "word": "sympa",
+      "count": 30825,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 818,
+      "word": "pars",
+      "count": 30795,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 819,
+      "word": "fasse",
+      "count": 30781,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 820,
+      "word": "avion",
+      "count": 30751,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 821,
+      "word": "bordel",
+      "count": 30717,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 822,
+      "word": "habitude",
+      "count": 30681,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 823,
+      "word": "table",
+      "count": 30663,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 824,
+      "word": "rouge",
+      "count": 30645,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 825,
+      "word": "système",
+      "count": 30622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 826,
+      "word": "photos",
+      "count": 30548,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 827,
+      "word": "médecin",
+      "count": 30511,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 828,
+      "word": "seras",
+      "count": 30451,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 829,
+      "word": "bateau",
+      "count": 30393,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 830,
+      "word": "stupide",
+      "count": 30383,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 831,
+      "word": "faim",
+      "count": 30350,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 832,
+      "word": "autour",
+      "count": 30343,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 833,
+      "word": "fond",
+      "count": 30337,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 834,
+      "word": "surprise",
+      "count": 30330,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 835,
+      "word": "croyez",
+      "count": 30274,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 836,
+      "word": "devais",
+      "count": 30216,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 837,
+      "word": "ligne",
+      "count": 29986,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 838,
+      "word": "porter",
+      "count": 29973,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 839,
+      "word": "imagine",
+      "count": 29930,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 840,
+      "word": "colère",
+      "count": 29833,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 841,
+      "word": "clair",
+      "count": 29823,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 842,
+      "word": "seront",
+      "count": 29823,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 843,
+      "word": "savait",
+      "count": 29819,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 844,
+      "word": "balle",
+      "count": 29671,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 845,
+      "word": "gagné",
+      "count": 29628,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 846,
+      "word": "or",
+      "count": 29615,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 847,
+      "word": "hors",
+      "count": 29603,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 848,
+      "word": "magnifique",
+      "count": 29550,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 849,
+      "word": "risque",
+      "count": 29451,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 850,
+      "word": "terminé",
+      "count": 29401,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 851,
+      "word": "su",
+      "count": 29297,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 852,
+      "word": "heureuse",
+      "count": 29291,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 853,
+      "word": "mission",
+      "count": 29188,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 854,
+      "word": "jolie",
+      "count": 29170,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 855,
+      "word": "parlez",
+      "count": 29154,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 856,
+      "word": "présent",
+      "count": 29154,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 857,
+      "word": "sorti",
+      "count": 29142,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 858,
+      "word": "cadeau",
+      "count": 29135,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 859,
+      "word": "expliquer",
+      "count": 29117,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 860,
+      "word": "volé",
+      "count": 29042,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 861,
+      "word": "plusieurs",
+      "count": 29005,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 862,
+      "word": "gauche",
+      "count": 29001,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 863,
+      "word": "ferait",
+      "count": 29000,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 864,
+      "word": "neuf",
+      "count": 28997,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 865,
+      "word": "passe-t-il",
+      "count": 28932,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 866,
+      "word": "ouvre",
+      "count": 28901,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 867,
+      "word": "disais",
+      "count": 28816,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 868,
+      "word": "dedans",
+      "count": 28714,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 869,
+      "word": "disent",
+      "count": 28687,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 870,
+      "word": "pouvons",
+      "count": 28614,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 871,
+      "word": "allez-y",
+      "count": 28516,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 872,
+      "word": "suivre",
+      "count": 28472,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 873,
+      "word": "pourra",
+      "count": 28408,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 874,
+      "word": "inspecteur",
+      "count": 28401,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 875,
+      "word": "réponse",
+      "count": 28389,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 876,
+      "word": "lumière",
+      "count": 28373,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 877,
+      "word": "pieds",
+      "count": 28360,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 878,
+      "word": "pote",
+      "count": 28346,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 879,
+      "word": "montre",
+      "count": 28345,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 880,
+      "word": "pied",
+      "count": 28324,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 881,
+      "word": "marcher",
+      "count": 28292,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 882,
+      "word": "charlie",
+      "count": 28209,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 883,
+      "word": "auras",
+      "count": 28194,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 884,
+      "word": "envoyer",
+      "count": 28172,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 885,
+      "word": "vraie",
+      "count": 28134,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 886,
+      "word": "espèce",
+      "count": 28096,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 887,
+      "word": "doivent",
+      "count": 28094,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 888,
+      "word": "allô",
+      "count": 27992,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 889,
+      "word": "pareil",
+      "count": 27908,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 890,
+      "word": "vas-tu",
+      "count": 27844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 891,
+      "word": "soleil",
+      "count": 27823,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 892,
+      "word": "camp",
+      "count": 27788,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 893,
+      "word": "fallait",
+      "count": 27763,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 894,
+      "word": "coin",
+      "count": 27733,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 895,
+      "word": "ignore",
+      "count": 27730,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 896,
+      "word": "moitié",
+      "count": 27718,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 897,
+      "word": "you",
+      "count": 27696,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 898,
+      "word": "selon",
+      "count": 27696,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 899,
+      "word": "tenir",
+      "count": 27689,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 900,
+      "word": "grosse",
+      "count": 27629,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 901,
+      "word": "vouloir",
+      "count": 27622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 902,
+      "word": "michael",
+      "count": 27613,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 903,
+      "word": "vieille",
+      "count": 27589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 904,
+      "word": "devenu",
+      "count": 27587,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 905,
+      "word": "continuer",
+      "count": 27438,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 906,
+      "word": "rend",
+      "count": 27333,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 907,
+      "word": "sortie",
+      "count": 27301,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 908,
+      "word": "recherche",
+      "count": 27273,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 909,
+      "word": "arrière",
+      "count": 27266,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 910,
+      "word": "lire",
+      "count": 27246,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 911,
+      "word": "doucement",
+      "count": 27137,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 912,
+      "word": "joli",
+      "count": 27123,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 913,
+      "word": "avance",
+      "count": 27109,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 914,
+      "word": "exact",
+      "count": 27037,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 915,
+      "word": "disait",
+      "count": 26948,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 916,
+      "word": "club",
+      "count": 26946,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 917,
+      "word": "arrivée",
+      "count": 26902,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 918,
+      "word": "tue",
+      "count": 26853,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 919,
+      "word": "laquelle",
+      "count": 26841,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 920,
+      "word": "poser",
+      "count": 26762,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 921,
+      "word": "chaud",
+      "count": 26762,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 922,
+      "word": "aimé",
+      "count": 26712,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 923,
+      "word": "david",
+      "count": 26710,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 924,
+      "word": "fais-tu",
+      "count": 26655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 925,
+      "word": "tom",
+      "count": 26651,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 926,
+      "word": "professeur",
+      "count": 26619,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 927,
+      "word": "quitter",
+      "count": 26615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 928,
+      "word": "loi",
+      "count": 26556,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 929,
+      "word": "tueur",
+      "count": 26498,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 930,
+      "word": "donne-moi",
+      "count": 26466,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 931,
+      "word": "flics",
+      "count": 26459,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 932,
+      "word": "connaître",
+      "count": 26455,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 933,
+      "word": "lettre",
+      "count": 26437,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 934,
+      "word": "forme",
+      "count": 26420,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 935,
+      "word": "connaît",
+      "count": 26384,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 936,
+      "word": "conseil",
+      "count": 26321,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 937,
+      "word": "bar",
+      "count": 26306,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 938,
+      "word": "normal",
+      "count": 26242,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 939,
+      "word": "danger",
+      "count": 26235,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 940,
+      "word": "dangereux",
+      "count": 26231,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 941,
+      "word": "folle",
+      "count": 26212,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 942,
+      "word": "jure",
+      "count": 26199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 943,
+      "word": "tiré",
+      "count": 26123,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 944,
+      "word": "essaye",
+      "count": 26116,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 945,
+      "word": "bonnes",
+      "count": 26100,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 946,
+      "word": "offre",
+      "count": 26091,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 947,
+      "word": "but",
+      "count": 26086,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 948,
+      "word": "froid",
+      "count": 26033,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 949,
+      "word": "allez-vous",
+      "count": 25927,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 950,
+      "word": "prêts",
+      "count": 25866,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 951,
+      "word": "tranquille",
+      "count": 25861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 952,
+      "word": "gamin",
+      "count": 25847,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 953,
+      "word": "joe",
+      "count": 25803,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 954,
+      "word": "classe",
+      "count": 25755,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 955,
+      "word": "joué",
+      "count": 25739,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 956,
+      "word": "poste",
+      "count": 25731,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 957,
+      "word": "con",
+      "count": 25665,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 958,
+      "word": "mike",
+      "count": 25589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 959,
+      "word": "attaque",
+      "count": 25543,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 960,
+      "word": "boîte",
+      "count": 25539,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 961,
+      "word": "enquête",
+      "count": 25412,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 962,
+      "word": "visite",
+      "count": 25391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 963,
+      "word": "juge",
+      "count": 25363,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 964,
+      "word": "moi-même",
+      "count": 25359,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 965,
+      "word": "bord",
+      "count": 25332,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 966,
+      "word": "debout",
+      "count": 25323,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 967,
+      "word": "envoie",
+      "count": 25278,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 968,
+      "word": "preuve",
+      "count": 25213,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 969,
+      "word": "oublier",
+      "count": 25166,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 970,
+      "word": "bons",
+      "count": 25071,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 971,
+      "word": "vivant",
+      "count": 25069,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 972,
+      "word": "ciel",
+      "count": 25050,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 973,
+      "word": "lu",
+      "count": 25036,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 974,
+      "word": "touche",
+      "count": 25003,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 975,
+      "word": "aimer",
+      "count": 24969,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 976,
+      "word": "faites-vous",
+      "count": 24953,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 977,
+      "word": "télé",
+      "count": 24925,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 978,
+      "word": "met",
+      "count": 24924,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 979,
+      "word": "écouter",
+      "count": 24919,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 980,
+      "word": "serez",
+      "count": 24918,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 981,
+      "word": "ll",
+      "count": 24887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 982,
+      "word": "pourtant",
+      "count": 24861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 983,
+      "word": "change",
+      "count": 24860,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 984,
+      "word": "triste",
+      "count": 24857,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 985,
+      "word": "droite",
+      "count": 24856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 986,
+      "word": "gueule",
+      "count": 24853,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 987,
+      "word": "tombe",
+      "count": 24823,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 988,
+      "word": "sentir",
+      "count": 24811,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 989,
+      "word": "ouvrir",
+      "count": 24803,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 990,
+      "word": "travers",
+      "count": 24799,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 991,
+      "word": "santé",
+      "count": 24796,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 992,
+      "word": "dossier",
+      "count": 24767,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 993,
+      "word": "ie",
+      "count": 24760,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 994,
+      "word": "jeunes",
+      "count": 24715,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 995,
+      "word": "frank",
+      "count": 24680,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 996,
+      "word": "coucher",
+      "count": 24676,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 997,
+      "word": "cuisine",
+      "count": 24649,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 998,
+      "word": "monte",
+      "count": 24567,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 999,
+      "word": "pouvez-vous",
+      "count": 24549,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 1000,
+      "word": "signifie",
+      "count": 24512,
+      "isFunctionWord": false
+    }
+  ]
+}

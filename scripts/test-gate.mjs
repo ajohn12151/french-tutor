@@ -1,0 +1,60 @@
+// Unit tests for the Talk comprehension gate.
+//   node --test scripts/test-gate.mjs
+//
+// Runs against a throwaway database so it never touches your real progress.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { register } from "node:module";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+register("./ts-resolve-hook.mjs", import.meta.url);
+
+const dir = mkdtempSync(join(tmpdir(), "ft-test-"));
+process.env.TUTOR_DB_PATH = join(dir, "test.db");
+
+const { addCard, grade, Rating } = await import("../lib/srs.ts");
+const { talkGate, GATE_CONFIG } = await import("../lib/gate.ts");
+const { logImmersion, updateProfile } = await import("../lib/store.ts");
+
+test("locked with no core deck and no immersion", () => {
+  const gate = talkGate("fr");
+  assert.equal(gate.unlocked, false);
+  assert.equal(gate.reason, "locked");
+});
+
+test("placement credit unlocks immediately when not starting from zero", () => {
+  updateProfile({ cefr_level: "B1", placed_at: new Date().toISOString() });
+  const gate = talkGate("fr");
+  assert.equal(gate.unlocked, true);
+  assert.equal(gate.reason, "placement_credit");
+
+  // Reset for the remaining tests, which exercise the non-credited path.
+  updateProfile({ cefr_level: "A0", placed_at: null });
+});
+
+test("mastering the core deck alone is not enough without immersion hours", () => {
+  for (let i = 0; i < 10; i++) {
+    const id = addCard({ lang: "fr", type: "vocab", front: `word ${i}`, back: `mot${i}`, origin: "core" });
+    grade(id, Rating.Easy); // New -> Review (Easy skips the learning steps)
+  }
+  const gate = talkGate("fr");
+  assert.ok(gate.coreMastered / gate.coreTotal >= GATE_CONFIG.coreFractionRequired);
+  assert.equal(gate.unlocked, false, "immersion hours are still missing");
+});
+
+test("adding enough logged immersion unlocks the gate", () => {
+  logImmersion("fr", GATE_CONFIG.minImmersionMinutes, "just_right");
+  const gate = talkGate("fr");
+  assert.equal(gate.unlocked, true);
+  assert.equal(gate.reason, "threshold_met");
+});
+
+process.on("exit", () => {
+  try {
+    rmSync(dir, { recursive: true, force: true });
+  } catch {
+    /* windows sometimes holds the file handle; harmless in a temp dir */
+  }
+});

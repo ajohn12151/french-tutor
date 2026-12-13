@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0f1115"/>
+  <!-- Speech, not books: the whole app is about talking. -->
+  <path d="M256 128c-30 0-54 24-54 54v88c0 30 24 54 54 54s54-24 54-54v-88c0-30-24-54-54-54z" fill="#7c9cf5"/>
+  <path d="M170 258v12c0 47.5 38.5 86 86 86s86-38.5 86-86v-12" fill="none" stroke="#6ee7b7" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 356v40" fill="none" stroke="#6ee7b7" stroke-width="22" stroke-linecap="round"/>
+</svg>

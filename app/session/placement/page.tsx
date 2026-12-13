@@ -1,0 +1,226 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { getSpeech, waitForVoices } from "@/lib/speech";
+import { useVoiceLoop, type Turn } from "@/lib/useVoiceLoop";
+
+const LANG = "fr-FR";
+
+/**
+ * Stop after this many learner turns. Long enough to find a ceiling, short
+ * enough that a complete beginner isn't put through ten minutes of failing.
+ */
+const MAX_LEARNER_TURNS = 8;
+
+const PLACEMENT_SCENARIO = {
+  title: "Placement",
+  goal: "Just talk. It gets harder until you run out of road — that's the point.",
+  seedPrompt:
+    "You are running a placement conversation. Start extremely simple: greet them and ask their " +
+    "name. Then escalate deliberately, one step per turn — present tense small talk, then past " +
+    "tense narration, then an opinion question, then a hypothetical. Escalate faster if they " +
+    "answer fluently; drop back one step if they visibly struggle, then try once more. Never " +
+    "explain that this is a test, never comment on their level, never correct them, and never " +
+    "switch to English. Keep every turn to one or two short sentences.",
+};
+
+interface Result {
+  cefr: string;
+  confidence: "low" | "medium" | "high";
+  ceiling: string;
+  summary: string;
+  startWith: string;
+  error?: string;
+}
+
+export default function PlacementPage() {
+  const [stage, setStage] = useState<"intro" | "talking" | "scoring" | "done" | "error">("intro");
+  const [result, setResult] = useState<Result | null>(null);
+  const [bootError, setBootError] = useState<string | null>(null);
+
+  const sessionIdRef = useRef<number | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const finishedRef = useRef(false);
+
+  const countLearnerTurns = (turns: Turn[]) => turns.filter((t) => t.role === "learner").length;
+
+  const loop = useVoiceLoop({
+    lang: LANG,
+    silenceTimeoutMs: 2500, // beginners pause a lot; don't cut them off
+    shouldContinue: (turns) => countLearnerTurns(turns) < MAX_LEARNER_TURNS,
+  });
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [loop.turns, loop.interim]);
+
+  const score = useCallback(async () => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    loop.stop();
+    setStage("scoring");
+
+    try {
+      const res = await fetch("/api/placement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: sessionIdRef.current }),
+      });
+      const data = (await res.json()) as Result;
+      if (!res.ok || data.error) throw new Error(data.error ?? "Scoring failed.");
+      setResult(data);
+      setStage("done");
+    } catch (err) {
+      setBootError(err instanceof Error ? err.message : "Scoring failed.");
+      setStage("error");
+    }
+  }, [loop]);
+
+  // When the loop stops on its own (turn cap or silence), score automatically.
+  useEffect(() => {
+    if (stage !== "talking") return;
+    if (loop.phase !== "paused") return;
+    if (countLearnerTurns(loop.turns) === 0) return;
+    void score();
+  }, [loop.phase, loop.turns, stage, score]);
+
+  const begin = useCallback(async () => {
+    const speech = getSpeech();
+    if (!speech.canListen || !speech.canSpeak) {
+      setBootError(
+        "This browser can't do speech. Use Chrome, Edge, or Safari 14.5+, on localhost or HTTPS.",
+      );
+      setStage("error");
+      return;
+    }
+
+    await waitForVoices();
+
+    try {
+      const res = await fetch("/api/placement", { method: "PUT" });
+      const data = (await res.json()) as { sessionId: number };
+      sessionIdRef.current = data.sessionId;
+      setStage("talking");
+      await loop.start({ sessionId: data.sessionId, scenario: PLACEMENT_SCENARIO, opening: true });
+    } catch (err) {
+      setBootError(err instanceof Error ? err.message : "Could not start placement.");
+      setStage("error");
+    }
+  }, [loop]);
+
+  const spoken = countLearnerTurns(loop.turns);
+  const error = bootError ?? loop.error;
+
+  return (
+    <>
+      <div className="masthead">
+        <h1>
+          <Link href="/" style={{ color: "var(--text)" }}>
+            ← Placement
+          </Link>
+        </h1>
+        {stage === "talking" && (
+          <span className="level">
+            {spoken} / {MAX_LEARNER_TURNS}
+          </span>
+        )}
+      </div>
+
+      {error && <div className="banner error">{error}</div>}
+
+      {stage === "intro" && (
+        <>
+          <div className="card">
+            <h2>Five minutes, spoken</h2>
+            <p>
+              A short conversation in French that gets harder as it goes. It&apos;s supposed to
+              become too hard — where it does is the measurement.
+            </p>
+            <p style={{ marginTop: 10 }}>
+              Say whatever you can, in French. If you genuinely don&apos;t know something, say so in
+              French if you can (<em>je ne sais pas</em>) — or just stay quiet and it&apos;ll move on.
+            </p>
+          </div>
+          <button className="primary" onClick={begin}>
+            Start
+          </button>
+        </>
+      )}
+
+      {stage === "talking" && (
+        <div className="convo">
+          <div className="turns" ref={scrollRef}>
+            {loop.turns.map((t, i) => (
+              <div key={i} className={`turn ${t.role}`}>
+                {t.text}
+              </div>
+            ))}
+            {loop.interim && <div className="turn learner interim">{loop.interim}</div>}
+          </div>
+
+          <div className="mic-dock">
+            <div
+              className={
+                loop.phase === "listening"
+                  ? "mic listening"
+                  : loop.phase === "tutor"
+                    ? "mic speaking"
+                    : "mic thinking"
+              }
+              aria-hidden
+            >
+              {loop.phase === "listening" ? "◉" : loop.phase === "tutor" ? "🔊" : "…"}
+            </div>
+            <div className="status">
+              {loop.phase === "listening"
+                ? "Your turn — say what you can"
+                : loop.phase === "tutor"
+                  ? "Listen…"
+                  : "Thinking…"}
+            </div>
+            <button className="ghost" onClick={score} disabled={spoken === 0}>
+              Stop and score me now
+            </button>
+          </div>
+        </div>
+      )}
+
+      {stage === "scoring" && (
+        <div className="card">
+          <h2>Working out where you are…</h2>
+          <p>Reading back over what you said.</p>
+        </div>
+      )}
+
+      {stage === "done" && result && (
+        <>
+          <div className="card">
+            <h2 style={{ fontSize: 28, color: "var(--accent)" }}>{result.cefr}</h2>
+            <p style={{ color: "var(--text)", fontSize: 15 }}>{result.summary}</p>
+            {result.confidence === "low" && (
+              <p style={{ marginTop: 10, color: "var(--warn)" }}>
+                Low confidence — you didn&apos;t say much, so this is a rough guess. It&apos;ll
+                correct itself as you have real conversations.
+              </p>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Where you ran out of road</h2>
+            <p>{result.ceiling}</p>
+          </div>
+
+          <div className="card">
+            <h2>Start with</h2>
+            <p>{result.startWith}</p>
+          </div>
+
+          <Link href="/session/conversation">
+            <button className="primary">Start talking</button>
+          </Link>
+        </>
+      )}
+    </>
+  );
+}

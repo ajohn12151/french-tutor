@@ -1,10 +1,8 @@
-import { NextRequest } from "next/server";
-import { anthropic, buildSystemPrefix, cachedSystem, costUsd, EFFORT, MODEL } from "@/lib/anthropic";
+import { anthropic, buildSystemPrefix, cachedSystem, costUsd, EFFORT, getModel } from "@/lib/anthropic";
 import { getPack } from "@/lib/languages";
 import { appendTurn, getProfile, recentWeakSpots, recordUsage } from "@/lib/store";
 import type { TurnRecord } from "@/lib/store";
 
-export const runtime = "nodejs";
 
 interface ChatBody {
   sessionId: number;
@@ -22,7 +20,7 @@ interface ChatBody {
   opening?: boolean;
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   let body: ChatBody;
   try {
     body = (await req.json()) as ChatBody;
@@ -47,7 +45,7 @@ export async function POST(req: NextRequest) {
   let stream: ReturnType<ReturnType<typeof anthropic>["messages"]["stream"]>;
   try {
     stream = anthropic().messages.stream({
-      model: MODEL,
+      model: getModel(),
       max_tokens: 400, // voice turns are 1-3 sentences; this is a generous ceiling
       system: cachedSystem(prefix),
       output_config: { effort: EFFORT.conversation },
@@ -179,9 +177,8 @@ function buildMessages(body: ChatBody) {
 
 function describeError(err: unknown): string {
   if (err instanceof Error) {
-    if (err.message.includes("ANTHROPIC_API_KEY")) return err.message;
     if (err.message.includes("401") || err.message.toLowerCase().includes("authentication")) {
-      return "API key was rejected. Check ANTHROPIC_API_KEY in .env.local.";
+      return "Your API key was rejected. Update it in Settings.";
     }
     if (err.message.includes("429")) return "Rate limited. Wait a moment and try again.";
     return err.message;

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 
@@ -40,7 +41,7 @@ export default function SessionReview({ params }: { params: Promise<{ sessionId:
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/analyze", {
+        const res = await apiFetch("/api/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ sessionId: Number(sessionId) }),

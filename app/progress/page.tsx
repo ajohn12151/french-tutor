@@ -1,13 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { getProfile } from "@/lib/store";
 import { getPack } from "@/lib/languages";
 import { SKILL_NAMES } from "@/lib/languages/types";
 import { coverage } from "@/lib/frequency";
 import { db } from "@/lib/db";
+import { costUsd as priceUsage } from "@/lib/anthropic";
 
-export const dynamic = "force-dynamic";
 
-const PRICE = { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 };
 
 export default function Progress() {
   const profile = getProfile();
@@ -52,11 +53,13 @@ export default function Progress() {
   const pct = Math.min(100, (spokenHours / hi) * 100);
 
   const costUsd =
-    (totals.input_tokens * PRICE.input +
-      totals.output_tokens * PRICE.output +
-      totals.cache_read * PRICE.cacheRead +
-      totals.cache_write * PRICE.cacheWrite) /
-    1_000_000;
+    // Priced at the currently selected model's rates.
+    priceUsage({
+      input_tokens: totals.input_tokens,
+      output_tokens: totals.output_tokens,
+      cache_read_input_tokens: totals.cache_read,
+      cache_creation_input_tokens: totals.cache_write,
+    });
 
   const cacheTotal = totals.cache_read + totals.cache_write;
   const cacheHitRate = cacheTotal > 0 ? totals.cache_read / cacheTotal : 0;

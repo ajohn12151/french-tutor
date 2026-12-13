@@ -6,6 +6,11 @@
  * test runner, we teach Node the same resolution rule for test runs only.
  */
 export async function resolve(specifier, context, nextResolve) {
+  // The bundler imports JSON without an import attribute; Node requires one.
+  if (specifier.endsWith(".json")) {
+    return { ...(await nextResolve(specifier, context)), importAttributes: { type: "json" } };
+  }
+
   const isRelative = specifier.startsWith("./") || specifier.startsWith("../");
   const hasExtension = /\.[a-zA-Z0-9]+$/.test(specifier);
 

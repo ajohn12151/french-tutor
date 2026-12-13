@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
@@ -29,7 +30,7 @@ export default function ImmersionPage() {
   const [note, setNote] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    const res = await fetch("/api/immersion");
+    const res = await apiFetch("/api/immersion");
     const data = (await res.json()) as { gate: GateStatus };
     setGate(data.gate);
   }, []);
@@ -47,7 +48,7 @@ export default function ImmersionPage() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/immersion", {
+      const res = await apiFetch("/api/immersion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ minutes: mins, comprehension }),
@@ -67,7 +68,7 @@ export default function ImmersionPage() {
     setBuildingDeck(true);
     setError(null);
     try {
-      const res = await fetch("/api/core-vocab", { method: "POST" });
+      const res = await apiFetch("/api/core-vocab", { method: "POST" });
       const data = (await res.json()) as { added: number; total: number; error?: string };
       if (!res.ok) throw new Error(data.error ?? "Couldn't build the deck.");
       setNote(`Added ${data.added} new core words.`);

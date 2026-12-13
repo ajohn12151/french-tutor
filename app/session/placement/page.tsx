@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
@@ -62,7 +63,7 @@ export default function PlacementPage() {
     setStage("scoring");
 
     try {
-      const res = await fetch("/api/placement", {
+      const res = await apiFetch("/api/placement", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: sessionIdRef.current }),
@@ -98,7 +99,7 @@ export default function PlacementPage() {
     await waitForVoices();
 
     try {
-      const res = await fetch("/api/placement", { method: "PUT" });
+      const res = await apiFetch("/api/placement", { method: "PUT" });
       const data = (await res.json()) as { sessionId: number };
       sessionIdRef.current = data.sessionId;
       setStage("talking");

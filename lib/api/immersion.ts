@@ -1,8 +1,6 @@
-import { NextRequest } from "next/server";
 import { getProfile, logImmersion, recentImmersionLogs, totalImmersionMinutes, type Comprehension } from "@/lib/store";
 import { talkGate } from "@/lib/gate";
 
-export const runtime = "nodejs";
 
 const VALID: Comprehension[] = ["too_easy", "just_right", "too_hard"];
 
@@ -17,7 +15,7 @@ export async function GET() {
 }
 
 /** Log a chunk of external immersion (a show, a podcast, etc). */
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   const { minutes, comprehension } = (await req.json().catch(() => ({}))) as {
     minutes?: number;
     comprehension?: Comprehension;

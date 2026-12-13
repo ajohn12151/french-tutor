@@ -3,8 +3,6 @@ import { getPack } from "@/lib/languages";
 import { ensureCoreDeck } from "@/lib/core-vocab";
 import { coreMastery } from "@/lib/srs";
 
-export const runtime = "nodejs";
-export const maxDuration = 120;
 
 /** Current frequency-core deck size vs. mastered count. */
 export async function GET() {

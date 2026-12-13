@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
@@ -39,7 +40,7 @@ export default function ConversationPage() {
       await waitForVoices();
 
       try {
-        const res = await fetch("/api/session", {
+        const res = await apiFetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode: "conversation" }),
@@ -78,7 +79,7 @@ export default function ConversationPage() {
     loop.stop();
     const id = sessionIdRef.current;
     if (id) {
-      await fetch("/api/session", {
+      await apiFetch("/api/session", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

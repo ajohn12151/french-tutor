@@ -1,4 +1,4 @@
-import { anthropic, cachedSystem, costUsd, EFFORT, MODEL } from "./anthropic";
+import { anthropic, cachedSystem, costUsd, EFFORT, getModel } from "./anthropic";
 import { loadFrequencyList } from "./frequency";
 import type { LanguagePack } from "./languages/types";
 import { addCard } from "./srs";
@@ -69,7 +69,7 @@ export async function ensureCoreDeck(pack: LanguagePack, targetCount = CORE_DECK
     const words = batch.map((e) => e.word);
 
     const res = await anthropic().messages.create({
-      model: MODEL,
+      model: getModel(),
       max_tokens: 4000,
       system: cachedSystem(
         `You are building vocabulary flashcards for a learner of ${pack.name}. For each word, give a ` +

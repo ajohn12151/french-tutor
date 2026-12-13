@@ -1,14 +1,12 @@
-import { NextRequest } from "next/server";
 import { createSession, endSession, getProfile } from "@/lib/store";
 import { getPack } from "@/lib/languages";
 import { talkGate } from "@/lib/gate";
 import { db } from "@/lib/db";
 import type { Scenario } from "@/lib/languages/types";
 
-export const runtime = "nodejs";
 
 /** Start a session. Returns its id and the scenario chosen for it. */
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   const { mode = "conversation" } = (await req.json().catch(() => ({}))) as { mode?: string };
   const profile = getProfile();
   const pack = getPack(profile.lang);
@@ -34,7 +32,7 @@ export async function POST(req: NextRequest) {
 }
 
 /** End a session and record how long you actually spent talking. */
-export async function PATCH(req: NextRequest) {
+export async function PATCH(req: Request) {
   const { sessionId, durationS = 0, speakingS = 0 } = (await req.json()) as {
     sessionId: number;
     durationS?: number;

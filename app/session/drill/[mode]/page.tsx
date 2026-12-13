@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
@@ -46,7 +47,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     (async () => {
       await waitForVoices();
       try {
-        const res = await fetch("/api/drill", {
+        const res = await apiFetch("/api/drill", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode: isShadow ? "shadow" : "decode" }),

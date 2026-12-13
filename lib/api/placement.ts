@@ -1,11 +1,9 @@
-import { NextRequest } from "next/server";
-import { anthropic, cachedSystem, costUsd, EFFORT, MODEL } from "@/lib/anthropic";
+import { anthropic, cachedSystem, costUsd, EFFORT, getModel } from "@/lib/anthropic";
 import { getPack } from "@/lib/languages";
 import type { SkillScores } from "@/lib/languages/types";
 import { getProfile, getTranscript, recordUsage, updateProfile } from "@/lib/store";
 import { db } from "@/lib/db";
 
-export const runtime = "nodejs";
 
 /**
  * Placement: a short spoken conversation that escalates until the learner
@@ -73,7 +71,7 @@ export async function PUT() {
 }
 
 /** Score a finished placement conversation. */
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   const { sessionId } = (await req.json().catch(() => ({}))) as { sessionId?: number };
   if (!sessionId) return Response.json({ error: "sessionId required" }, { status: 400 });
 
@@ -116,7 +114,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const res = await anthropic().messages.create({
-      model: MODEL,
+      model: getModel(),
       max_tokens: 2000,
       system: cachedSystem(system),
       output_config: {

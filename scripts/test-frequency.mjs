@@ -10,7 +10,8 @@ import { join } from "node:path";
 register("./ts-resolve-hook.mjs", import.meta.url);
 
 const dir = mkdtempSync(join(tmpdir(), "ft-freq-"));
-process.env.TUTOR_DB_PATH = join(dir, "test.db");
+// In-memory sql.js database: never touches real progress.
+await (await import("../lib/db.ts")).initDb();
 
 const { loadFrequencyList, coverage } = await import("../lib/frequency.ts");
 const { getPack } = await import("../lib/languages/index.ts");

@@ -21,7 +21,7 @@ export const GATE_CONFIG = {
 
 export interface GateStatus {
   unlocked: boolean;
-  reason: "placement_credit" | "threshold_met" | "locked";
+  reason: "placement_credit" | "demo" | "threshold_met" | "locked";
   coreMastered: number;
   coreTotal: number;
   immersionMinutes: number;
@@ -36,10 +36,11 @@ export function talkGate(lang: string): GateStatus {
   // Placement measured real comprehension already — a language you didn't
   // start from zero clears the gate immediately, same as everyone else would
   // once their numbers catch up.
-  if (profile.placed_at && profile.cefr_level !== "A0") {
+  const placementCredit = Boolean(profile.placed_at && profile.cefr_level !== "A0");
+  if (placementCredit || profile.demo_unlocked) {
     return {
       unlocked: true,
-      reason: "placement_credit",
+      reason: placementCredit ? "placement_credit" : "demo",
       coreMastered: mastered,
       coreTotal: total,
       immersionMinutes,

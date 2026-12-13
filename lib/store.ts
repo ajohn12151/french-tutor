@@ -11,6 +11,8 @@ export interface Profile {
   skill_scores: SkillScores;
   goals: string;
   placed_at: string | null;
+  /** Set by the "Unlock Talk for a demo" link; bypasses the comprehension gate. */
+  demo_unlocked: boolean;
 }
 
 export interface TurnRecord {
@@ -29,13 +31,13 @@ const DEFAULT_SKILLS: SkillScores = {
 
 export function getProfile(): Profile {
   const row = db()
-    .prepare("SELECT lang, cefr_level, skill_scores, goals, placed_at FROM learner_profile WHERE id = 1")
+    .prepare("SELECT lang, cefr_level, skill_scores, goals, placed_at, demo_unlocked FROM learner_profile WHERE id = 1")
     .get() as Record<string, unknown> | undefined;
 
   if (!row) {
     // migrate() guarantees the row, so this only fires if someone deleted it.
     db().exec("INSERT OR IGNORE INTO learner_profile (id) VALUES (1)");
-    return { lang: "fr", cefr_level: "A0", skill_scores: DEFAULT_SKILLS, goals: "", placed_at: null };
+    return { lang: "fr", cefr_level: "A0", skill_scores: DEFAULT_SKILLS, goals: "", placed_at: null, demo_unlocked: false };
   }
 
   return {
@@ -44,10 +46,11 @@ export function getProfile(): Profile {
     skill_scores: parseSkills(row.skill_scores),
     goals: String(row.goals ?? ""),
     placed_at: row.placed_at ? String(row.placed_at) : null,
+    demo_unlocked: Boolean(row.demo_unlocked),
   };
 }
 
-export function updateProfile(patch: Partial<Omit<Profile, "skill_scores">> & { skill_scores?: Partial<SkillScores> }): void {
+export function updateProfile(patch: Partial<Omit<Profile, "skill_scores" | "demo_unlocked">> & { skill_scores?: Partial<SkillScores> }): void {
   const current = getProfile();
   const merged: Profile = {
     lang: patch.lang ?? current.lang,
@@ -55,6 +58,7 @@ export function updateProfile(patch: Partial<Omit<Profile, "skill_scores">> & { 
     goals: patch.goals ?? current.goals,
     placed_at: patch.placed_at !== undefined ? patch.placed_at : current.placed_at,
     skill_scores: { ...current.skill_scores, ...(patch.skill_scores ?? {}) },
+    demo_unlocked: current.demo_unlocked,
   };
 
   db()
@@ -71,6 +75,11 @@ export function updateProfile(patch: Partial<Omit<Profile, "skill_scores">> & { 
       merged.goals,
       merged.placed_at,
     );
+}
+
+/** Let a visitor try Talk without meeting the comprehension gate. */
+export function unlockDemo(): void {
+  db().prepare("UPDATE learner_profile SET demo_unlocked = 1 WHERE id = 1").run();
 }
 
 function parseSkills(raw: unknown): SkillScores {

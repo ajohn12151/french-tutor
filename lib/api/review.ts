@@ -1,8 +1,6 @@
-import { NextRequest } from "next/server";
 import { dueCards, dueCount, grade, ratingFromSpokenAnswer, Rating, type Grade } from "@/lib/srs";
 import { getProfile, createSession, endSession } from "@/lib/store";
 
-export const runtime = "nodejs";
 
 /** Fetch the current due queue. */
 export async function GET() {
@@ -18,7 +16,7 @@ export async function GET() {
  * Grading happens server-side so the rating rule lives in one place and can be
  * tuned without shipping new client code.
  */
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as {
     cardId?: number;
     said?: string;
@@ -54,7 +52,7 @@ export async function POST(req: NextRequest) {
 }
 
 /** Close out a review session. */
-export async function PATCH(req: NextRequest) {
+export async function PATCH(req: Request) {
   const { sessionId, durationS = 0, speakingS = 0 } = (await req.json()) as {
     sessionId: number;
     durationS?: number;

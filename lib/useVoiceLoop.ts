@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useRef, useState } from "react";
 import { getSpeech } from "./speech";
 import { readSSE } from "./sse";
@@ -61,7 +62,7 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
       setPhase("thinking");
       setInterim("");
 
-      const res = await fetch("/api/chat", {
+      const res = await apiFetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

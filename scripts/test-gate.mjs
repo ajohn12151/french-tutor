@@ -12,7 +12,8 @@ import { join } from "node:path";
 register("./ts-resolve-hook.mjs", import.meta.url);
 
 const dir = mkdtempSync(join(tmpdir(), "ft-test-"));
-process.env.TUTOR_DB_PATH = join(dir, "test.db");
+// In-memory sql.js database: never touches real progress.
+await (await import("../lib/db.ts")).initDb();
 
 const { addCard, grade, Rating } = await import("../lib/srs.ts");
 const { talkGate, GATE_CONFIG } = await import("../lib/gate.ts");

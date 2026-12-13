@@ -1,12 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { getProfile } from "@/lib/store";
 import { getPack } from "@/lib/languages";
 import { talkGate } from "@/lib/gate";
 import { db } from "@/lib/db";
+import { useState } from "react";
+import { unlockDemo } from "@/lib/store";
+import { getApiKey } from "@/lib/anthropic";
 
-export const dynamic = "force-dynamic";
 
 export default function Home() {
+  const [, rerender] = useState(0);
   const profile = getProfile();
   const pack = getPack(profile.lang);
 
@@ -45,10 +50,22 @@ export default function Home() {
     <>
       <div className="masthead">
         <h1>French</h1>
-        <Link href="/progress" className="level">
-          {profile.cefr_level} · {spokenHours.toFixed(1)}h
-        </Link>
+        <div className="row" style={{ gap: 14 }}>
+          <Link href="/progress" className="level">
+            {profile.cefr_level} · {spokenHours.toFixed(1)}h
+          </Link>
+          <Link href="/settings" className="level">
+            Settings
+          </Link>
+        </div>
       </div>
+
+      {!getApiKey() && (
+        <div className="banner warn">
+          You&apos;re looking around without a Claude API key. Anything that talks to the tutor needs one:{" "}
+          <Link href="/settings">add it in Settings</Link>.
+        </div>
+      )}
 
       {!profile.placed_at && (
         <>
@@ -71,15 +88,25 @@ export default function Home() {
           </button>
         </Link>
       ) : (
-        <Link href="/session/immersion" style={{ display: "block" }}>
-          <div className="card" style={{ marginBottom: 18 }}>
+        <div className="card" style={{ marginBottom: 18 }}>
+          <Link href="/session/immersion">
             <h2>Talk is locked</h2>
             <p>
               Core vocab {gate.coreMastered}/{gate.coreTotal} mastered · {(gate.immersionMinutes / 60).toFixed(1)}h
               immersion logged. Comprehension comes first — build the deck and log hours in Immersion.
             </p>
-          </div>
-        </Link>
+          </Link>
+          <button
+            className="ghost"
+            style={{ marginTop: 12, minHeight: 40, padding: "0 14px" }}
+            onClick={() => {
+              unlockDemo();
+              rerender((n) => n + 1);
+            }}
+          >
+            Unlock Talk for a demo
+          </button>
+        </div>
       )}
 
       <Link href="/session/immersion">
@@ -121,6 +148,13 @@ export default function Home() {
               ? "The same sentences at real speed, with the ne dropped and the vowels swallowed."
               : "Unlocks after your first conversation."}
           </p>
+        </div>
+      </Link>
+
+      <Link href="/session/pairs">
+        <div className="card">
+          <h2>Sound pairs</h2>
+          <p>tu or tout? vin or vais? Hear the difference, then say it. No API key needed.</p>
         </div>
       </Link>
 

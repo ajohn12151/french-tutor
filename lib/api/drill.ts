@@ -1,10 +1,8 @@
-import { NextRequest } from "next/server";
-import { anthropic, cachedSystem, costUsd, EFFORT, MODEL } from "@/lib/anthropic";
+import { anthropic, cachedSystem, costUsd, EFFORT, getModel } from "@/lib/anthropic";
 import { getPack } from "@/lib/languages";
 import { getProfile } from "@/lib/store";
 import { db } from "@/lib/db";
 
-export const runtime = "nodejs";
 
 /**
  * Material for shadowing and fast-speech decoding.
@@ -53,7 +51,7 @@ interface DecodeLine {
   whatChanged: string;
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   const { mode, sessionId } = (await req.json().catch(() => ({}))) as {
     mode?: "shadow" | "decode";
     sessionId?: number;
@@ -79,7 +77,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const res = await anthropic().messages.create({
-      model: MODEL,
+      model: getModel(),
       max_tokens: 2000,
       system: cachedSystem(
         [

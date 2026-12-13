@@ -1,26 +1,190 @@
-import { DatabaseSync } from "node:sqlite";
-import path from "node:path";
+import initSqlJs, { type Database, type SqlValue } from "sql.js";
 
 /**
- * Single-user local storage. One SQLite file at the project root.
+ * Per-browser storage: the same SQLite schema, run in the browser via sql.js
+ * (SQLite compiled to WASM) and saved to IndexedDB after every write.
  *
- * Uses Node's built-in `node:sqlite` rather than better-sqlite3 so there's no
- * native compile step on Windows. It's flagged experimental by Node, which for
- * a personal app on a pinned Node version is an acceptable trade — the API is
- * a close match for better-sqlite3 if it ever needs swapping.
+ * Each visitor's learning data stays on their own device; there is no server
+ * database. `db()` is synchronous like the old node:sqlite handle, so callers
+ * didn't change. `initDb()` must have resolved first (the Boot component and
+ * the test scripts await it).
  */
 
-const DB_PATH = process.env.TUTOR_DB_PATH ?? path.join(process.cwd(), "tutor.db");
+type Params = (SqlValue | undefined)[];
 
-let _db: DatabaseSync | null = null;
+export interface Stmt {
+  get(...params: Params): Record<string, unknown> | undefined;
+  all(...params: Params): Record<string, unknown>[];
+  run(...params: Params): { lastInsertRowid: number; changes: number };
+}
 
-export function db(): DatabaseSync {
-  if (_db) return _db;
-  _db = new DatabaseSync(DB_PATH);
-  _db.exec("PRAGMA journal_mode = WAL");
-  _db.exec("PRAGMA foreign_keys = ON");
-  migrate(_db);
+export interface Db {
+  prepare(sql: string): Stmt;
+  exec(sql: string): void;
+}
+
+let _raw: Database | null = null;
+let _db: Db | null = null;
+let _sql: Awaited<ReturnType<typeof initSqlJs>> | null = null;
+
+const isBrowser = typeof window !== "undefined";
+const IDB_NAME = "french-tutor";
+const IDB_STORE = "kv";
+const IDB_KEY = "tutor.db";
+
+export function db(): Db {
+  if (!_db) throw new Error("Database not ready: initDb() has not finished.");
   return _db;
+}
+
+/** Load sql.js and the saved database (or a fresh one). Safe to call repeatedly. */
+export async function initDb(): Promise<void> {
+  if (_db) return;
+  _sql ??= await initSqlJs(isBrowser ? { locateFile: () => "/sql-wasm.wasm" } : undefined);
+  const saved = isBrowser ? await idbGet() : null;
+  open(new _sql.Database(saved ?? undefined));
+}
+
+/** Replace the current database with an uploaded tutor.db file. */
+export async function importDb(bytes: Uint8Array): Promise<void> {
+  await initDb();
+  const next = new _sql!.Database(bytes);
+  try {
+    // Fail before touching the current data if the file isn't a tutor database.
+    next.exec("SELECT 1 FROM learner_profile LIMIT 1");
+  } catch (err) {
+    next.close();
+    throw err;
+  }
+  const prev = _raw;
+  open(next);
+  prev?.close();
+  await persistNow();
+}
+
+export function exportDb(): Uint8Array {
+  if (!_raw) throw new Error("Database not ready.");
+  const bytes = _raw.export();
+  _raw.exec("PRAGMA foreign_keys = ON"); // export() resets connection pragmas
+  return bytes;
+}
+
+/** Wipe everything (Settings -> reset). */
+export async function resetDb(): Promise<void> {
+  await initDb();
+  _raw?.close();
+  open(new _sql!.Database());
+  await persistNow();
+}
+
+function open(raw: Database): void {
+  _raw = raw;
+  const clean = (p: Params) => p.map((v) => (v === undefined ? null : v));
+  const lastId = () => Number(raw.exec("SELECT last_insert_rowid()")[0]?.values[0]?.[0] ?? 0);
+  _db = {
+    prepare(sql) {
+      const rows = (params: Params, first: boolean) => {
+        const st = raw.prepare(sql);
+        try {
+          st.bind(clean(params));
+          const out: Record<string, unknown>[] = [];
+          while (st.step()) {
+            out.push(st.getAsObject());
+            if (first) break;
+          }
+          return out;
+        } finally {
+          st.free();
+        }
+      };
+      return {
+        get: (...p) => rows(p, true)[0],
+        all: (...p) => rows(p, false),
+        run: (...p) => {
+          raw.run(sql, clean(p));
+          const changes = raw.getRowsModified();
+          schedulePersist();
+          return { lastInsertRowid: lastId(), changes };
+        },
+      };
+    },
+    exec(sql) {
+      raw.exec(sql);
+      schedulePersist();
+    },
+  };
+  raw.exec("PRAGMA foreign_keys = ON");
+  migrate(_db);
+}
+
+let timer: ReturnType<typeof setTimeout> | null = null;
+/** Set when another tab saved after we loaded: saving now would overwrite its work. */
+let stale = false;
+const channel = isBrowser && "BroadcastChannel" in window ? new BroadcastChannel(IDB_NAME) : null;
+
+/** Boot listens for this and shows a banner; saving must never fail silently. */
+function reportProblem(message: string): void {
+  window.dispatchEvent(new CustomEvent("tutor-db-problem", { detail: message }));
+}
+
+function schedulePersist(): void {
+  if (!isBrowser) return;
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(() => void persistNow(), 300);
+}
+
+async function persistNow(): Promise<void> {
+  if (!isBrowser || !_raw) return;
+  if (timer) clearTimeout(timer);
+  timer = null;
+  if (stale) {
+    reportProblem("Your progress changed in another tab. Reload this page before continuing, or this tab's changes won't be saved.");
+    return;
+  }
+  try {
+    await idbPut(exportDb());
+    channel?.postMessage("saved");
+  } catch (err) {
+    reportProblem(`Couldn't save progress in this browser (${err instanceof Error ? err.message : String(err)}). Export a backup in Settings.`);
+  }
+}
+
+if (isBrowser) {
+  // Don't lose the last 300ms of writes when the tab closes.
+  window.addEventListener("pagehide", () => void persistNow());
+  channel?.addEventListener("message", () => {
+    stale = true;
+  });
+  // Ask the browser not to evict our IndexedDB under storage pressure.
+  void navigator.storage?.persist?.().catch(() => {});
+}
+
+function idb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGet(): Promise<Uint8Array | null> {
+  const d = await idb();
+  return new Promise((resolve, reject) => {
+    const req = d.transaction(IDB_STORE).objectStore(IDB_STORE).get(IDB_KEY);
+    req.onsuccess = () => resolve((req.result as Uint8Array | undefined) ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbPut(bytes: Uint8Array): Promise<void> {
+  const d = await idb();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put(bytes, IDB_KEY);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
 }
 
 const SCHEMA = `
@@ -134,21 +298,19 @@ CREATE TABLE IF NOT EXISTS immersion_logs (
 CREATE INDEX IF NOT EXISTS idx_immersion_lang ON immersion_logs(lang, logged_at);
 `;
 
-function migrate(d: DatabaseSync): void {
+function migrate(d: Db): void {
   d.exec(SCHEMA);
   // Guarantee the singleton profile row exists so callers never handle "no profile yet".
   d.exec("INSERT OR IGNORE INTO learner_profile (id) VALUES (1)");
-  // cards predates the frequency-core deck; added via ALTER rather than a
-  // schema rewrite so existing rows default to 'conversation' (mistake-sourced).
-  try {
-    d.exec("ALTER TABLE cards ADD COLUMN origin TEXT NOT NULL DEFAULT 'conversation'");
-  } catch {
-    /* column already exists */
+  // Columns added after the first schema; ALTER so older tutor.db files upgrade in place.
+  for (const alter of [
+    "ALTER TABLE cards ADD COLUMN origin TEXT NOT NULL DEFAULT 'conversation'",
+    "ALTER TABLE learner_profile ADD COLUMN demo_unlocked INTEGER NOT NULL DEFAULT 0",
+  ]) {
+    try {
+      d.exec(alter);
+    } catch {
+      /* column already exists */
+    }
   }
-}
-
-/** Force schema creation without going through a request. Used by scripts/db-init.mjs. */
-export function initDb(): string {
-  db();
-  return DB_PATH;
 }

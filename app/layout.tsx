@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Boot from "./Boot";
 
 export const metadata: Metadata = {
   title: "French",
-  description: "Personal speaking-first French tutor",
+  description: "Speaking-first AI French tutor. Bring your own Claude API key.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <div className="shell">{children}</div>
+        <div className="shell">
+          <Boot>{children}</Boot>
+        </div>
       </body>
     </html>
   );

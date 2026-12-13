@@ -1,22 +1,16 @@
-import { readFileSync, existsSync } from "node:fs";
-import path from "node:path";
+import frFrequency from "../data/fr-frequency-1000.json";
 import { db } from "./db";
 import type { FrequencyEntry, LanguagePack } from "./languages/types";
 
-/**
- * Server-only access to the frequency list.
- *
- * Kept out of the LanguagePack object on purpose: the list is ~100KB and any
- * client component that transitively imported the pack would ship the whole
- * thing to the browser for no reason.
- */
-
+/** Frequency lists ship in the bundle (~100KB for French), keyed by the pack's file name. */
 interface FrequencyFile {
   source: string;
   license: string;
   count: number;
   words: FrequencyEntry[];
 }
+
+const FILES: Record<string, unknown> = { "fr-frequency-1000.json": frFrequency };
 
 const cache = new Map<string, FrequencyEntry[]>();
 
@@ -26,16 +20,12 @@ export function loadFrequencyList(pack: LanguagePack): FrequencyEntry[] {
   const cached = cache.get(pack.code);
   if (cached) return cached;
 
-  const file = path.join(process.cwd(), "data", pack.frequencyFile);
-  if (!existsSync(file)) {
-    // Not fatal — the app works without it, it just can't report coverage.
-    console.warn(
-      `[frequency] ${pack.frequencyFile} is missing. Run: node scripts/fetch-frequency.mjs`,
-    );
+  const parsed = (FILES[pack.frequencyFile] as FrequencyFile | undefined) ?? null;
+  if (!parsed) {
+    // Not fatal: the app works without it, it just can't report coverage.
+    console.warn(`[frequency] ${pack.frequencyFile} is not bundled. Run: node scripts/fetch-frequency.mjs`);
     return [];
   }
-
-  const parsed = JSON.parse(readFileSync(file, "utf8")) as FrequencyFile;
   cache.set(pack.code, parsed.words);
   return parsed.words;
 }

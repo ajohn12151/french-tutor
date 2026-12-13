@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
@@ -51,7 +52,7 @@ export default function ReviewPage() {
     (async () => {
       await waitForVoices();
       try {
-        const res = await fetch("/api/review");
+        const res = await apiFetch("/api/review");
         const data = (await res.json()) as { cards: Card[]; sessionId: number | null };
         sessionIdRef.current = data.sessionId;
         setQueue(data.cards);
@@ -97,7 +98,7 @@ export default function ReviewPage() {
       if (!card) return;
       setPhase("grading");
       try {
-        const res = await fetch("/api/review", {
+        const res = await apiFetch("/api/review", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -129,7 +130,7 @@ export default function ReviewPage() {
     setReviewed((n) => n + 1);
     if (index + 1 >= queue.length) {
       if (sessionIdRef.current) {
-        await fetch("/api/review", {
+        await apiFetch("/api/review", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

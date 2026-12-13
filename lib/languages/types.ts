@@ -82,9 +82,8 @@ export interface LanguagePack {
 
   /**
    * Filename under data/ holding this language's frequency list, or null if
-   * one hasn't been sourced yet. Deliberately a filename rather than the data
-   * itself: the list is ~100KB and must never be bundled into the client. Load
-   * it server-side with `loadFrequencyList()` from lib/frequency.ts.
+   * one hasn't been sourced yet. Load it with `loadFrequencyList()` from
+   * lib/frequency.ts, which maps this name to the bundled JSON.
    */
   frequencyFile: string | null;
 

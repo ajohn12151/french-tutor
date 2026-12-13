@@ -1,26 +1,47 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { LanguagePack, SkillScores } from "./languages/types";
 
-export const MODEL = "claude-opus-5";
-
 /**
- * Opus 5 pricing, $ per million tokens. Cache writes bill at 1.25x input,
- * cache reads at 0.1x. Used only for the cost readout on the progress screen —
- * there's no billing logic depending on it.
+ * Bring-your-own-key: the visitor's key and model choice live in this
+ * browser's localStorage and requests go straight from the browser to
+ * api.anthropic.com. No server of ours ever sees the key.
  */
-const PRICE = { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 } as const;
+export const MODELS = {
+  "claude-sonnet-5-5": { label: "Sonnet 5.5 (default: fast, cheap)", input: 2, output: 10, cacheRead: 0.1 },
+  "claude-opus-5-5": { label: "Opus 5.5 (best, slower)", input: 4, output: 20, cacheRead: 0.2 },
+  "claude-haiku-5-5": { label: "Haiku 5.5 (cheapest)", input: 0.1, output: 0.5, cacheRead: 0.01 },
+} as const;
+export type ModelId = keyof typeof MODELS;
+export const DEFAULT_MODEL: ModelId = "claude-sonnet-5-5";
+
+const KEY_STORAGE = "tutor.apiKey";
+const MODEL_STORAGE = "tutor.model";
+
+export function getApiKey(): string | null {
+  return typeof localStorage === "undefined" ? null : localStorage.getItem(KEY_STORAGE);
+}
+
+export function getModel(): ModelId {
+  const m = typeof localStorage === "undefined" ? null : localStorage.getItem(MODEL_STORAGE);
+  return m && m in MODELS ? (m as ModelId) : DEFAULT_MODEL;
+}
+
+export function saveSettings(opts: { apiKey?: string | null; model?: ModelId }): void {
+  if (opts.apiKey !== undefined) {
+    if (opts.apiKey) localStorage.setItem(KEY_STORAGE, opts.apiKey.trim());
+    else localStorage.removeItem(KEY_STORAGE);
+    _client = null;
+  }
+  if (opts.model) localStorage.setItem(MODEL_STORAGE, opts.model);
+}
 
 let _client: Anthropic | null = null;
 
 export function anthropic(): Anthropic {
   if (!_client) {
-    if (!process.env.ANTHROPIC_API_KEY) {
-      throw new Error(
-        "ANTHROPIC_API_KEY is not set. Copy .env.local.example to .env.local and add your key " +
-          "from https://console.anthropic.com/settings/keys",
-      );
-    }
-    _client = new Anthropic();
+    const apiKey = getApiKey();
+    if (!apiKey) throw new Error("No Claude API key yet. Add one in Settings.");
+    _client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   }
   return _client;
 }
@@ -34,6 +55,9 @@ export interface Usage {
 
 export function costUsd(u: Usage): number {
   const m = 1_000_000;
+  const p = MODELS[getModel()];
+  // Cache writes bill at 1.25x input.
+  const PRICE = { ...p, cacheWrite: p.input * 1.25 };
   return (
     (u.input_tokens * PRICE.input +
       u.output_tokens * PRICE.output +

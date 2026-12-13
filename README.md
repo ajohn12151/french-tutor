@@ -1,13 +1,29 @@
 # French
 
-A personal, speaking-first French tutor. Single user, runs on your machine, data stays in a local
-SQLite file.
+A speaking-first French tutor. You talk, it talks back, and afterwards it turns your mistakes into
+spoken flashcards.
+
+**Live demo:** LIVE_URL. Bring your own Claude API key; it stays in your browser.
 
 The premise: conversational ability comes from **hours of intelligible speaking practice with
 targeted correction**. Everything here exists to make those hours denser, not to pretend you need
 fewer of them.
 
 ---
+
+## How it runs
+
+Everything runs in the browser. There is no backend:
+
+- **Your API key** is kept in the browser's `localStorage`. Requests go straight from the page to
+  `api.anthropic.com` (the SDK's browser mode). Nothing logs, stores or forwards the key.
+- **Your progress** is a SQLite database ([sql.js](https://sql.js.org), SQLite compiled to WASM)
+  saved in IndexedDB. Same schema as the old local version. Settings can export it as `tutor.db`,
+  or import one (for example from an older local install; stop that dev server first so its WAL is
+  checkpointed).
+- **Model**: Sonnet 5.5 by default, switchable to Opus 5.5 or Haiku 5.5 in Settings.
+
+So it deploys as a static site (Vercel free tier) and costs the host nothing.
 
 ## Setup
 
@@ -18,29 +34,22 @@ fewer of them.
 3. **Billing → add a payment method.** There's no usable free tier for the API.
 4. **API keys → Create key** → copy it
 
-Expect a few dollars a month at ~30 min/day. The stable part of the tutor's prompt is cached, so
-you're mostly paying for your own words and the tutor's replies.
+A 10-minute conversation costs a few cents on Sonnet. The stable part of the tutor's prompt is cached,
+so you're mostly paying for your own words and the tutor's replies.
 
-### 2. Configure
-
-```bash
-cp .env.local.example .env.local
-# paste your key into .env.local
-npm run check-key      # confirms the key works and prints a French greeting
-```
-
-### 3. Run
+### 2. Run
 
 ```bash
-npm run db:init         # creates tutor.db (idempotent)
-npm run fetch-frequency # downloads the spoken-French frequency list (once)
+npm install
 npm run dev             # http://localhost:3000
 ```
 
-Open it in **Chrome, Edge, or Safari 14.5+**. Firefox has speech recognition disabled by default and
-won't work.
+Paste the key on the first-run screen. Open it in **Chrome, Edge, or Safari 14.5+**. Firefox has
+speech recognition disabled by default and won't work.
 
 First run: take the placement. Five spoken minutes, and it stops the tutor guessing at your level.
+Just looking? **Unlock Talk for a demo** on the home screen skips the comprehension gate, and
+**Sound pairs** works with no key at all.
 
 ---
 
@@ -97,6 +106,10 @@ flashcards you answer **out loud**, scheduled with FSRS-6 so they return right b
 not after. Trains rhythm and intonation. (The evidence for shadowing is specifically about prosody
 and overall comprehensibility, not individual sounds — so that's what it claims to do.)
 
+**Sound pairs** — minimal pairs for the sounds English speakers merge (*tu*/*tout*, *rue*/*roue*,
+*vin*/*vais*, *un*/*une*). You hear one word and pick which it was, then say it and see which word the
+recognizer heard. Misses become phoneme flashcards in Review. Runs without an API key.
+
 **Decode** — the same sentences at real conversational speed, with the *ne* dropped and the vowels
 swallowed (*chais pas*, *t'as*, *y'a*). This is the gap between the French you can read and the
 French people actually speak.
@@ -129,15 +142,13 @@ Honest timeline: FSI rates French Category I — about **600–750 hours** to pr
 ```bash
 npm run dev             # dev server
 npm run dev:https       # dev server with a local cert, for phone use
-npm run check-key       # verify your API key works
-npm run db:init         # create/upgrade tutor.db
 npm run fetch-frequency # (re)download the spoken frequency list (add `-- es|zh|hi` for other languages)
-npm run test            # unit tests for scheduling, grading, and coverage
+npm run test            # unit tests for scheduling, grading, coverage, gate, minimal pairs
 npm run typecheck       # tsc --noEmit
 npm run build           # production build
 ```
 
-Your data is one file: `tutor.db`. Back it up by copying it.
+Your data lives in your browser. Back it up with **Settings → Export tutor.db**.
 
 ---
 
@@ -152,29 +163,34 @@ app/
   session/immersion/           log external immersion + build the frequency-core deck
   session/review/              spoken flashcard drill
   session/drill/[mode]/        shadow | decode
+  session/pairs/               minimal-pair hear-then-say drill
   review/[sessionId]/          post-session report
-  api/chat/                    streaming tutor turns
-  api/analyze/                 repair pass -> findings -> cards
-  api/placement/               placement scoring
-  api/review/                  due queue + grading
-  api/drill/                   shadow + fast-speech material
-  api/session/                 session lifecycle + scenario choice + Talk gate check
-  api/immersion/                log/read immersion minutes + gate status
-  api/core-vocab/                build/top up the frequency-core deck
+  settings/                    API key, model, import/export/reset data
+  Boot.tsx, KeySetup.tsx       loads the in-browser DB; first-run key screen
 lib/
-  anthropic.ts                 client, cached prompt prefix, effort presets
-  db.ts                        schema + connection (node:sqlite, no native build)
+  api/                         former route handlers, now run in the browser via apiFetch()
+    chat.ts                    streaming tutor turns
+    analyze.ts                 repair pass -> findings -> cards
+    placement.ts               placement scoring
+    review.ts                  due queue + grading
+    drill.ts                   shadow + fast-speech material
+    session.ts                 session lifecycle + scenario choice + Talk gate check
+    immersion.ts               log/read immersion minutes + gate status
+    core-vocab.ts              build/top up the frequency-core deck
+  anthropic.ts                 BYO-key browser client, model choice, cached prompt prefix, effort presets
+  db.ts                        schema + sql.js connection, persisted to IndexedDB
+  pairs.ts                     minimal pairs from the language pack + recognizer matching
   store.ts                     typed row access
   srs.ts                       ts-fsrs wrapper + spoken-answer grading + core-deck mastery
   core-vocab.ts                  frequency-core flashcards (gloss + example), generated via Claude
   gate.ts                        whether Talk is unlocked yet
-  frequency.ts                  server-side frequency list + coverage
+  frequency.ts                 bundled frequency list + coverage
   useVoiceLoop.ts              shared turn-taking loop
   speech/                      SpeechProvider seam + browser implementation
   languages/                   LanguagePack seam + French pack
-data/                          downloaded frequency list
+data/                          downloaded frequency list (bundled)
+public/sql-wasm.wasm           SQLite WASM binary (copied from node_modules/sql.js/dist)
 scripts/                       setup and test scripts
-tutor.db                       your data (gitignored)
 ```
 
 ### The two seams
@@ -200,8 +216,10 @@ input.
   *tout*, that's a genuine /y/–/u/ signal. It's a decent proxy, not measurement. Phoneme-level
   scoring would mean adding Azure Pronunciation Assessment (it supports fr-FR at phoneme level;
   its prosody and content scores are en-US only).
-- **`node:sqlite` is flagged experimental by Node.** Chosen over `better-sqlite3` to avoid a native
-  compile on Windows. Fine for a personal app on a pinned Node version.
+- **Data is per browser.** Clearing site data deletes progress; export a backup first. Moving to
+  another device means export, then import there.
+- **A key in `localStorage` is readable by any script on the page.** The site loads no third-party
+  scripts, but if that matters to you, remove the key in Settings when you're done.
 - **The frequency list is downloaded, not generated.** `npm run fetch-frequency` pulls
   hermitdave/FrequencyWords (MIT, OpenSubtitles 2018 French) — film dialogue, which is the right
   corpus, since the ~94% coverage figure applies to *spoken* language. It was not model-generated
@@ -217,9 +235,6 @@ input.
   then Spanish. `fetch-frequency.mjs` already takes a language code, but only French has a
   hand-curated function-word list — the others treat every word as a content word for now.
 - ElevenLabs voice (interface is there; the implementation isn't)
-- Isolated phoneme drills for individual trouble spots — currently they're tracked and reported on
-  the progress screen, and surface through conversation corrections, but there's no dedicated
-  minimal-pair exercise yet
 - The Immersion gate's thresholds (`lib/gate.ts`'s `GATE_CONFIG`) are reasonable defaults, not tuned
   numbers — expect to adjust `coreFractionRequired` and `minImmersionMinutes` once it's clear where
   the gate should actually sit.

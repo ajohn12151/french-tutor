@@ -1,0 +1,26 @@
+// Unit tests for minimal-pair extraction and matching.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { register } from "node:module";
+
+register("./ts-resolve-hook.mjs", import.meta.url);
+
+const { minimalPairs, whichWordHeard } = await import("../lib/pairs.ts");
+const { getPack } = await import("../lib/languages/index.ts");
+
+const pairs = minimalPairs(getPack("fr"));
+const find = (w) => pairs.find((p) => p.a.word === w);
+
+test("pairs come from phoneme trouble spots, split into word + gloss", () => {
+  assert.ok(pairs.length >= 8);
+  assert.deepEqual(find("tu").b, { word: "tout", gloss: "all" });
+  assert.deepEqual(find("un").b, { word: "une", gloss: "" });
+});
+
+test("matching is accent- and case-insensitive and picks the right side", () => {
+  assert.equal(whichWordHeard("Tout", find("tu")), "b");
+  assert.equal(whichWordHeard("tu", find("tu")), "a");
+  assert.equal(whichWordHeard("une", find("un")), "b");
+  assert.equal(whichWordHeard("un", find("un")), "a");
+  assert.equal(whichWordHeard("peut-être", find("tu")), null);
+});

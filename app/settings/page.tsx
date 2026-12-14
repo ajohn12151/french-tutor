@@ -6,6 +6,7 @@ import Link from "next/link";
 import { exportDb, importDb, resetDb } from "@/lib/db";
 import { saveSettings } from "@/lib/anthropic";
 import KeySetup from "../KeySetup";
+import SoundCheck from "../SoundCheck";
 
 export default function Settings() {
   const [note, setNote] = useState<string | null>(null);
@@ -46,6 +47,8 @@ export default function Settings() {
       </div>
 
       {note && <div className="banner warn">{note}</div>}
+
+      <SoundCheck />
 
       <KeySetup onDone={() => setNote("Saved.")} />
       <button

@@ -70,7 +70,7 @@ export function VoiceCheck() {
     <div className="banner warn">
       No {activePack().name} voice on this device, so playback may be silent. iPhone: Settings, Accessibility,
       Spoken Content, Voices. Android: Settings, Text-to-speech, install the {activePack().name} voice data.
-      Also check the phone isn&apos;t on silent.
+      Also check the phone isn&apos;t on silent. <Link href="/settings">Run the sound check</Link>.
     </div>
   );
 }

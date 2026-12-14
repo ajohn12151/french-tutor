@@ -1,0 +1,142 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { activePack } from "@/lib/store";
+import { getSpeech, waitForVoices } from "@/lib/speech";
+
+/**
+ * Settings card that shows what this phone can actually do: plain audio,
+ * text-to-speech voices and speech recognition. Each one fails for a
+ * different reason, so test them separately.
+ */
+export default function SoundCheck() {
+  const [info, setInfo] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const pack = activePack();
+
+  useEffect(() => {
+    void waitForVoices(3000).then(() => {
+      const voices = typeof speechSynthesis === "undefined" ? [] : speechSynthesis.getVoices();
+      const base = pack.bcp47.split("-")[0];
+      const mine = voices.filter((v) => v.lang.replace("_", "-").startsWith(base));
+      setInfo({
+        Browser: browserName(),
+        "Can speak": getSpeech().canSpeak ? "yes" : "no",
+        "Voices on this phone": String(voices.length),
+        [`${pack.name} voices`]: mine.length ? mine.map((v) => v.name).join(", ") : "none",
+        "Can listen": getSpeech().canListen ? "yes" : "no",
+        "Secure page": window.isSecureContext ? "yes" : "no",
+      });
+    });
+  }, [pack.bcp47, pack.name]);
+
+  async function run(label: string, fn: () => Promise<string>) {
+    setBusy(true);
+    setResult(`${label}…`);
+    try {
+      setResult(await fn());
+    } catch (err) {
+      setResult(`${label} failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const beep = () =>
+    run("Beep", async () => {
+      const audio = new Audio(toneWav());
+      await audio.play();
+      return "Beep played. If you heard nothing, the phone's volume is down.";
+    });
+
+  const say = () =>
+    run("Voice", async () => {
+      let started = false;
+      await getSpeech().speak(pack.code === "es" ? "Hola, ¿cómo estás?" : "Bonjour, comment ça va ?", {
+        lang: pack.bcp47,
+        onStart: () => (started = true),
+      });
+      return started
+        ? "The voice played. If you heard the beep but not this, the phone is on silent (iPhone switch)."
+        : "The voice did not start: this browser has no working voice for this language.";
+    });
+
+  const listen = () =>
+    run("Listening, say something", async () => {
+      const t = await getSpeech().listen({ lang: pack.bcp47, silenceTimeoutMs: 2000 });
+      return t.text ? `Heard: "${t.text}"` : "The mic worked but heard nothing. Speak right after tapping.";
+    });
+
+  return (
+    <div className="card" style={{ marginTop: 24 }}>
+      <h2>Sound and mic check</h2>
+      <dl className="checks">
+        {Object.entries(info).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="row" style={{ gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+        <button className="ghost" onClick={beep} disabled={busy}>
+          1. Beep
+        </button>
+        <button className="ghost" onClick={say} disabled={busy}>
+          2. Voice
+        </button>
+        <button className="ghost" onClick={listen} disabled={busy}>
+          3. Mic
+        </button>
+      </div>
+      {result && <p style={{ marginTop: 10 }}>{result}</p>}
+    </div>
+  );
+}
+
+function browserName(): string {
+  const ua = navigator.userAgent;
+  const os = /iPhone|iPad/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : "computer";
+  const br = /CriOS/.test(ua)
+    ? "Chrome"
+    : /FxiOS|Firefox/.test(ua)
+      ? "Firefox"
+      : /EdgiOS|Edg\//.test(ua)
+        ? "Edge"
+        : /SamsungBrowser/.test(ua)
+          ? "Samsung Internet"
+          : /Chrome/.test(ua)
+            ? "Chrome"
+            : /Safari/.test(ua)
+              ? "Safari"
+              : "unknown";
+  return `${br} on ${os}`;
+}
+
+/** A short 660 Hz tone as a WAV data URL: plays through an <audio> element, no network. */
+function toneWav(): string {
+  const rate = 22050;
+  const n = Math.round(rate * 0.4);
+  const buf = new DataView(new ArrayBuffer(44 + n * 2));
+  const str = (o: number, s: string) => [...s].forEach((c, i) => buf.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF");
+  buf.setUint32(4, 36 + n * 2, true);
+  str(8, "WAVEfmt ");
+  buf.setUint32(16, 16, true);
+  buf.setUint16(20, 1, true);
+  buf.setUint16(22, 1, true);
+  buf.setUint32(24, rate, true);
+  buf.setUint32(28, rate * 2, true);
+  buf.setUint16(32, 2, true);
+  buf.setUint16(34, 16, true);
+  str(36, "data");
+  buf.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const fade = Math.min(1, i / 400, (n - i) / 400);
+    buf.setInt16(44 + i * 2, Math.sin((2 * Math.PI * 660 * i) / rate) * 12000 * fade, true);
+  }
+  let bin = "";
+  new Uint8Array(buf.buffer).forEach((b) => (bin += String.fromCharCode(b)));
+  return `data:audio/wav;base64,${btoa(bin)}`;
+}

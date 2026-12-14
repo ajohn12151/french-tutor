@@ -1368,3 +1368,9 @@ select.language option {
 .node.current:not(:first-child) {
   margin-top: 46px;
 }
+
+/* Settings: sound and mic check */
+.checks { display: grid; gap: 4px; margin: 8px 0 0; }
+.checks div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.checks dt { color: var(--haze, #b9b2dd); }
+.checks dd { margin: 0; text-align: right; font-weight: 700; }

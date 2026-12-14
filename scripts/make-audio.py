@@ -16,6 +16,14 @@ from piper_tts import PiperVoice
 VOICES = {"fr": "fr_FR-siwis-medium", "es": "es_MX-claude-high"}
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
+# Lines the voice mispronounces as written: what to feed it instead (the clip is
+# still filed under the displayed text). Found by transcribing every clip back
+# with Whisper and listening to the mismatches.
+SAY = {
+    "I'veut pas v'nir.": "Iveut pas vnir.",  # "I'" was read as a letter
+    "J'peux pas, j'travaille.": "Jpeux pas, jtravaille.",  # "j'travaille" came out "j'ai travaille"
+}
+
 
 def audio_id(text: str) -> str:
     h = 0x811C9DC5
@@ -44,7 +52,7 @@ def main(texts_path: str, voices_dir: str) -> None:
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
                 wav_path = tmp.name
             with wave.open(wav_path, "wb") as w:
-                voice.synthesize_wav(text, w)
+                voice.synthesize_wav(SAY.get(text, text), w)
             subprocess.run(
                 ["ffmpeg", "-loglevel", "error", "-y", "-i", wav_path, "-ac", "1", "-b:a", "40k", mp3],
                 check=True,

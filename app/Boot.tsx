@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { initDb } from "@/lib/db";
+import { pull, startSync } from "@/lib/sync";
 import { getApiKey } from "@/lib/anthropic";
 import KeySetup from "./KeySetup";
 import LanguagePicker from "./LanguagePicker";
@@ -30,7 +31,10 @@ export default function Boot({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     initDb()
-      .then(() => {
+      .then(async () => {
+        // Signed in: catch up with other devices before anything renders (offline: carry on).
+        await Promise.race([pull(preferAccountProgress).catch(() => false), new Promise((r) => setTimeout(r, 6000))]);
+        startSync(() => void pull(preferAccountProgress).then((replaced) => replaced && location.reload()).catch(() => {}));
         setNeedsKey(!getApiKey() && !sessionStorage.getItem(BROWSE_FLAG));
         setReady(true);
       })
@@ -71,5 +75,13 @@ export default function Boot({ children }: { children: React.ReactNode }) {
       {problem && <div className="banner error">{problem}</div>}
       {children}
     </>
+  );
+}
+
+function preferAccountProgress(): boolean {
+  return confirm(
+    "Your account has progress saved from another device, and this device has its own.\n\n" +
+      "OK: use the account's progress here (this device's is replaced).\n" +
+      "Cancel: keep this device's progress and save it to your account.",
   );
 }

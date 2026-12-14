@@ -22,7 +22,18 @@ Everything runs in the browser. There is no backend:
   saved in IndexedDB. Same schema as the old local version. Settings can export it as `tutor.db`,
   or import one (for example from an older local install; stop that dev server first so its WAL is
   checkpointed).
-- **Model**: Sonnet 5.5 by default, switchable to Opus 5.5 or Haiku 5.5 in Settings.
+- **Optional sync**: sign in by email link and that progress database is also saved to your own
+  Supabase project, so it follows you between phone and laptop. See
+  [Sync across devices](#sync-across-devices-optional). Without it, nothing leaves the browser.
+- **Model**: by default Haiku 5.5 for conversation, placement and drills, and Sonnet 5.5 only for
+  the post-session feedback (the part that has to catch subtle grammar errors). Single-model
+  choices are in Settings.
+- **Audio**: every built-in word, example sentence, sound pair and drill line is a pre-recorded mp3
+  in `public/audio/` (made offline with [Piper](https://github.com/rhasspy/piper)), so playback
+  doesn't depend on the phone having a voice for the language.
+- **Mic**: [Whisper](https://huggingface.co/onnx-community/whisper-base) runs in the browser
+  (transformers.js, Web Worker). One-time ~77 MB download, then free and offline; Settings can
+  switch to the browser's own recognizer.
 
 So it deploys as a static site (Vercel free tier) and costs the host nothing.
 
@@ -35,7 +46,7 @@ So it deploys as a static site (Vercel free tier) and costs the host nothing.
 3. **Billing → add a payment method.** There's no usable free tier for the API.
 4. **API keys → Create key** → copy it
 
-A 10-minute conversation costs a few cents on Sonnet. The stable part of the tutor's prompt is cached,
+A 10-minute conversation costs about a cent with the default model mix. The stable part of the tutor's prompt is cached,
 so you're mostly paying for your own words and the tutor's replies.
 
 ### 2. Run
@@ -209,17 +220,51 @@ Devanagari + transliteration).
 
 ---
 
+## Sync across devices (optional)
+
+The live demo has sync turned on for its owner. To give your own deployment logins and sync:
+
+1. Create a free project at <https://supabase.com>.
+2. **SQL Editor → New query**, paste [`supabase/schema.sql`](supabase/schema.sql), **Run**. It
+   creates one `snapshots` table with row-level security, so each user can only read and write
+   their own row.
+3. **Authentication → URL Configuration**: set **Site URL** to your deployment
+   (e.g. `https://your-app.vercel.app`) and add `https://your-app.vercel.app/settings` and
+   `http://localhost:3000/settings` to **Redirect URLs**. The email sign-in link lands there.
+4. **Project Settings → API**: copy the **Project URL** and the **anon public** key. The anon key
+   is meant to be public; row-level security is what protects the data. Never use the
+   `service_role` key here.
+5. Put them in `.env.local` for local dev, and in your host's environment variables
+   (Vercel: **Settings → Environment Variables**), then redeploy:
+
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+   ```
+
+6. Open **Settings → Sync across devices**, enter your email, open the link on each device.
+
+How it works: the whole progress database is uploaded as one versioned row a few seconds after
+changes and when you leave the tab, and pulled when the app opens or comes back to the front.
+The Claude API key and per-device settings are never uploaded. Free-tier projects pause after a
+week without use; opening the dashboard wakes them.
+
+---
+
 ## Known limits
 
-- **Speech recognition needs a network connection.** Chrome and Safari both process it server-side.
-  No offline practice.
+- **Whisper is slower than the phone's recognizer.** A few seconds per answer on a phone, after a
+  one-time 77 MB download. The phone recognizer (Settings) is faster but needs a network and is
+  less accurate for learners.
 - **No real pronunciation scoring.** The browser returns text, not phoneme scores. The app infers
   pronunciation problems from what the recognizer *heard* — if you say *tu* and it transcribes
   *tout*, that's a genuine /y/–/u/ signal. It's a decent proxy, not measurement. Phoneme-level
   scoring would mean adding Azure Pronunciation Assessment (it supports fr-FR at phoneme level;
   its prosody and content scores are en-US only).
-- **Data is per browser.** Clearing site data deletes progress; export a backup first. Moving to
-  another device means export, then import there.
+- **Without sync, data is per browser.** Clearing site data deletes progress; export a backup
+  first, or sign in to sync.
+- **Sync is last-write-wins on the whole database.** Answer cards on two devices at the same
+  moment and the later upload wins. Using one device at a time is safe.
 - **A key in `localStorage` is readable by any script on the page.** The site loads no third-party
   scripts, but if that matters to you, remove the key in Settings when you're done.
 - **The frequency list is downloaded, not generated.** `npm run fetch-frequency` pulls
@@ -235,7 +280,6 @@ Devanagari + transliteration).
 
 - Mandarin and Hindi packs (the seam is there; the content and the pinyin/romanization support
   aren't).
-- Syncing progress across devices. For now it's export on one device, import on the other.
 - ElevenLabs voice (interface is there; the implementation isn't)
 - The Immersion gate's thresholds (`lib/gate.ts`'s `GATE_CONFIG`) are reasonable defaults, not tuned
   numbers — expect to adjust `coreFractionRequired` and `minImmersionMinutes` once it's clear where

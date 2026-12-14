@@ -7,6 +7,7 @@ import { exportDb, importDb, resetDb } from "@/lib/db";
 import { saveSettings } from "@/lib/anthropic";
 import KeySetup from "../KeySetup";
 import SoundCheck from "../SoundCheck";
+import SyncCard from "../SyncCard";
 
 export default function Settings() {
   const [note, setNote] = useState<string | null>(null);
@@ -47,6 +48,8 @@ export default function Settings() {
       </div>
 
       {note && <div className="banner warn">{note}</div>}
+
+      <SyncCard />
 
       <SoundCheck />
 

@@ -69,6 +69,14 @@ export function exportDb(): Uint8Array {
   return bytes;
 }
 
+/** Whether this device has any learning activity yet (sessions, cards or immersion). */
+export function hasProgress(): boolean {
+  const n = db()
+    .prepare("SELECT (SELECT COUNT(*) FROM sessions) + (SELECT COUNT(*) FROM cards) + (SELECT COUNT(*) FROM immersion_logs) AS n")
+    .get()?.n;
+  return Number(n ?? 0) > 0;
+}
+
 /** Wipe everything (Settings -> reset). */
 export async function resetDb(): Promise<void> {
   await initDb();
@@ -144,6 +152,7 @@ async function persistNow(): Promise<void> {
   try {
     await idbPut(exportDb());
     channel?.postMessage("saved");
+    window.dispatchEvent(new Event("tutor-db-saved")); // lib/sync.ts uploads from this
   } catch (err) {
     reportProblem(`Couldn't save progress in this browser (${err instanceof Error ? err.message : String(err)}). Export a backup in Settings.`);
   }

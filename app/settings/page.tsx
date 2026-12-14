@@ -1,5 +1,6 @@
 "use client";
 
+import { NEW_PER_DAY_KEY, NEW_PER_DAY_OPTIONS, newPerDay } from "@/lib/core-vocab";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { exportDb, importDb, resetDb } from "@/lib/db";
@@ -57,6 +58,25 @@ export default function Settings() {
       >
         Remove my key from this browser
       </button>
+
+      <div className="card" style={{ marginTop: 24 }}>
+        <h2>New words per day</h2>
+        <p>How many new core words each day&apos;s lesson brings in. Words you&apos;ve met come back in Review.</p>
+        <select
+          defaultValue={newPerDay()}
+          aria-label="New words per day"
+          onChange={(e) => {
+            localStorage.setItem(NEW_PER_DAY_KEY, e.target.value);
+            setNote(`${e.target.value} new words a day.`);
+          }}
+        >
+          {NEW_PER_DAY_OPTIONS.map((n) => (
+            <option key={n} value={n}>
+              {n} a day
+            </option>
+          ))}
+        </select>
+      </div>
 
       <div className="card" style={{ marginTop: 24 }}>
         <h2>Your data</h2>

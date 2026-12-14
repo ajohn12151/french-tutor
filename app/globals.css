@@ -1356,3 +1356,10 @@ select.language option {
 .welcome .language {
   margin-top: 12px;
 }
+
+/* Core words lesson */
+.wordcard { background: var(--grape-2, #241d47); border: 2px solid var(--line, #3d3470); border-radius: 22px; padding: 20px; margin: 14px 0; text-align: center; }
+.wordcard .said { display: block; font-family: var(--font-serif), serif; font-size: 44px; color: var(--cream, #fff7ec); }
+.wordcard .gloss { display: block; font-weight: 700; color: var(--sun, #ffc93c); margin-top: 4px; }
+.wordcard .example { font-family: var(--font-serif), serif; font-size: 19px; margin: 14px 0 2px; }
+.actions { display: grid; gap: 8px; margin-top: 18px; }

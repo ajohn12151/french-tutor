@@ -98,6 +98,15 @@ fixes in shared code, which has so far only seen Latin script.
   ergative ने in the perfective.
 - Frequency list: `npm run fetch-frequency -- hi`, plus function words.
 
+### Bundled content rule (applies to both)
+Anything that needs Claude only once ships in the bundle so it works without a key, exactly like
+French and Spanish: `data/<lang>-core.json` (core deck: word, gloss, example, translation) and
+`data/<lang>-starter-drills.json` (Shadow and Decode starter lines), plus the pack's minimal pairs.
+Each is written once, then checked by an independent reviewer pass (every entry, not a sample) before
+it ships, and `scripts/test-core.mjs` gets the new language added. Register the files in
+`lib/core-vocab.ts` (DECKS) and `lib/api/drill.ts` (STARTERS). For Mandarin the core `word` is the
+hanzi and the pinyin goes in the gloss; for Hindi the word is Devanagari with romanization in the gloss.
+
 ### Check before starting
 - That Chrome on Android and Safari on iOS have zh-CN and hi-IN voices for the Web Speech API, and
   that recognition works for both. Test on Alan's phone.

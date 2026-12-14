@@ -1,4 +1,6 @@
-import { anthropic, cachedSystem, costUsd, EFFORT, getModel } from "@/lib/anthropic";
+import { anthropic, cachedSystem, costUsd, EFFORT, getApiKey, getModel } from "@/lib/anthropic";
+import frStarter from "@/data/fr-starter-drills.json";
+import esStarter from "@/data/es-starter-drills.json";
 import { getPack } from "@/lib/languages";
 import { getProfile } from "@/lib/store";
 import { db } from "@/lib/db";
@@ -51,6 +53,9 @@ interface DecodeLine {
   whatChanged: string;
 }
 
+/** Hand-written starter material, one file per language (add zh/hi here with their packs). */
+const STARTERS: Record<string, { shadow: string[]; decode: DecodeLine[] }> = { fr: frStarter, es: esStarter };
+
 export async function POST(req: Request) {
   const { mode, sessionId } = (await req.json().catch(() => ({}))) as {
     mode?: "shadow" | "decode";
@@ -60,6 +65,17 @@ export async function POST(req: Request) {
   const profile = getProfile();
   const pack = getPack(profile.lang);
   const sentences = recentTutorSentences(profile.lang, sessionId, 8);
+
+  // Bundled starter lines: Shadow before your first conversation, Decode without a key.
+  const starter = STARTERS[profile.lang];
+  if (starter && (sentences.length === 0 || (mode === "decode" && !getApiKey()))) {
+    return Response.json({
+      lines:
+        mode === "decode"
+          ? starter.decode
+          : starter.shadow.map((careful) => ({ careful, fast: careful, gloss: "", whatChanged: "" })),
+    });
+  }
 
   if (sentences.length === 0) {
     return Response.json({

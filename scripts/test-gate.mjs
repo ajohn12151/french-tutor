@@ -35,21 +35,27 @@ test("placement credit unlocks immediately when not starting from zero", () => {
   updateProfile({ cefr_level: "A0", placed_at: null });
 });
 
+// "de" has no bundled deck, so ten mastered cards are the whole deck.
 test("mastering the core deck alone is not enough without immersion hours", () => {
   for (let i = 0; i < 10; i++) {
-    const id = addCard({ lang: "fr", type: "vocab", front: `word ${i}`, back: `mot${i}`, origin: "core" });
+    const id = addCard({ lang: "de", type: "vocab", front: `word ${i}`, back: `mot${i}`, origin: "core" });
     grade(id, Rating.Easy); // New -> Review (Easy skips the learning steps)
   }
-  const gate = talkGate("fr");
+  const gate = talkGate("de");
   assert.ok(gate.coreMastered / gate.coreTotal >= GATE_CONFIG.coreFractionRequired);
   assert.equal(gate.unlocked, false, "immersion hours are still missing");
 });
 
 test("adding enough logged immersion unlocks the gate", () => {
-  logImmersion("fr", GATE_CONFIG.minImmersionMinutes, "just_right");
-  const gate = talkGate("fr");
+  logImmersion("de", GATE_CONFIG.minImmersionMinutes, "just_right");
+  const gate = talkGate("de");
   assert.equal(gate.unlocked, true);
   assert.equal(gate.reason, "threshold_met");
+});
+
+test("the gate measures the whole bundled deck, not just the words met so far", async () => {
+  const { coreDeck } = await import("../lib/core-vocab.ts");
+  assert.equal(talkGate("fr").coreTotal, coreDeck("fr").length);
 });
 
 process.on("exit", () => {

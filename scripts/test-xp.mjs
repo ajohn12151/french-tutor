@@ -6,7 +6,7 @@ import { register } from "node:module";
 register("./ts-resolve-hook.mjs", import.meta.url);
 
 await (await import("../lib/db.ts")).initDb();
-const { streak, localDay, sessionXp, xpSummary, logPairsRound } = await import("../lib/xp.ts");
+const { streak, localDay, sessionXp, xpSummary, logRound } = await import("../lib/xp.ts");
 
 const day = (offset) => {
   const d = new Date(2026, 11, 13, 12);
@@ -31,7 +31,7 @@ test("session XP: speaking time, with a floor; pairs by correct answers", () => 
 });
 
 test("a logged pairs round counts toward today's XP and the streak", () => {
-  logPairsRound("es", 4, 10, 120);
+  logRound("es", "pairs", 4, 10, 120);
   const s = xpSummary("es");
   assert.equal(s.today, 13);
   assert.equal(s.streak, 1);

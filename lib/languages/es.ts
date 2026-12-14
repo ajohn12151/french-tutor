@@ -71,7 +71,7 @@ export const spanish: LanguagePack = {
       label: "Soft b, d and g",
       description:
         "Between vowels, b/v, d and g soften: the lips or tongue don't fully close. 'nada' sounds " +
-        "closer to 'natha'. Hard English consonants are a strong accent marker and make fast speech " +
+        "closer to 'na-tha', with the voiced th of 'this', not the th of 'thin'. Hard English consonants are a strong accent marker and make fast speech " +
         "harder to recognise.",
       kind: "phoneme",
       fromLevel: "A1",
@@ -131,14 +131,14 @@ export const spanish: LanguagePack = {
       id: "fast-speech",
       label: "Decoding fast speech",
       description:
-        "Natives clip 'para' to 'pa'', drop the d in '-ado' endings, and run vowels across word " +
+        "Natives clip 'para' to 'pa'', 'estoy' to ''toy', 'pues' to 'pos', and run vowels across word " +
         "boundaries. Textbook Spanish doesn't prepare you for it.",
       kind: "listening",
       fromLevel: "A2",
       examples: [
         { target: "pa' qué", gloss: "para qué — what for" },
         { target: "pa'l centro", gloss: "para el centro — to downtown" },
-        { target: "toy cansao", gloss: "estoy cansado — I'm tired" },
+        { target: "'toy cansado", gloss: "estoy cansado — I'm tired" },
         { target: "¿qué onda?", gloss: "what's up? (Mexico)" },
         { target: "ahorita", gloss: "right now / in a bit — context decides" },
       ],
@@ -344,7 +344,7 @@ Absolute rules:
     fastSpeechRules: `To render a sentence as natural fast Mexican Spanish, apply what speakers
 actually do in casual conversation:
 - Clip "para" to "pa'", and "para el" to "pa'l".
-- Drop the d in -ado/-ada endings: "cansado" becomes "cansao", "nada" can become "na'".
+- Clip common words: "estoy" becomes "'toy", "pues" becomes "pos", "entonces" becomes "'tons", "mira" becomes "'ira".
 - Drop the first syllable of "estar" forms: "estoy" becomes "toy", "está" becomes "'tá".
 - Run vowels together across word boundaries: "¿qué es eso?" becomes "¿qués eso?".
 - Keep the words the same; change only how they would be spoken.

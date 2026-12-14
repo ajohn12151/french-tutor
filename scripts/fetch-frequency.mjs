@@ -19,6 +19,8 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const FR_FUNCTION_WORDS = new Set([
+  // elided forms count as the word they shorten
+  "c'","l'","j'","d'","qu'","n'","t'","m'","s'","quelqu'","jusqu'","lorsqu'","puisqu'",
   "je","tu","il","elle","on","nous","vous","ils","elles","me","te","se","le","la","les","un","une",
   "des","du","de","d","l","à","au","aux","et","ou","mais","donc","or","ni","car","que","qui","quoi",
   "dont","où","ce","cet","cette","ces","mon","ma","mes","ton","ta","tes","son","sa","ses","notre",

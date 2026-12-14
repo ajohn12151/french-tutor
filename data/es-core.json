@@ -1,0 +1,5245 @@
+{
+ "source": "Most frequent content words of es-frequency-1000.json (OpenSubtitles 2018), in frequency order.",
+ "note": "Mexican Spanish. Glosses and example sentences written once and reviewed independently; shipped in the bundle so Core words works without an API key.",
+ "count": 873,
+ "words": [
+  {
+   "word": "bien",
+   "gloss": "well / fine",
+   "example": "Estoy bien, gracias, ¿y tú?",
+   "exampleEn": "I'm fine, thanks, and you?"
+  },
+  {
+   "word": "aquí",
+   "gloss": "here",
+   "example": "Mi casa está aquí.",
+   "exampleEn": "My house is here."
+  },
+  {
+   "word": "todo",
+   "gloss": "everything / all",
+   "example": "Todo está listo para la cena.",
+   "exampleEn": "Everything is ready for dinner."
+  },
+  {
+   "word": "ahora",
+   "gloss": "now",
+   "example": "Ahora no puedo hablar.",
+   "exampleEn": "I can't talk now."
+  },
+  {
+   "word": "así",
+   "gloss": "like this / so",
+   "example": "Mira, se hace así.",
+   "exampleEn": "Look, you do it like this."
+  },
+  {
+   "word": "vamos",
+   "gloss": "let's go / we go",
+   "example": "Vamos a la playa mañana.",
+   "exampleEn": "Let's go to the beach tomorrow."
+  },
+  {
+   "word": "algo",
+   "gloss": "something",
+   "example": "¿Quieres algo de tomar?",
+   "exampleEn": "Do you want something to drink?"
+  },
+  {
+   "word": "bueno",
+   "gloss": "good (m.) / well",
+   "example": "Este café está muy bueno.",
+   "exampleEn": "This coffee is really good."
+  },
+  {
+   "word": "tengo",
+   "gloss": "I have",
+   "example": "Tengo dos hermanos y una hermana.",
+   "exampleEn": "I have two brothers and a sister."
+  },
+  {
+   "word": "sé",
+   "gloss": "I know",
+   "example": "No sé dónde está.",
+   "exampleEn": "I don't know where it is."
+  },
+  {
+   "word": "nada",
+   "gloss": "nothing",
+   "example": "No tengo nada que hacer.",
+   "exampleEn": "I have nothing to do."
+  },
+  {
+   "word": "tiene",
+   "gloss": "has (he/she)",
+   "example": "Mi hermana tiene un perro.",
+   "exampleEn": "My sister has a dog."
+  },
+  {
+   "word": "puedo",
+   "gloss": "I can",
+   "example": "¿Puedo usar tu teléfono?",
+   "exampleEn": "Can I use your phone?"
+  },
+  {
+   "word": "quiero",
+   "gloss": "I want",
+   "example": "Quiero un vaso de agua.",
+   "exampleEn": "I want a glass of water."
+  },
+  {
+   "word": "hacer",
+   "gloss": "to do / to make",
+   "example": "¿Qué vas a hacer hoy?",
+   "exampleEn": "What are you going to do today?"
+  },
+  {
+   "word": "fue",
+   "gloss": "was / went (he/she/it)",
+   "example": "La fiesta fue muy divertida.",
+   "exampleEn": "The party was a lot of fun."
+  },
+  {
+   "word": "gracias",
+   "gloss": "thank you",
+   "example": "Muchas gracias por la comida.",
+   "exampleEn": "Thank you very much for the food."
+  },
+  {
+   "word": "vez",
+   "gloss": "time / occasion (f.)",
+   "example": "Es mi primera vez aquí.",
+   "exampleEn": "It's my first time here."
+  },
+  {
+   "word": "era",
+   "gloss": "was (ser, imperfect)",
+   "example": "Mi abuelo era maestro.",
+   "exampleEn": "My grandfather was a teacher."
+  },
+  {
+   "word": "todos",
+   "gloss": "all / everyone (m.)",
+   "example": "Todos están en la casa.",
+   "exampleEn": "Everyone is at the house."
+  },
+  {
+   "word": "tienes",
+   "gloss": "you have",
+   "example": "¿Tienes hambre o comemos después?",
+   "exampleEn": "Are you hungry, or should we eat later?"
+  },
+  {
+   "word": "creo",
+   "gloss": "I think / I believe",
+   "example": "Creo que va a llover.",
+   "exampleEn": "I think it's going to rain."
+  },
+  {
+   "word": "voy",
+   "gloss": "I go / I'm going",
+   "example": "Voy al mercado con mi mamá.",
+   "exampleEn": "I'm going to the market with my mom."
+  },
+  {
+   "word": "sabes",
+   "gloss": "you know",
+   "example": "¿Sabes dónde está el baño?",
+   "exampleEn": "Do you know where the bathroom is?"
+  },
+  {
+   "word": "estaba",
+   "gloss": "was (I/he/she, estar)",
+   "example": "Estaba en casa toda la tarde.",
+   "exampleEn": "I was at home all afternoon."
+  },
+  {
+   "word": "puede",
+   "gloss": "can (he/she)",
+   "example": "Ella puede venir mañana.",
+   "exampleEn": "She can come tomorrow."
+  },
+  {
+   "word": "entonces",
+   "gloss": "so / then",
+   "example": "Entonces, ¿nos vemos mañana?",
+   "exampleEn": "So, see you tomorrow?"
+  },
+  {
+   "word": "hola",
+   "gloss": "hello",
+   "example": "Hola, ¿cómo estás hoy?",
+   "exampleEn": "Hi, how are you today?"
+  },
+  {
+   "word": "solo",
+   "gloss": "only / alone",
+   "example": "Solo quiero dormir un poco.",
+   "exampleEn": "I just want to sleep a little."
+  },
+  {
+   "word": "verdad",
+   "gloss": "truth (f.)",
+   "example": "Por favor, dime la verdad.",
+   "exampleEn": "Please tell me the truth."
+  },
+  {
+   "word": "casa",
+   "gloss": "house / home (f.)",
+   "example": "Mi casa es pequeña.",
+   "exampleEn": "My house is small."
+  },
+  {
+   "word": "tan",
+   "gloss": "so (+ adjective)",
+   "example": "¡Eres tan amable conmigo!",
+   "exampleEn": "You're so kind to me!"
+  },
+  {
+   "word": "tiempo",
+   "gloss": "time / weather (m.)",
+   "example": "No tengo tiempo hoy.",
+   "exampleEn": "I don't have time today."
+  },
+  {
+   "word": "dos",
+   "gloss": "two",
+   "example": "Tengo dos gatos en casa.",
+   "exampleEn": "I have two cats at home."
+  },
+  {
+   "word": "nunca",
+   "gloss": "never",
+   "example": "Yo nunca como carne roja.",
+   "exampleEn": "I never eat red meat."
+  },
+  {
+   "word": "va",
+   "gloss": "goes (he/she)",
+   "example": "Mi hijo va a la escuela.",
+   "exampleEn": "My son goes to school."
+  },
+  {
+   "word": "favor",
+   "gloss": "please (por ___)",
+   "example": "Pásame la sal, por favor.",
+   "exampleEn": "Pass me the salt, please."
+  },
+  {
+   "word": "mucho",
+   "gloss": "a lot / much",
+   "example": "Te quiero mucho, mamá.",
+   "exampleEn": "I love you a lot, Mom."
+  },
+  {
+   "word": "mí",
+   "gloss": "me (after preposition)",
+   "example": "¿Esto es para mí?",
+   "exampleEn": "Is this for me?"
+  },
+  {
+   "word": "quieres",
+   "gloss": "you want",
+   "example": "¿Quieres ir al cine?",
+   "exampleEn": "Do you want to go to the movies?"
+  },
+  {
+   "word": "siento",
+   "gloss": "I'm sorry / I feel",
+   "example": "Lo siento mucho, fue mi culpa.",
+   "exampleEn": "I'm very sorry, it was my fault."
+  },
+  {
+   "word": "señor",
+   "gloss": "sir / mister (m.)",
+   "example": "Buenos días, señor, ¿cómo está?",
+   "exampleEn": "Good morning, sir, how are you?"
+  },
+  {
+   "word": "mejor",
+   "gloss": "better",
+   "example": "Hoy me siento mejor.",
+   "exampleEn": "I feel better today."
+  },
+  {
+   "word": "hace",
+   "gloss": "does / makes (he/she)",
+   "example": "¿Qué hace tu papá?",
+   "exampleEn": "What does your dad do?"
+  },
+  {
+   "word": "decir",
+   "gloss": "to say / to tell",
+   "example": "¿Qué quieres decir con eso?",
+   "exampleEn": "What do you mean by that?"
+  },
+  {
+   "word": "también",
+   "gloss": "also / too",
+   "example": "Yo también tengo hambre.",
+   "exampleEn": "I'm hungry too."
+  },
+  {
+   "word": "dios",
+   "gloss": "God (m.)",
+   "example": "¡Dios mío, qué calor!",
+   "exampleEn": "My God, it's so hot!"
+  },
+  {
+   "word": "tenemos",
+   "gloss": "we have",
+   "example": "Tenemos una casa grande.",
+   "exampleEn": "We have a big house."
+  },
+  {
+   "word": "ti",
+   "gloss": "you (after preposition)",
+   "example": "Este regalo es para ti.",
+   "exampleEn": "This gift is for you."
+  },
+  {
+   "word": "puedes",
+   "gloss": "you can",
+   "example": "¿Puedes ayudarme con esto?",
+   "exampleEn": "Can you help me with this?"
+  },
+  {
+   "word": "ver",
+   "gloss": "to see / to watch",
+   "example": "Quiero ver una película.",
+   "exampleEn": "I want to watch a movie."
+  },
+  {
+   "word": "hombre",
+   "gloss": "man (m.)",
+   "example": "Ese hombre es mi vecino.",
+   "exampleEn": "That man is my neighbor."
+  },
+  {
+   "word": "vida",
+   "gloss": "life (f.)",
+   "example": "La vida es bella.",
+   "exampleEn": "Life is beautiful."
+  },
+  {
+   "word": "alguien",
+   "gloss": "someone",
+   "example": "Alguien está en la puerta.",
+   "exampleEn": "Someone is at the door."
+  },
+  {
+   "word": "cosas",
+   "gloss": "things (f.)",
+   "example": "Tengo muchas cosas que hacer.",
+   "exampleEn": "I have a lot of things to do."
+  },
+  {
+   "word": "siempre",
+   "gloss": "always",
+   "example": "Siempre desayuno a las ocho.",
+   "exampleEn": "I always have breakfast at eight."
+  },
+  {
+   "word": "ahí",
+   "gloss": "there (near you)",
+   "example": "Tus llaves están ahí.",
+   "exampleEn": "Your keys are there."
+  },
+  {
+   "word": "ir",
+   "gloss": "to go",
+   "example": "Quiero ir a la playa.",
+   "exampleEn": "I want to go to the beach."
+  },
+  {
+   "word": "años",
+   "gloss": "years (m.)",
+   "example": "Mi hijo tiene diez años.",
+   "exampleEn": "My son is ten years old."
+  },
+  {
+   "word": "antes",
+   "gloss": "before",
+   "example": "Lávate las manos antes de comer.",
+   "exampleEn": "Wash your hands before eating."
+  },
+  {
+   "word": "ni",
+   "gloss": "nor / not even",
+   "example": "No tengo ni idea.",
+   "exampleEn": "I have no idea."
+  },
+  {
+   "word": "poco",
+   "gloss": "a little",
+   "example": "Hablo un poco de inglés.",
+   "exampleEn": "I speak a little English."
+  },
+  {
+   "word": "día",
+   "gloss": "day (m.)",
+   "example": "Hoy es un buen día.",
+   "exampleEn": "Today is a good day."
+  },
+  {
+   "word": "uno",
+   "gloss": "one",
+   "example": "No quiero dos, solo uno.",
+   "exampleEn": "I don't want two, just one."
+  },
+  {
+   "word": "noche",
+   "gloss": "night (f.)",
+   "example": "Te llamo esta noche.",
+   "exampleEn": "I'll call you tonight."
+  },
+  {
+   "word": "hecho",
+   "gloss": "done / made",
+   "example": "Ya he hecho la tarea.",
+   "exampleEn": "I've already done the homework."
+  },
+  {
+   "word": "estamos",
+   "gloss": "we are (estar)",
+   "example": "Estamos en el parque.",
+   "exampleEn": "We're at the park."
+  },
+  {
+   "word": "otra",
+   "gloss": "another (f.)",
+   "example": "Quiero otra taza de café.",
+   "exampleEn": "I want another cup of coffee."
+  },
+  {
+   "word": "acuerdo",
+   "gloss": "agreement (m.)",
+   "example": "Estoy de acuerdo contigo.",
+   "exampleEn": "I agree with you."
+  },
+  {
+   "word": "trabajo",
+   "gloss": "work / job (m.)",
+   "example": "Me gusta mi trabajo.",
+   "exampleEn": "I like my job."
+  },
+  {
+   "word": "parece",
+   "gloss": "seems / looks like",
+   "example": "Parece que va a llover.",
+   "exampleEn": "It looks like it's going to rain."
+  },
+  {
+   "word": "gente",
+   "gloss": "people (f.)",
+   "example": "Hay mucha gente aquí.",
+   "exampleEn": "There are a lot of people here."
+  },
+  {
+   "word": "sea",
+   "gloss": "is / be (subjunctive)",
+   "example": "Lo que sea está bien.",
+   "exampleEn": "Whatever it is, it's fine."
+  },
+  {
+   "word": "padre",
+   "gloss": "father (m.)",
+   "example": "Mi padre es doctor.",
+   "exampleEn": "My father is a doctor."
+  },
+  {
+   "word": "mira",
+   "gloss": "look! (tú)",
+   "example": "¡Mira, ya está lloviendo!",
+   "exampleEn": "Look, it's already raining!"
+  },
+  {
+   "word": "mismo",
+   "gloss": "same (m.)",
+   "example": "Tenemos el mismo carro.",
+   "exampleEn": "We have the same car."
+  },
+  {
+   "word": "dijo",
+   "gloss": "said (he/she)",
+   "example": "Ella me dijo que sí.",
+   "exampleEn": "She told me yes."
+  },
+  {
+   "word": "nadie",
+   "gloss": "nobody",
+   "example": "No hay nadie en casa.",
+   "exampleEn": "There's nobody at home."
+  },
+  {
+   "word": "quiere",
+   "gloss": "wants (he/she)",
+   "example": "Mi hijo quiere un helado.",
+   "exampleEn": "My son wants an ice cream."
+  },
+  {
+   "word": "podría",
+   "gloss": "could / might (I/he/she)",
+   "example": "Podría llegar un poco tarde.",
+   "exampleEn": "I might arrive a little late."
+  },
+  {
+   "word": "hablar",
+   "gloss": "to speak / to talk",
+   "example": "Quiero hablar contigo un momento.",
+   "exampleEn": "I want to talk to you for a moment."
+  },
+  {
+   "word": "vas",
+   "gloss": "you go / you're going",
+   "example": "¿Adónde vas tan temprano?",
+   "exampleEn": "Where are you going so early?"
+  },
+  {
+   "word": "tal",
+   "gloss": "such",
+   "example": "Yo nunca dije tal cosa.",
+   "exampleEn": "I never said such a thing."
+  },
+  {
+   "word": "pasa",
+   "gloss": "happens / is going on",
+   "example": "¿Qué pasa? ¿Estás bien?",
+   "exampleEn": "What's going on? Are you okay?"
+  },
+  {
+   "word": "fuera",
+   "gloss": "outside / out (fuera de)",
+   "example": "Los niños juegan fuera de la casa.",
+   "exampleEn": "The kids play outside the house."
+  },
+  {
+   "word": "después",
+   "gloss": "after / later",
+   "example": "Te llamo después del trabajo.",
+   "exampleEn": "I'll call you after work."
+  },
+  {
+   "word": "dinero",
+   "gloss": "money (m.)",
+   "example": "No tengo dinero para el camión.",
+   "exampleEn": "I don't have money for the bus."
+  },
+  {
+   "word": "mundo",
+   "gloss": "world (m.)",
+   "example": "Quiero viajar por el mundo.",
+   "exampleEn": "I want to travel around the world."
+  },
+  {
+   "word": "claro",
+   "gloss": "of course / clear",
+   "example": "¡Claro que sí, con gusto!",
+   "exampleEn": "Of course, gladly!"
+  },
+  {
+   "word": "momento",
+   "gloss": "moment (m.)",
+   "example": "Un momento, por favor.",
+   "exampleEn": "One moment, please."
+  },
+  {
+   "word": "tener",
+   "gloss": "to have",
+   "example": "Quiero tener un perro.",
+   "exampleEn": "I want to have a dog."
+  },
+  {
+   "word": "estado",
+   "gloss": "been (estar)",
+   "example": "He estado muy ocupado.",
+   "exampleEn": "I've been very busy."
+  },
+  {
+   "word": "otro",
+   "gloss": "another / other (m.)",
+   "example": "¿Quieres otro taco de pollo?",
+   "exampleEn": "Do you want another chicken taco?"
+  },
+  {
+   "word": "había",
+   "gloss": "there was / there were",
+   "example": "Había mucha gente en la fiesta.",
+   "exampleEn": "There were a lot of people at the party."
+  },
+  {
+   "word": "mañana",
+   "gloss": "tomorrow / morning",
+   "example": "Nos vemos mañana en la escuela.",
+   "exampleEn": "See you tomorrow at school."
+  },
+  {
+   "word": "tenía",
+   "gloss": "had (I/he/she)",
+   "example": "Ayer tenía mucho sueño.",
+   "exampleEn": "Yesterday I was very sleepy."
+  },
+  {
+   "word": "madre",
+   "gloss": "mother (f.)",
+   "example": "Mi madre cocina muy bien.",
+   "exampleEn": "My mother cooks very well."
+  },
+  {
+   "word": "vale",
+   "gloss": "is worth / costs",
+   "example": "¿Cuánto vale esta camisa?",
+   "exampleEn": "How much is this shirt?"
+  },
+  {
+   "word": "lugar",
+   "gloss": "place (m.)",
+   "example": "Este lugar es muy bonito.",
+   "exampleEn": "This place is very pretty."
+  },
+  {
+   "word": "haciendo",
+   "gloss": "doing / making",
+   "example": "¿Qué estás haciendo ahora?",
+   "exampleEn": "What are you doing now?"
+  },
+  {
+   "word": "seguro",
+   "gloss": "sure / safe (m.)",
+   "example": "¿Estás seguro de eso?",
+   "exampleEn": "Are you sure about that?"
+  },
+  {
+   "word": "sabe",
+   "gloss": "knows (he/she)",
+   "example": "Mi hermana sabe nadar muy bien.",
+   "exampleEn": "My sister knows how to swim very well."
+  },
+  {
+   "word": "podemos",
+   "gloss": "we can",
+   "example": "¿Podemos hablar un momento?",
+   "exampleEn": "Can we talk for a moment?"
+  },
+  {
+   "word": "espera",
+   "gloss": "wait! (tú)",
+   "example": "Espera un momento, por favor.",
+   "exampleEn": "Wait a moment, please."
+  },
+  {
+   "word": "nuevo",
+   "gloss": "new (m.)",
+   "example": "Tengo un teléfono nuevo.",
+   "exampleEn": "I have a new phone."
+  },
+  {
+   "word": "sido",
+   "gloss": "been (ser)",
+   "example": "Ha sido un día largo.",
+   "exampleEn": "It's been a long day."
+  },
+  {
+   "word": "cosa",
+   "gloss": "thing (f.)",
+   "example": "Tengo una cosa para ti.",
+   "exampleEn": "I have something for you."
+  },
+  {
+   "word": "hijo",
+   "gloss": "son (m.)",
+   "example": "Mi hijo tiene cinco años.",
+   "exampleEn": "My son is five years old."
+  },
+  {
+   "word": "allí",
+   "gloss": "there",
+   "example": "Mis papás viven allí.",
+   "exampleEn": "My parents live there."
+  },
+  {
+   "word": "tipo",
+   "gloss": "guy / type (m.)",
+   "example": "Ese tipo es muy raro.",
+   "exampleEn": "That guy is really weird."
+  },
+  {
+   "word": "amigo",
+   "gloss": "friend (m.)",
+   "example": "Él es mi mejor amigo.",
+   "exampleEn": "He's my best friend."
+  },
+  {
+   "word": "gran",
+   "gloss": "great / big (before noun)",
+   "example": "Es una gran idea.",
+   "exampleEn": "It's a great idea."
+  },
+  {
+   "word": "mujer",
+   "gloss": "woman / wife (f.)",
+   "example": "Esa mujer es mi maestra.",
+   "exampleEn": "That woman is my teacher."
+  },
+  {
+   "word": "mamá",
+   "gloss": "mom (f.)",
+   "example": "Mi mamá está en la cocina.",
+   "exampleEn": "My mom is in the kitchen."
+  },
+  {
+   "word": "luego",
+   "gloss": "later / then",
+   "example": "Hasta luego, nos vemos.",
+   "exampleEn": "See you later."
+  },
+  {
+   "word": "papá",
+   "gloss": "dad (m.)",
+   "example": "Mi papá trabaja mucho.",
+   "exampleEn": "My dad works a lot."
+  },
+  {
+   "word": "días",
+   "gloss": "days (m.)",
+   "example": "Buenos días, ¿cómo amaneciste?",
+   "exampleEn": "Good morning, how did you sleep?"
+  },
+  {
+   "word": "dice",
+   "gloss": "says (he/she)",
+   "example": "¿Qué dice el letrero?",
+   "exampleEn": "What does the sign say?"
+  },
+  {
+   "word": "hoy",
+   "gloss": "today",
+   "example": "Hoy hace mucho calor.",
+   "exampleEn": "It's very hot today."
+  },
+  {
+   "word": "tres",
+   "gloss": "three",
+   "example": "Tengo tres hijos pequeños.",
+   "exampleEn": "I have three young kids."
+  },
+  {
+   "word": "buena",
+   "gloss": "good (f.)",
+   "example": "Es una buena película.",
+   "exampleEn": "It's a good movie."
+  },
+  {
+   "word": "necesito",
+   "gloss": "I need",
+   "example": "Necesito tu ayuda con esto.",
+   "exampleEn": "I need your help with this."
+  },
+  {
+   "word": "dije",
+   "gloss": "I said / I told",
+   "example": "Ya te dije que no.",
+   "exampleEn": "I already told you no."
+  },
+  {
+   "word": "oye",
+   "gloss": "hey / listen (tú)",
+   "example": "Oye, ¿tienes un minuto?",
+   "exampleEn": "Hey, do you have a minute?"
+  },
+  {
+   "word": "gusta",
+   "gloss": "like (it pleases)",
+   "example": "Me gusta la música.",
+   "exampleEn": "I like music."
+  },
+  {
+   "word": "quería",
+   "gloss": "wanted (I/he/she)",
+   "example": "Quería hablar contigo de algo.",
+   "exampleEn": "I wanted to talk to you about something."
+  },
+  {
+   "word": "será",
+   "gloss": "will be (ser)",
+   "example": "Mañana será otro día.",
+   "exampleEn": "Tomorrow will be another day."
+  },
+  {
+   "word": "parte",
+   "gloss": "part (f.)",
+   "example": "Esta es la mejor parte.",
+   "exampleEn": "This is the best part."
+  },
+  {
+   "word": "todas",
+   "gloss": "all (f. pl.)",
+   "example": "Todas mis amigas están aquí.",
+   "exampleEn": "All my friends are here."
+  },
+  {
+   "word": "crees",
+   "gloss": "you think / believe",
+   "example": "¿Crees que va a llover?",
+   "exampleEn": "Do you think it's going to rain?"
+  },
+  {
+   "word": "buen",
+   "gloss": "good (m., before noun)",
+   "example": "Que tengas un buen día.",
+   "exampleEn": "Have a good day."
+  },
+  {
+   "word": "conmigo",
+   "gloss": "with me",
+   "example": "¿Quieres venir conmigo al cine?",
+   "exampleEn": "Do you want to come to the movies with me?"
+  },
+  {
+   "word": "nombre",
+   "gloss": "name (m.)",
+   "example": "¿Cuál es tu nombre?",
+   "exampleEn": "What's your name?"
+  },
+  {
+   "word": "mal",
+   "gloss": "bad / badly",
+   "example": "Hoy me siento un poco mal.",
+   "exampleEn": "I feel a little bad today."
+  },
+  {
+   "word": "debe",
+   "gloss": "must / should (he/she)",
+   "example": "Él debe estudiar más.",
+   "exampleEn": "He should study more."
+  },
+  {
+   "word": "realmente",
+   "gloss": "really",
+   "example": "Realmente me gusta este lugar.",
+   "exampleEn": "I really like this place."
+  },
+  {
+   "word": "estas",
+   "gloss": "these (f.)",
+   "example": "Estas flores son para ti.",
+   "exampleEn": "These flowers are for you."
+  },
+  {
+   "word": "aún",
+   "gloss": "still / yet (with accent)",
+   "example": "Aún no he comido.",
+   "exampleEn": "I still haven't eaten."
+  },
+  {
+   "word": "mío",
+   "gloss": "mine (m.)",
+   "example": "Ese libro es mío.",
+   "exampleEn": "That book is mine."
+  },
+  {
+   "word": "toda",
+   "gloss": "all / whole (f.)",
+   "example": "Trabajé toda la noche.",
+   "exampleEn": "I worked all night."
+  },
+  {
+   "word": "hacerlo",
+   "gloss": "to do it",
+   "example": "No sé cómo hacerlo.",
+   "exampleEn": "I don't know how to do it."
+  },
+  {
+   "word": "cada",
+   "gloss": "each / every",
+   "example": "Voy al gimnasio cada día.",
+   "exampleEn": "I go to the gym every day."
+  },
+  {
+   "word": "visto",
+   "gloss": "seen",
+   "example": "¿Has visto mis llaves?",
+   "exampleEn": "Have you seen my keys?"
+  },
+  {
+   "word": "importa",
+   "gloss": "matters",
+   "example": "No importa, no te preocupes.",
+   "exampleEn": "It doesn't matter, don't worry."
+  },
+  {
+   "word": "contigo",
+   "gloss": "with you",
+   "example": "Quiero ir al parque contigo.",
+   "exampleEn": "I want to go to the park with you."
+  },
+  {
+   "word": "tienen",
+   "gloss": "they have",
+   "example": "Ellos tienen tres hijos.",
+   "exampleEn": "They have three kids."
+  },
+  {
+   "word": "razón",
+   "gloss": "reason / right (f.)",
+   "example": "Tienes razón, lo siento.",
+   "exampleEn": "You're right, I'm sorry."
+  },
+  {
+   "word": "alguna",
+   "gloss": "some / any (f.)",
+   "example": "¿Tienes alguna pregunta para mí?",
+   "exampleEn": "Do you have any questions for me?"
+  },
+  {
+   "word": "tanto",
+   "gloss": "so much",
+   "example": "Te extraño tanto, amor.",
+   "exampleEn": "I miss you so much, love."
+  },
+  {
+   "word": "saber",
+   "gloss": "to know",
+   "example": "Quiero saber la verdad.",
+   "exampleEn": "I want to know the truth."
+  },
+  {
+   "word": "hizo",
+   "gloss": "did / made (he/she)",
+   "example": "Mi mamá hizo un pastel.",
+   "exampleEn": "My mom made a cake."
+  },
+  {
+   "word": "veces",
+   "gloss": "times (f.)",
+   "example": "Lo vi dos veces.",
+   "exampleEn": "I saw it twice."
+  },
+  {
+   "word": "serio",
+   "gloss": "serious (m.)",
+   "example": "¿Lo dices en serio?",
+   "exampleEn": "Are you serious?"
+  },
+  {
+   "word": "ven",
+   "gloss": "come! (tú)",
+   "example": "Ven aquí, por favor.",
+   "exampleEn": "Come here, please."
+  },
+  {
+   "word": "idea",
+   "gloss": "notion / plan (f.)",
+   "example": "¡Qué buena idea, vamos!",
+   "exampleEn": "What a good idea, let's go!"
+  },
+  {
+   "word": "tarde",
+   "gloss": "late / afternoon",
+   "example": "Ya es tarde, vámonos.",
+   "exampleEn": "It's late already, let's go."
+  },
+  {
+   "word": "problema",
+   "gloss": "problem (m.)",
+   "example": "No hay problema, yo te ayudo.",
+   "exampleEn": "No problem, I'll help you."
+  },
+  {
+   "word": "hora",
+   "gloss": "hour / time (f.)",
+   "example": "Perdón, ¿qué hora es?",
+   "exampleEn": "Excuse me, what time is it?"
+  },
+  {
+   "word": "cierto",
+   "gloss": "true (m.)",
+   "example": "Eso no es cierto.",
+   "exampleEn": "That's not true."
+  },
+  {
+   "word": "dicho",
+   "gloss": "said (past participle)",
+   "example": "¿Qué te ha dicho?",
+   "exampleEn": "What has he told you?"
+  },
+  {
+   "word": "demasiado",
+   "gloss": "too much",
+   "example": "Creo que comí demasiado.",
+   "exampleEn": "I think I ate too much."
+  },
+  {
+   "word": "amor",
+   "gloss": "love (m.)",
+   "example": "Gracias por todo, mi amor.",
+   "exampleEn": "Thanks for everything, my love."
+  },
+  {
+   "word": "ve",
+   "gloss": "go! (tú) / sees",
+   "example": "Ve a tu cuarto.",
+   "exampleEn": "Go to your room."
+  },
+  {
+   "word": "pasado",
+   "gloss": "past / last (m.)",
+   "example": "El año pasado fui a Cancún.",
+   "exampleEn": "Last year I went to Cancún."
+  },
+  {
+   "word": "familia",
+   "gloss": "family (f.)",
+   "example": "Mi familia es muy grande.",
+   "exampleEn": "My family is very big."
+  },
+  {
+   "word": "estos",
+   "gloss": "these (m.)",
+   "example": "Estos zapatos son nuevos.",
+   "exampleEn": "These shoes are new."
+  },
+  {
+   "word": "policía",
+   "gloss": "police (f.)",
+   "example": "Llama a la policía.",
+   "exampleEn": "Call the police."
+  },
+  {
+   "word": "debería",
+   "gloss": "should (I/he/she)",
+   "example": "Creo que debería dormir más.",
+   "exampleEn": "I think I should sleep more."
+  },
+  {
+   "word": "chica",
+   "gloss": "girl (f., young woman)",
+   "example": "Esa chica es mi prima.",
+   "exampleEn": "That girl is my cousin."
+  },
+  {
+   "word": "esos",
+   "gloss": "those (m.)",
+   "example": "¿De quién son esos libros?",
+   "exampleEn": "Whose books are those?"
+  },
+  {
+   "word": "chicos",
+   "gloss": "boys / guys (m.)",
+   "example": "Hola, chicos, ¿qué tal?",
+   "exampleEn": "Hi, guys, how's it going?"
+  },
+  {
+   "word": "cuenta",
+   "gloss": "bill / account (f.)",
+   "example": "La cuenta, por favor.",
+   "exampleEn": "The check, please."
+  },
+  {
+   "word": "haces",
+   "gloss": "you do / you make",
+   "example": "¿Qué haces este fin de semana?",
+   "exampleEn": "What are you doing this weekend?"
+  },
+  {
+   "word": "todavía",
+   "gloss": "still / yet (most common)",
+   "example": "Todavía estoy en el trabajo.",
+   "exampleEn": "I'm still at work."
+  },
+  {
+   "word": "salir",
+   "gloss": "to go out / to leave",
+   "example": "¿Quieres salir esta noche?",
+   "exampleEn": "Do you want to go out tonight?"
+  },
+  {
+   "word": "algún",
+   "gloss": "some / any (m.)",
+   "example": "¿Tienes algún plan para hoy?",
+   "exampleEn": "Do you have any plans for today?"
+  },
+  {
+   "word": "vaya",
+   "gloss": "wow / go (formal)",
+   "example": "¡Vaya, qué casa tan bonita!",
+   "exampleEn": "Wow, what a pretty house!"
+  },
+  {
+   "word": "veo",
+   "gloss": "I see",
+   "example": "No veo nada sin mis lentes.",
+   "exampleEn": "I can't see anything without my glasses."
+  },
+  {
+   "word": "amigos",
+   "gloss": "friends (m.)",
+   "example": "Voy a salir con mis amigos.",
+   "exampleEn": "I'm going out with my friends."
+  },
+  {
+   "word": "hermano",
+   "gloss": "brother (m.)",
+   "example": "Mi hermano vive en Monterrey.",
+   "exampleEn": "My brother lives in Monterrey."
+  },
+  {
+   "word": "pensé",
+   "gloss": "I thought",
+   "example": "Pensé que no venías.",
+   "exampleEn": "I thought you weren't coming."
+  },
+  {
+   "word": "sabía",
+   "gloss": "knew (I/he/she)",
+   "example": "No sabía que hablabas inglés.",
+   "exampleEn": "I didn't know you spoke English."
+  },
+  {
+   "word": "cabeza",
+   "gloss": "head (f.)",
+   "example": "Me duele la cabeza.",
+   "exampleEn": "I have a headache."
+  },
+  {
+   "word": "cariño",
+   "gloss": "darling / sweetheart (m.)",
+   "example": "Buenas noches, cariño, que descanses.",
+   "exampleEn": "Good night, sweetheart, sleep well."
+  },
+  {
+   "word": "digo",
+   "gloss": "I say",
+   "example": "Te digo la verdad.",
+   "exampleEn": "I'm telling you the truth."
+  },
+  {
+   "word": "van",
+   "gloss": "they go",
+   "example": "Mis hijos van a la escuela.",
+   "exampleEn": "My kids go to school."
+  },
+  {
+   "word": "hombres",
+   "gloss": "men (m.)",
+   "example": "Hay dos hombres en la puerta.",
+   "exampleEn": "There are two men at the door."
+  },
+  {
+   "word": "buenas",
+   "gloss": "good (f. pl.)",
+   "example": "Buenas noches a todos.",
+   "exampleEn": "Good night, everyone."
+  },
+  {
+   "word": "cualquier",
+   "gloss": "any",
+   "example": "Puedes venir a cualquier hora.",
+   "exampleEn": "You can come at any time."
+  },
+  {
+   "word": "forma",
+   "gloss": "way / form / shape (f.)",
+   "example": "No hay otra forma de hacerlo.",
+   "exampleEn": "There's no other way to do it."
+  },
+  {
+   "word": "mientras",
+   "gloss": "while",
+   "example": "Escucho música mientras cocino.",
+   "exampleEn": "I listen to music while I cook."
+  },
+  {
+   "word": "lado",
+   "gloss": "side (m.)",
+   "example": "Siéntate a mi lado.",
+   "exampleEn": "Sit next to me."
+  },
+  {
+   "word": "debo",
+   "gloss": "I must / I should",
+   "example": "Ya me voy, debo trabajar.",
+   "exampleEn": "I'm leaving, I have to work."
+  },
+  {
+   "word": "sería",
+   "gloss": "would be",
+   "example": "Sería muy bonito vivir aquí.",
+   "exampleEn": "It would be really nice to live here."
+  },
+  {
+   "word": "caso",
+   "gloss": "case (m.)",
+   "example": "En ese caso, me quedo.",
+   "exampleEn": "In that case, I'll stay."
+  },
+  {
+   "word": "pueden",
+   "gloss": "they can",
+   "example": "Ellos pueden venir mañana.",
+   "exampleEn": "They can come tomorrow."
+  },
+  {
+   "word": "pasó",
+   "gloss": "happened",
+   "example": "¿Qué pasó con tu carro?",
+   "exampleEn": "What happened to your car?"
+  },
+  {
+   "word": "primera",
+   "gloss": "first (f.)",
+   "example": "Es la primera vez que vengo.",
+   "exampleEn": "It's the first time I've come."
+  },
+  {
+   "word": "genial",
+   "gloss": "great / cool",
+   "example": "¡Eso es genial, felicidades!",
+   "exampleEn": "That's great, congratulations!"
+  },
+  {
+   "word": "chico",
+   "gloss": "boy / guy (m.)",
+   "example": "Ese chico es mi hermano.",
+   "exampleEn": "That boy is my brother."
+  },
+  {
+   "word": "supuesto",
+   "gloss": "of course (por ___)",
+   "example": "Por supuesto que sí.",
+   "exampleEn": "Of course."
+  },
+  {
+   "word": "hice",
+   "gloss": "I did / I made",
+   "example": "Hice la tarea anoche.",
+   "exampleEn": "I did the homework last night."
+  },
+  {
+   "word": "pues",
+   "gloss": "well / so",
+   "example": "Pues, no sé qué decir.",
+   "exampleEn": "Well, I don't know what to say."
+  },
+  {
+   "word": "adiós",
+   "gloss": "goodbye",
+   "example": "Adiós, nos vemos mañana.",
+   "exampleEn": "Goodbye, see you tomorrow."
+  },
+  {
+   "word": "muchas",
+   "gloss": "many (f.)",
+   "example": "Muchas gracias por tu ayuda.",
+   "exampleEn": "Thank you very much for your help."
+  },
+  {
+   "word": "personas",
+   "gloss": "people / persons (f.)",
+   "example": "Hay cinco personas en la sala.",
+   "exampleEn": "There are five people in the living room."
+  },
+  {
+   "word": "señora",
+   "gloss": "ma'am / lady (f.)",
+   "example": "Buenas tardes, señora, pase por favor.",
+   "exampleEn": "Good afternoon, ma'am, please come in."
+  },
+  {
+   "word": "volver",
+   "gloss": "to come back / return",
+   "example": "Quiero volver a México.",
+   "exampleEn": "I want to go back to Mexico."
+  },
+  {
+   "word": "esas",
+   "gloss": "those (f.)",
+   "example": "Esas manzanas están muy ricas.",
+   "exampleEn": "Those apples are really good."
+  },
+  {
+   "word": "quizá",
+   "gloss": "perhaps",
+   "example": "Quizá llueva mañana en la tarde.",
+   "exampleEn": "Perhaps it'll rain tomorrow afternoon."
+  },
+  {
+   "word": "contra",
+   "gloss": "against",
+   "example": "Estoy en contra de la idea.",
+   "exampleEn": "I'm against the idea."
+  },
+  {
+   "word": "camino",
+   "gloss": "way / road (m.)",
+   "example": "Ya voy, estoy en camino.",
+   "exampleEn": "I'm coming, I'm on my way."
+  },
+  {
+   "word": "durante",
+   "gloss": "during",
+   "example": "Dormí durante la película.",
+   "exampleEn": "I slept during the movie."
+  },
+  {
+   "word": "hablando",
+   "gloss": "talking / speaking",
+   "example": "Estoy hablando por teléfono.",
+   "exampleEn": "I'm talking on the phone."
+  },
+  {
+   "word": "manera",
+   "gloss": "way / manner (f.)",
+   "example": "No hay otra manera.",
+   "exampleEn": "There's no other way."
+  },
+  {
+   "word": "muerto",
+   "gloss": "dead (m.)",
+   "example": "El pez está muerto.",
+   "exampleEn": "The fish is dead."
+  },
+  {
+   "word": "persona",
+   "gloss": "person (f.)",
+   "example": "Es una persona muy amable.",
+   "exampleEn": "He's a very kind person."
+  },
+  {
+   "word": "rápido",
+   "gloss": "fast / quickly",
+   "example": "Ven rápido, por favor.",
+   "exampleEn": "Come quickly, please."
+  },
+  {
+   "word": "ayuda",
+   "gloss": "help (f.)",
+   "example": "Necesito ayuda con mi tarea.",
+   "exampleEn": "I need help with my homework."
+  },
+  {
+   "word": "historia",
+   "gloss": "story / history (f.)",
+   "example": "Cuéntame una historia, por favor.",
+   "exampleEn": "Tell me a story, please."
+  },
+  {
+   "word": "iba",
+   "gloss": "was going (I/he/she)",
+   "example": "Iba a llamarte ahorita.",
+   "exampleEn": "I was just about to call you."
+  },
+  {
+   "word": "supongo",
+   "gloss": "I suppose",
+   "example": "Supongo que sí, pero no sé.",
+   "exampleEn": "I suppose so, but I don't know."
+  },
+  {
+   "word": "nueva",
+   "gloss": "new (f.)",
+   "example": "Tengo una casa nueva.",
+   "exampleEn": "I have a new house."
+  },
+  {
+   "word": "entiendo",
+   "gloss": "I understand",
+   "example": "No entiendo la pregunta.",
+   "exampleEn": "I don't understand the question."
+  },
+  {
+   "word": "dentro",
+   "gloss": "inside",
+   "example": "El gato está dentro de la caja.",
+   "exampleEn": "The cat is inside the box."
+  },
+  {
+   "word": "casi",
+   "gloss": "almost",
+   "example": "Ya casi llegamos a la casa.",
+   "exampleEn": "We're almost home."
+  },
+  {
+   "word": "puerta",
+   "gloss": "door (f.)",
+   "example": "Cierra la puerta, por favor.",
+   "exampleEn": "Close the door, please."
+  },
+  {
+   "word": "ves",
+   "gloss": "you see",
+   "example": "¿Ves ese edificio de allá?",
+   "exampleEn": "Do you see that building over there?"
+  },
+  {
+   "word": "pasar",
+   "gloss": "to pass / to spend (time)",
+   "example": "¿Puedo pasar al baño?",
+   "exampleEn": "Can I go to the bathroom?"
+  },
+  {
+   "word": "primero",
+   "gloss": "first (m.)",
+   "example": "Primero vamos a comer.",
+   "exampleEn": "First, let's eat."
+  },
+  {
+   "word": "significa",
+   "gloss": "means",
+   "example": "¿Qué significa esta palabra?",
+   "exampleEn": "What does this word mean?"
+  },
+  {
+   "word": "semana",
+   "gloss": "week (f.)",
+   "example": "Nos vemos la próxima semana.",
+   "exampleEn": "See you next week."
+  },
+  {
+   "word": "hacia",
+   "gloss": "toward",
+   "example": "Camina hacia la puerta.",
+   "exampleEn": "Walk toward the door."
+  },
+  {
+   "word": "quizás",
+   "gloss": "maybe",
+   "example": "Quizás vaya a la fiesta.",
+   "exampleEn": "Maybe I'll go to the party."
+  },
+  {
+   "word": "espero",
+   "gloss": "I hope / I wait",
+   "example": "Espero que estés bien.",
+   "exampleEn": "I hope you're well."
+  },
+  {
+   "word": "juntos",
+   "gloss": "together (m.)",
+   "example": "Vamos juntos al cine.",
+   "exampleEn": "Let's go to the movies together."
+  },
+  {
+   "word": "año",
+   "gloss": "year (m.)",
+   "example": "¡Feliz año nuevo a todos!",
+   "exampleEn": "Happy New Year, everyone!"
+  },
+  {
+   "word": "niños",
+   "gloss": "children / kids (m.)",
+   "example": "Los niños están en el parque.",
+   "exampleEn": "The kids are at the park."
+  },
+  {
+   "word": "pronto",
+   "gloss": "soon",
+   "example": "Nos vemos pronto, cuídate.",
+   "exampleEn": "See you soon, take care."
+  },
+  {
+   "word": "tío",
+   "gloss": "uncle (m.)",
+   "example": "Mi tío vive en Puebla.",
+   "exampleEn": "My uncle lives in Puebla."
+  },
+  {
+   "word": "suerte",
+   "gloss": "luck (f.)",
+   "example": "¡Buena suerte en tu examen!",
+   "exampleEn": "Good luck on your test!"
+  },
+  {
+   "word": "ciudad",
+   "gloss": "city (f.)",
+   "example": "Me gusta esta ciudad.",
+   "exampleEn": "I like this city."
+  },
+  {
+   "word": "siquiera",
+   "gloss": "even (ni ___)",
+   "example": "Ni siquiera me llamó.",
+   "exampleEn": "He didn't even call me."
+  },
+  {
+   "word": "feliz",
+   "gloss": "happy",
+   "example": "Estoy muy feliz hoy.",
+   "exampleEn": "I'm very happy today."
+  },
+  {
+   "word": "venir",
+   "gloss": "to come",
+   "example": "¿Puedes venir a mi casa mañana?",
+   "exampleEn": "Can you come to my house tomorrow?"
+  },
+  {
+   "word": "hija",
+   "gloss": "daughter (f.)",
+   "example": "Mi hija tiene diez años.",
+   "exampleEn": "My daughter is ten years old."
+  },
+  {
+   "word": "gustaría",
+   "gloss": "would like (me ___)",
+   "example": "Me gustaría un café, por favor.",
+   "exampleEn": "I'd like a coffee, please."
+  },
+  {
+   "word": "minutos",
+   "gloss": "minutes (m.)",
+   "example": "Llego en cinco minutos.",
+   "exampleEn": "I'll be there in five minutes."
+  },
+  {
+   "word": "cuánto",
+   "gloss": "how much",
+   "example": "¿Cuánto cuesta esta camisa?",
+   "exampleEn": "How much does this shirt cost?"
+  },
+  {
+   "word": "muerte",
+   "gloss": "death (f.)",
+   "example": "Tengo miedo a la muerte.",
+   "exampleEn": "I'm afraid of death."
+  },
+  {
+   "word": "dejar",
+   "gloss": "to leave / to let",
+   "example": "No quiero dejar a mi perro solo.",
+   "exampleEn": "I don't want to leave my dog alone."
+  },
+  {
+   "word": "realidad",
+   "gloss": "reality (f.)",
+   "example": "En realidad, no tengo hambre.",
+   "exampleEn": "Actually, I'm not hungry."
+  },
+  {
+   "word": "deja",
+   "gloss": "leave / let (tú)",
+   "example": "Deja eso en la mesa.",
+   "exampleEn": "Leave that on the table."
+  },
+  {
+   "word": "problemas",
+   "gloss": "problems (m.)",
+   "example": "Tengo muchos problemas en el trabajo.",
+   "exampleEn": "I have a lot of problems at work."
+  },
+  {
+   "word": "vi",
+   "gloss": "I saw",
+   "example": "Te vi en el parque.",
+   "exampleEn": "I saw you in the park."
+  },
+  {
+   "word": "da",
+   "gloss": "gives (he/she)",
+   "example": "Mi abuela me da dulces.",
+   "exampleEn": "My grandma gives me candy."
+  },
+  {
+   "word": "importante",
+   "gloss": "important",
+   "example": "Esto es muy importante para mí.",
+   "exampleEn": "This is very important to me."
+  },
+  {
+   "word": "dijiste",
+   "gloss": "you said",
+   "example": "Perdón, ¿qué me dijiste?",
+   "exampleEn": "Sorry, what did you tell me?"
+  },
+  {
+   "word": "corazón",
+   "gloss": "heart (m.)",
+   "example": "Te quiero con todo mi corazón.",
+   "exampleEn": "I love you with all my heart."
+  },
+  {
+   "word": "miedo",
+   "gloss": "fear (m.)",
+   "example": "Tengo miedo de los perros.",
+   "exampleEn": "I'm afraid of dogs."
+  },
+  {
+   "word": "jefe",
+   "gloss": "boss (m.)",
+   "example": "Mi jefe es muy amable.",
+   "exampleEn": "My boss is very nice."
+  },
+  {
+   "word": "agua",
+   "gloss": "water (f.)",
+   "example": "¿Me das un vaso de agua?",
+   "exampleEn": "Can you give me a glass of water?"
+  },
+  {
+   "word": "haré",
+   "gloss": "I will do / make",
+   "example": "Mañana haré la tarea.",
+   "exampleEn": "I'll do the homework tomorrow."
+  },
+  {
+   "word": "justo",
+   "gloss": "just / fair",
+   "example": "Eso no es justo para nadie.",
+   "exampleEn": "That's not fair to anyone."
+  },
+  {
+   "word": "horas",
+   "gloss": "hours (f.)",
+   "example": "Trabajo ocho horas al día.",
+   "exampleEn": "I work eight hours a day."
+  },
+  {
+   "word": "poder",
+   "gloss": "to be able to / power",
+   "example": "Quiero poder ayudarte más.",
+   "exampleEn": "I want to be able to help you more."
+  },
+  {
+   "word": "buenos",
+   "gloss": "good (m. pl.)",
+   "example": "Mis vecinos son muy buenos.",
+   "exampleEn": "My neighbors are very good."
+  },
+  {
+   "word": "esposa",
+   "gloss": "wife (f.)",
+   "example": "Mi esposa es maestra.",
+   "exampleEn": "My wife is a teacher."
+  },
+  {
+   "word": "manos",
+   "gloss": "hands (f.)",
+   "example": "Lávate las manos antes de comer.",
+   "exampleEn": "Wash your hands before eating."
+  },
+  {
+   "word": "debes",
+   "gloss": "you must / should",
+   "example": "Debes descansar un poco.",
+   "exampleEn": "You should rest a little."
+  },
+  {
+   "word": "viene",
+   "gloss": "comes (he/she)",
+   "example": "Mi hermano viene mañana.",
+   "exampleEn": "My brother is coming tomorrow."
+  },
+  {
+   "word": "venga",
+   "gloss": "come (formal / subjunctive)",
+   "example": "Venga conmigo, por favor.",
+   "exampleEn": "Come with me, please."
+  },
+  {
+   "word": "nuestros",
+   "gloss": "our (m. pl.)",
+   "example": "Nuestros hijos están en casa.",
+   "exampleEn": "Our kids are at home."
+  },
+  {
+   "word": "ojos",
+   "gloss": "eyes (m.)",
+   "example": "Tienes los ojos muy bonitos.",
+   "exampleEn": "You have very pretty eyes."
+  },
+  {
+   "word": "adelante",
+   "gloss": "forward / come in",
+   "example": "¡Adelante, pasa, estás en tu casa!",
+   "exampleEn": "Come in, make yourself at home!"
+  },
+  {
+   "word": "encontrar",
+   "gloss": "to find",
+   "example": "No puedo encontrar mis llaves.",
+   "exampleEn": "I can't find my keys."
+  },
+  {
+   "word": "mano",
+   "gloss": "hand (f.)",
+   "example": "Dame la mano para cruzar.",
+   "exampleEn": "Give me your hand to cross."
+  },
+  {
+   "word": "cinco",
+   "gloss": "five",
+   "example": "Tengo cinco primos en Oaxaca.",
+   "exampleEn": "I have five cousins in Oaxaca."
+  },
+  {
+   "word": "niño",
+   "gloss": "boy / child (m.)",
+   "example": "El niño está jugando.",
+   "exampleEn": "The boy is playing."
+  },
+  {
+   "word": "ninguna",
+   "gloss": "none / not any (f.)",
+   "example": "No tengo ninguna pregunta.",
+   "exampleEn": "I don't have any questions."
+  },
+  {
+   "word": "otros",
+   "gloss": "others / other (m. pl.)",
+   "example": "¿Dónde están los otros?",
+   "exampleEn": "Where are the others?"
+  },
+  {
+   "word": "cara",
+   "gloss": "face (f.)",
+   "example": "Lávate la cara, por favor.",
+   "exampleEn": "Wash your face, please."
+  },
+  {
+   "word": "cuidado",
+   "gloss": "care / careful (m.)",
+   "example": "¡Ten cuidado con el perro!",
+   "exampleEn": "Be careful with the dog!"
+  },
+  {
+   "word": "bajo",
+   "gloss": "short (m.) / under",
+   "example": "Mi hermano es bajo.",
+   "exampleEn": "My brother is short."
+  },
+  {
+   "word": "cerca",
+   "gloss": "near / close",
+   "example": "Vivo cerca de aquí.",
+   "exampleEn": "I live near here."
+  },
+  {
+   "word": "viejo",
+   "gloss": "old (m.)",
+   "example": "Mi carro es muy viejo.",
+   "exampleEn": "My car is very old."
+  },
+  {
+   "word": "déjame",
+   "gloss": "let me",
+   "example": "Déjame ver tu teléfono.",
+   "exampleEn": "Let me see your phone."
+  },
+  {
+   "word": "noches",
+   "gloss": "nights (f.)",
+   "example": "Buenas noches, hasta mañana.",
+   "exampleEn": "Good night, see you tomorrow."
+  },
+  {
+   "word": "bastante",
+   "gloss": "quite / enough",
+   "example": "Hoy hace bastante frío.",
+   "exampleEn": "It's quite cold today."
+  },
+  {
+   "word": "fin",
+   "gloss": "end (m.)",
+   "example": "¿Qué haces el fin de semana?",
+   "exampleEn": "What are you doing this weekend?"
+  },
+  {
+   "word": "tomar",
+   "gloss": "to take / to drink",
+   "example": "¿Quieres tomar algo frío?",
+   "exampleEn": "Do you want something cold to drink?"
+  },
+  {
+   "word": "único",
+   "gloss": "only (m.)",
+   "example": "Es mi único hermano.",
+   "exampleEn": "He's my only brother."
+  },
+  {
+   "word": "misma",
+   "gloss": "same (f.)",
+   "example": "Vivimos en la misma calle.",
+   "exampleEn": "We live on the same street."
+  },
+  {
+   "word": "escucha",
+   "gloss": "listen! (tú)",
+   "example": "Escucha esta canción, es muy bonita.",
+   "exampleEn": "Listen to this song, it's really pretty."
+  },
+  {
+   "word": "ningún",
+   "gloss": "no / not any (m.)",
+   "example": "No hay ningún problema.",
+   "exampleEn": "There's no problem at all."
+  },
+  {
+   "word": "suficiente",
+   "gloss": "enough",
+   "example": "No tengo suficiente dinero.",
+   "exampleEn": "I don't have enough money."
+  },
+  {
+   "word": "punto",
+   "gloss": "point (m.)",
+   "example": "Ese es un buen punto.",
+   "exampleEn": "That's a good point."
+  },
+  {
+   "word": "sigue",
+   "gloss": "keeps going / follows (he/she); keep going! (tú)",
+   "example": "Sigue derecho dos cuadras.",
+   "exampleEn": "Keep going straight for two blocks."
+  },
+  {
+   "word": "haya",
+   "gloss": "there is (subjunctive)",
+   "example": "Espero que haya comida.",
+   "exampleEn": "I hope there's food."
+  },
+  {
+   "word": "equipo",
+   "gloss": "team (m.)",
+   "example": "¿Cuál es tu equipo favorito?",
+   "exampleEn": "What's your favorite team?"
+  },
+  {
+   "word": "grande",
+   "gloss": "big",
+   "example": "Tu casa es muy grande.",
+   "exampleEn": "Your house is very big."
+  },
+  {
+   "word": "necesita",
+   "gloss": "needs (he/she)",
+   "example": "Mi mamá necesita ayuda.",
+   "exampleEn": "My mom needs help."
+  },
+  {
+   "word": "llegar",
+   "gloss": "to arrive",
+   "example": "Voy a llegar tarde.",
+   "exampleEn": "I'm going to arrive late."
+  },
+  {
+   "word": "incluso",
+   "gloss": "even / including",
+   "example": "Incluso mi abuela baila.",
+   "exampleEn": "Even my grandma dances."
+  },
+  {
+   "word": "algunos",
+   "gloss": "some (m. pl.)",
+   "example": "Tengo algunos amigos aquí.",
+   "exampleEn": "I have some friends here."
+  },
+  {
+   "word": "doctor",
+   "gloss": "physician (m.)",
+   "example": "Tengo cita con el doctor.",
+   "exampleEn": "I have an appointment with the doctor."
+  },
+  {
+   "word": "difícil",
+   "gloss": "difficult",
+   "example": "El examen fue difícil.",
+   "exampleEn": "The test was difficult."
+  },
+  {
+   "word": "aunque",
+   "gloss": "although / even if",
+   "example": "Voy a ir aunque llueva.",
+   "exampleEn": "I'll go even if it rains."
+  },
+  {
+   "word": "hubiera",
+   "gloss": "had (if I had)",
+   "example": "Si hubiera sabido, te habría llamado.",
+   "exampleEn": "If I had known, I would have called you."
+  },
+  {
+   "word": "primer",
+   "gloss": "first (m., before noun)",
+   "example": "Es mi primer día aquí.",
+   "exampleEn": "It's my first day here."
+  },
+  {
+   "word": "coche",
+   "gloss": "car (m.)",
+   "example": "Mi coche es rojo.",
+   "exampleEn": "My car is red."
+  },
+  {
+   "word": "hago",
+   "gloss": "I do / I make",
+   "example": "Siempre hago ejercicio en la mañana.",
+   "exampleEn": "I always exercise in the morning."
+  },
+  {
+   "word": "clase",
+   "gloss": "class (f.)",
+   "example": "Tengo clase a las nueve.",
+   "exampleEn": "I have class at nine."
+  },
+  {
+   "word": "cuatro",
+   "gloss": "four",
+   "example": "Somos cuatro en mi familia.",
+   "exampleEn": "There are four of us in my family."
+  },
+  {
+   "word": "dices",
+   "gloss": "you say",
+   "example": "¿Qué dices? No te oigo.",
+   "exampleEn": "What are you saying? I can't hear you."
+  },
+  {
+   "word": "pequeño",
+   "gloss": "small / little (m.)",
+   "example": "Mi cuarto es pequeño.",
+   "exampleEn": "My room is small."
+  },
+  {
+   "word": "llama",
+   "gloss": "calls / is named (he/she)",
+   "example": "¿Cómo se llama tu perro?",
+   "exampleEn": "What's your dog's name?"
+  },
+  {
+   "word": "toma",
+   "gloss": "take (tú) / here you go",
+   "example": "Toma, es para ti.",
+   "exampleEn": "Here, it's for you."
+  },
+  {
+   "word": "hiciste",
+   "gloss": "you did / you made",
+   "example": "¿Qué hiciste ayer en la noche?",
+   "exampleEn": "What did you do last night?"
+  },
+  {
+   "word": "allá",
+   "gloss": "over there",
+   "example": "Mi carro está allá.",
+   "exampleEn": "My car is over there."
+  },
+  {
+   "word": "última",
+   "gloss": "last (f.)",
+   "example": "Es la última vez.",
+   "exampleEn": "It's the last time."
+  },
+  {
+   "word": "arriba",
+   "gloss": "up / upstairs",
+   "example": "Mi cuarto está arriba.",
+   "exampleEn": "My room is upstairs."
+  },
+  {
+   "word": "tierra",
+   "gloss": "earth / land (f.)",
+   "example": "La tierra está mojada.",
+   "exampleEn": "The ground is wet."
+  },
+  {
+   "word": "guerra",
+   "gloss": "war (f.)",
+   "example": "Mi abuelo habla de la guerra.",
+   "exampleEn": "My grandpa talks about the war."
+  },
+  {
+   "word": "pensar",
+   "gloss": "to think",
+   "example": "Necesito pensar un poco.",
+   "exampleEn": "I need to think a little."
+  },
+  {
+   "word": "pueda",
+   "gloss": "can (subjunctive)",
+   "example": "Te ayudo en lo que pueda.",
+   "exampleEn": "I'll help you however I can."
+  },
+  {
+   "word": "igual",
+   "gloss": "same / equal",
+   "example": "Tu camisa es igual a la mía.",
+   "exampleEn": "Your shirt is the same as mine."
+  },
+  {
+   "word": "loco",
+   "gloss": "crazy (m.)",
+   "example": "¿Estás loco? Hace mucho frío.",
+   "exampleEn": "Are you crazy? It's really cold."
+  },
+  {
+   "word": "sangre",
+   "gloss": "blood (f.)",
+   "example": "Hay sangre en tu camisa.",
+   "exampleEn": "There's blood on your shirt."
+  },
+  {
+   "word": "mujeres",
+   "gloss": "women (f.)",
+   "example": "Hay tres mujeres en la oficina.",
+   "exampleEn": "There are three women in the office."
+  },
+  {
+   "word": "vuelta",
+   "gloss": "turn / return (f.)",
+   "example": "Da vuelta a la derecha.",
+   "exampleEn": "Turn right."
+  },
+  {
+   "word": "fui",
+   "gloss": "I went / I was",
+   "example": "Ayer fui al cine.",
+   "exampleEn": "Yesterday I went to the movies."
+  },
+  {
+   "word": "trabajar",
+   "gloss": "to work",
+   "example": "Mañana tengo que trabajar.",
+   "exampleEn": "I have to work tomorrow."
+  },
+  {
+   "word": "tenido",
+   "gloss": "had (past participle)",
+   "example": "He tenido un buen día.",
+   "exampleEn": "I've had a good day."
+  },
+  {
+   "word": "juego",
+   "gloss": "game (m.)",
+   "example": "Es un juego muy divertido.",
+   "exampleEn": "It's a really fun game."
+  },
+  {
+   "word": "deberías",
+   "gloss": "you should",
+   "example": "Deberías comer algo, hijo.",
+   "exampleEn": "You should eat something, son."
+  },
+  {
+   "word": "cuerpo",
+   "gloss": "body (m.)",
+   "example": "Me duele todo el cuerpo.",
+   "exampleEn": "My whole body hurts."
+  },
+  {
+   "word": "algunas",
+   "gloss": "some (f. pl.)",
+   "example": "Tengo algunas preguntas para ti.",
+   "exampleEn": "I have some questions for you."
+  },
+  {
+   "word": "entrar",
+   "gloss": "to enter / go in",
+   "example": "¿Puedo entrar a tu cuarto?",
+   "exampleEn": "Can I come into your room?"
+  },
+  {
+   "word": "cree",
+   "gloss": "believes / thinks (he/she)",
+   "example": "Mi mamá cree que es tarde.",
+   "exampleEn": "My mom thinks it's late."
+  },
+  {
+   "word": "podía",
+   "gloss": "could (I/he/she)",
+   "example": "Anoche no podía dormir.",
+   "exampleEn": "I couldn't sleep last night."
+  },
+  {
+   "word": "debemos",
+   "gloss": "we must / should",
+   "example": "Debemos irnos ya, es tarde.",
+   "exampleEn": "We have to leave now, it's late."
+  },
+  {
+   "word": "oportunidad",
+   "gloss": "chance / opportunity (f.)",
+   "example": "Por favor, dame otra oportunidad.",
+   "exampleEn": "Please give me another chance."
+  },
+  {
+   "word": "teléfono",
+   "gloss": "phone (m.)",
+   "example": "¿Cuál es tu número de teléfono?",
+   "exampleEn": "What's your phone number?"
+  },
+  {
+   "word": "necesitamos",
+   "gloss": "we need",
+   "example": "Necesitamos más tiempo para terminar.",
+   "exampleEn": "We need more time to finish."
+  },
+  {
+   "word": "final",
+   "gloss": "ending (m.)",
+   "example": "Me gustó el final de la película.",
+   "exampleEn": "I liked the end of the movie."
+  },
+  {
+   "word": "listo",
+   "gloss": "ready (m.)",
+   "example": "¿Ya estás listo para salir?",
+   "exampleEn": "Are you ready to go out yet?"
+  },
+  {
+   "word": "fiesta",
+   "gloss": "party (f.)",
+   "example": "¿Vienes a mi fiesta?",
+   "exampleEn": "Are you coming to my party?"
+  },
+  {
+   "word": "muchos",
+   "gloss": "many (m.)",
+   "example": "Tengo muchos amigos en la escuela.",
+   "exampleEn": "I have many friends at school."
+  },
+  {
+   "word": "estabas",
+   "gloss": "you were (estar)",
+   "example": "¿Dónde estabas anoche, hijo?",
+   "exampleEn": "Where were you last night, son?"
+  },
+  {
+   "word": "quieren",
+   "gloss": "they want",
+   "example": "Los niños quieren jugar.",
+   "exampleEn": "The kids want to play."
+  },
+  {
+   "word": "vete",
+   "gloss": "go away (tú)",
+   "example": "Ya es tarde, vete a dormir.",
+   "exampleEn": "It's late, go to bed."
+  },
+  {
+   "word": "auto",
+   "gloss": "automobile / car (m.)",
+   "example": "Mi auto está en el taller.",
+   "exampleEn": "My car is at the mechanic's."
+  },
+  {
+   "word": "dar",
+   "gloss": "to give",
+   "example": "Te quiero dar un regalo.",
+   "exampleEn": "I want to give you a gift."
+  },
+  {
+   "word": "vivir",
+   "gloss": "to live",
+   "example": "Quiero vivir en la playa.",
+   "exampleEn": "I want to live at the beach."
+  },
+  {
+   "word": "posible",
+   "gloss": "possible",
+   "example": "¿Es posible cambiar la fecha?",
+   "exampleEn": "Is it possible to change the date?"
+  },
+  {
+   "word": "hermana",
+   "gloss": "sister (f.)",
+   "example": "Mi hermana es muy alta.",
+   "exampleEn": "My sister is very tall."
+  },
+  {
+   "word": "número",
+   "gloss": "number (m.)",
+   "example": "¿Me das tu número?",
+   "exampleEn": "Can you give me your number?"
+  },
+  {
+   "word": "meses",
+   "gloss": "months (m.)",
+   "example": "Vivo aquí desde hace tres meses.",
+   "exampleEn": "I've lived here for three months."
+  },
+  {
+   "word": "exactamente",
+   "gloss": "exactly",
+   "example": "Eso es exactamente lo que quiero.",
+   "exampleEn": "That's exactly what I want."
+  },
+  {
+   "word": "culpa",
+   "gloss": "fault / blame (f.)",
+   "example": "No es tu culpa.",
+   "exampleEn": "It's not your fault."
+  },
+  {
+   "word": "abajo",
+   "gloss": "down / downstairs",
+   "example": "La cocina está abajo.",
+   "exampleEn": "The kitchen is downstairs."
+  },
+  {
+   "word": "escuela",
+   "gloss": "school (f.)",
+   "example": "Mis hijos van a la escuela.",
+   "exampleEn": "My kids go to school."
+  },
+  {
+   "word": "ido",
+   "gloss": "gone",
+   "example": "Mi papá ya se ha ido.",
+   "exampleEn": "My dad has already left."
+  },
+  {
+   "word": "fuerte",
+   "gloss": "strong / loud",
+   "example": "Mi hermano es muy fuerte.",
+   "exampleEn": "My brother is very strong."
+  },
+  {
+   "word": "diciendo",
+   "gloss": "saying",
+   "example": "¿Qué estás diciendo? No entiendo.",
+   "exampleEn": "What are you saying? I don't understand."
+  },
+  {
+   "word": "habla",
+   "gloss": "speaks (he/she)",
+   "example": "Ella habla tres idiomas.",
+   "exampleEn": "She speaks three languages."
+  },
+  {
+   "word": "esté",
+   "gloss": "is (subjunctive, estar)",
+   "example": "Espero que esté bien.",
+   "exampleEn": "I hope he's okay."
+  },
+  {
+   "word": "ello",
+   "gloss": "it (neuter, after prep.)",
+   "example": "Hablemos de ello mañana.",
+   "exampleEn": "Let's talk about it tomorrow."
+  },
+  {
+   "word": "pregunta",
+   "gloss": "question (f.)",
+   "example": "Tengo una pregunta para usted.",
+   "exampleEn": "I have a question for you."
+  },
+  {
+   "word": "chicas",
+   "gloss": "girls (f.)",
+   "example": "Las chicas están en el patio.",
+   "exampleEn": "The girls are in the yard."
+  },
+  {
+   "word": "eran",
+   "gloss": "were (they, ser)",
+   "example": "Mis abuelos eran muy pobres.",
+   "exampleEn": "My grandparents were very poor."
+  },
+  {
+   "word": "pasando",
+   "gloss": "happening / spending",
+   "example": "¿Qué está pasando aquí?",
+   "exampleEn": "What's happening here?"
+  },
+  {
+   "word": "atrás",
+   "gloss": "back / behind",
+   "example": "Los niños van atrás en el carro.",
+   "exampleEn": "The kids ride in the back of the car."
+  },
+  {
+   "word": "malo",
+   "gloss": "bad (m.)",
+   "example": "Ese perro no es malo.",
+   "exampleEn": "That dog isn't bad."
+  },
+  {
+   "word": "capitán",
+   "gloss": "captain (m.)",
+   "example": "El capitán habla con el equipo.",
+   "exampleEn": "The captain is talking with the team."
+  },
+  {
+   "word": "bebé",
+   "gloss": "baby (m.)",
+   "example": "El bebé está dormido.",
+   "exampleEn": "The baby is asleep."
+  },
+  {
+   "word": "segundo",
+   "gloss": "second (m.)",
+   "example": "Espera un segundo, ya voy.",
+   "exampleEn": "Wait a second, I'm coming."
+  },
+  {
+   "word": "sabemos",
+   "gloss": "we know",
+   "example": "No sabemos dónde está.",
+   "exampleEn": "We don't know where he is."
+  },
+  {
+   "word": "mayor",
+   "gloss": "older / bigger",
+   "example": "Mi hermano mayor vive en Tijuana.",
+   "exampleEn": "My older brother lives in Tijuana."
+  },
+  {
+   "word": "comida",
+   "gloss": "food / meal (f.)",
+   "example": "La comida está lista.",
+   "exampleEn": "The food is ready."
+  },
+  {
+   "word": "morir",
+   "gloss": "to die",
+   "example": "No quiero morir de hambre.",
+   "exampleEn": "I don't want to starve."
+  },
+  {
+   "word": "conozco",
+   "gloss": "I know (a person/place)",
+   "example": "Conozco a tu hermana.",
+   "exampleEn": "I know your sister."
+  },
+  {
+   "word": "dame",
+   "gloss": "give me",
+   "example": "Dame un minuto, por favor.",
+   "exampleEn": "Give me a minute, please."
+  },
+  {
+   "word": "fácil",
+   "gloss": "easy",
+   "example": "Esto es muy fácil.",
+   "exampleEn": "This is very easy."
+  },
+  {
+   "word": "comer",
+   "gloss": "to eat",
+   "example": "¿Vamos a comer tacos hoy?",
+   "exampleEn": "Shall we go eat tacos today?"
+  },
+  {
+   "word": "vino",
+   "gloss": "wine (m.) / came (he/she)",
+   "example": "¿Quieres una copa de vino?",
+   "exampleEn": "Do you want a glass of wine?"
+  },
+  {
+   "word": "lista",
+   "gloss": "list (f.) / ready (f.)",
+   "example": "¿Ya estás lista para la fiesta?",
+   "exampleEn": "Are you ready for the party yet?"
+  },
+  {
+   "word": "haga",
+   "gloss": "do / make (subjunctive)",
+   "example": "¿Qué quieres que haga?",
+   "exampleEn": "What do you want me to do?"
+  },
+  {
+   "word": "necesitas",
+   "gloss": "you need",
+   "example": "¿Necesitas ayuda con eso?",
+   "exampleEn": "Do you need help with that?"
+  },
+  {
+   "word": "hijos",
+   "gloss": "children / sons (m.)",
+   "example": "Tengo dos hijos y una hija.",
+   "exampleEn": "I have two sons and a daughter."
+  },
+  {
+   "word": "probablemente",
+   "gloss": "probably",
+   "example": "Probablemente llegue tarde hoy.",
+   "exampleEn": "I'll probably arrive late today."
+  },
+  {
+   "word": "padres",
+   "gloss": "parents (m.)",
+   "example": "Mis padres viven en Guadalajara.",
+   "exampleEn": "My parents live in Guadalajara."
+  },
+  {
+   "word": "habitación",
+   "gloss": "room (f.)",
+   "example": "Mi habitación es muy pequeña.",
+   "exampleEn": "My room is very small."
+  },
+  {
+   "word": "creer",
+   "gloss": "to believe",
+   "example": "No lo puedo creer.",
+   "exampleEn": "I can't believe it."
+  },
+  {
+   "word": "pensando",
+   "gloss": "thinking",
+   "example": "Estoy pensando en ti.",
+   "exampleEn": "I'm thinking about you."
+  },
+  {
+   "word": "fueron",
+   "gloss": "were / went (they)",
+   "example": "Mis papás fueron al mercado.",
+   "exampleEn": "My parents went to the market."
+  },
+  {
+   "word": "dime",
+   "gloss": "tell me",
+   "example": "Dime qué pasó ayer.",
+   "exampleEn": "Tell me what happened yesterday."
+  },
+  {
+   "word": "trata",
+   "gloss": "is about (se ___)",
+   "example": "¿De qué se trata la película?",
+   "exampleEn": "What's the movie about?"
+  },
+  {
+   "word": "buscando",
+   "gloss": "looking for",
+   "example": "Estoy buscando mis lentes.",
+   "exampleEn": "I'm looking for my glasses."
+  },
+  {
+   "word": "tuve",
+   "gloss": "I had",
+   "example": "Ayer tuve un examen.",
+   "exampleEn": "I had a test yesterday."
+  },
+  {
+   "word": "tampoco",
+   "gloss": "neither / not either",
+   "example": "Yo tampoco sé la respuesta.",
+   "exampleEn": "I don't know the answer either."
+  },
+  {
+   "word": "amo",
+   "gloss": "I love",
+   "example": "Te amo con todo mi corazón.",
+   "exampleEn": "I love you with all my heart."
+  },
+  {
+   "word": "joven",
+   "gloss": "young",
+   "example": "Mi maestra es muy joven.",
+   "exampleEn": "My teacher is very young."
+  },
+  {
+   "word": "podrías",
+   "gloss": "you could",
+   "example": "¿Podrías cerrar la ventana?",
+   "exampleEn": "Could you close the window?"
+  },
+  {
+   "word": "sola",
+   "gloss": "alone (f.)",
+   "example": "Mi abuela vive sola.",
+   "exampleEn": "My grandma lives alone."
+  },
+  {
+   "word": "par",
+   "gloss": "pair / couple (m.)",
+   "example": "Necesito un par de zapatos.",
+   "exampleEn": "I need a pair of shoes."
+  },
+  {
+   "word": "única",
+   "gloss": "only (f.)",
+   "example": "Es mi única hija.",
+   "exampleEn": "She's my only daughter."
+  },
+  {
+   "word": "hacen",
+   "gloss": "they do / they make",
+   "example": "¿Qué hacen tus hijos?",
+   "exampleEn": "What do your kids do?"
+  },
+  {
+   "word": "seguir",
+   "gloss": "to keep going / follow",
+   "example": "Tienes que seguir estudiando.",
+   "exampleEn": "You have to keep studying."
+  },
+  {
+   "word": "simplemente",
+   "gloss": "simply / just",
+   "example": "Simplemente no tengo tiempo.",
+   "exampleEn": "I just don't have time."
+  },
+  {
+   "word": "dicen",
+   "gloss": "they say",
+   "example": "Dicen que va a llover.",
+   "exampleEn": "They say it's going to rain."
+  },
+  {
+   "word": "medio",
+   "gloss": "half / middle (m.)",
+   "example": "Quiero medio kilo de tortillas.",
+   "exampleEn": "I want half a kilo of tortillas."
+  },
+  {
+   "word": "saben",
+   "gloss": "they know",
+   "example": "Ellos saben la respuesta.",
+   "exampleEn": "They know the answer."
+  },
+  {
+   "word": "sentido",
+   "gloss": "sense / meaning (m.)",
+   "example": "Eso no tiene sentido.",
+   "exampleEn": "That doesn't make sense."
+  },
+  {
+   "word": "hagas",
+   "gloss": "you do (subjunctive)",
+   "example": "Por favor, no lo hagas.",
+   "exampleEn": "Please don't do it."
+  },
+  {
+   "word": "segura",
+   "gloss": "sure / safe (f.)",
+   "example": "¿Estás segura de eso?",
+   "exampleEn": "Are you sure about that?"
+  },
+  {
+   "word": "esperar",
+   "gloss": "to wait / to hope",
+   "example": "Tenemos que esperar el camión.",
+   "exampleEn": "We have to wait for the bus."
+  },
+  {
+   "word": "lejos",
+   "gloss": "far",
+   "example": "Mi casa está lejos.",
+   "exampleEn": "My house is far away."
+  },
+  {
+   "word": "arma",
+   "gloss": "weapon (f.)",
+   "example": "Él no tiene un arma.",
+   "exampleEn": "He doesn't have a weapon."
+  },
+  {
+   "word": "alto",
+   "gloss": "tall (m.) / stop",
+   "example": "Mi papá es muy alto.",
+   "exampleEn": "My dad is very tall."
+  },
+  {
+   "word": "pequeña",
+   "gloss": "small / little (f.)",
+   "example": "Mi casa es pequeña.",
+   "exampleEn": "My house is small."
+  },
+  {
+   "word": "dólares",
+   "gloss": "dollars (m.)",
+   "example": "La camisa cuesta diez dólares.",
+   "exampleEn": "The shirt costs ten dollars."
+  },
+  {
+   "word": "seis",
+   "gloss": "six",
+   "example": "Me levanto a las seis.",
+   "exampleEn": "I get up at six."
+  },
+  {
+   "word": "estaban",
+   "gloss": "they were (estar)",
+   "example": "Mis amigos estaban en la fiesta.",
+   "exampleEn": "My friends were at the party."
+  },
+  {
+   "word": "seguridad",
+   "gloss": "safety / security (f.)",
+   "example": "La seguridad es importante.",
+   "exampleEn": "Safety is important."
+  },
+  {
+   "word": "maldita",
+   "gloss": "damn / damned (f.)",
+   "example": "¡Esta maldita computadora no funciona!",
+   "exampleEn": "This damn computer doesn't work!"
+  },
+  {
+   "word": "estuvo",
+   "gloss": "was (he/she/it, estar)",
+   "example": "La fiesta estuvo muy buena.",
+   "exampleEn": "The party was really good."
+  },
+  {
+   "word": "preocupes",
+   "gloss": "worry (no te ___)",
+   "example": "No te preocupes, todo está bien.",
+   "exampleEn": "Don't worry, everything's fine."
+  },
+  {
+   "word": "palabra",
+   "gloss": "word (f.)",
+   "example": "No entiendo esa palabra.",
+   "exampleEn": "I don't understand that word."
+  },
+  {
+   "word": "esperando",
+   "gloss": "waiting",
+   "example": "Te estoy esperando en la puerta.",
+   "exampleEn": "I'm waiting for you at the door."
+  },
+  {
+   "word": "queda",
+   "gloss": "is left / remains",
+   "example": "Ya no queda leche en el refri.",
+   "exampleEn": "There's no milk left in the fridge."
+  },
+  {
+   "word": "oficina",
+   "gloss": "office (f.)",
+   "example": "Estoy en la oficina.",
+   "exampleEn": "I'm at the office."
+  },
+  {
+   "word": "matar",
+   "gloss": "to kill",
+   "example": "No quiero matar a la araña.",
+   "exampleEn": "I don't want to kill the spider."
+  },
+  {
+   "word": "iré",
+   "gloss": "I will go",
+   "example": "Mañana iré al doctor.",
+   "exampleEn": "Tomorrow I'll go to the doctor."
+  },
+  {
+   "word": "cama",
+   "gloss": "bed (f.)",
+   "example": "Me voy a la cama.",
+   "exampleEn": "I'm going to bed."
+  },
+  {
+   "word": "además",
+   "gloss": "besides / also",
+   "example": "Además, no tengo dinero.",
+   "exampleEn": "Besides, I don't have money."
+  },
+  {
+   "word": "último",
+   "gloss": "last (m.)",
+   "example": "Es el último tren.",
+   "exampleEn": "It's the last train."
+  },
+  {
+   "word": "oído",
+   "gloss": "heard",
+   "example": "Nunca he oído esa canción.",
+   "exampleEn": "I've never heard that song."
+  },
+  {
+   "word": "habría",
+   "gloss": "would have",
+   "example": "Yo no habría dicho eso.",
+   "exampleEn": "I wouldn't have said that."
+  },
+  {
+   "word": "estará",
+   "gloss": "will be (estar)",
+   "example": "Mi mamá estará en casa.",
+   "exampleEn": "My mom will be at home."
+  },
+  {
+   "word": "dio",
+   "gloss": "gave (he/she)",
+   "example": "Mi papá me dio dinero.",
+   "exampleEn": "My dad gave me money."
+  },
+  {
+   "word": "recuerdo",
+   "gloss": "I remember",
+   "example": "No recuerdo su nombre.",
+   "exampleEn": "I don't remember his name."
+  },
+  {
+   "word": "siendo",
+   "gloss": "being",
+   "example": "Sigue siendo mi amigo.",
+   "exampleEn": "He's still my friend."
+  },
+  {
+   "word": "acerca",
+   "gloss": "about (… de)",
+   "example": "Hablamos acerca de la fiesta.",
+   "exampleEn": "We talked about the party."
+  },
+  {
+   "word": "tenga",
+   "gloss": "have (subj./formal)",
+   "example": "Espero que tenga un buen día.",
+   "exampleEn": "I hope you have a good day."
+  },
+  {
+   "word": "luz",
+   "gloss": "light (f.)",
+   "example": "Apaga la luz, por favor.",
+   "exampleEn": "Turn off the light, please."
+  },
+  {
+   "word": "correcto",
+   "gloss": "correct (m.)",
+   "example": "Sí, eso es correcto.",
+   "exampleEn": "Yes, that's correct."
+  },
+  {
+   "word": "demonios",
+   "gloss": "demons (m.) / heck",
+   "example": "¿Qué demonios estás haciendo?",
+   "exampleEn": "What the heck are you doing?"
+  },
+  {
+   "word": "nuestras",
+   "gloss": "our (f. pl.)",
+   "example": "Estas son nuestras maletas.",
+   "exampleEn": "These are our suitcases."
+  },
+  {
+   "word": "verte",
+   "gloss": "to see you",
+   "example": "Qué gusto verte otra vez.",
+   "exampleEn": "So nice to see you again."
+  },
+  {
+   "word": "dormir",
+   "gloss": "to sleep",
+   "example": "Quiero dormir un poco más.",
+   "exampleEn": "I want to sleep a little more."
+  },
+  {
+   "word": "sitio",
+   "gloss": "place / spot (m.)",
+   "example": "Este sitio es muy bonito.",
+   "exampleEn": "This place is very pretty."
+  },
+  {
+   "word": "ayudar",
+   "gloss": "to help",
+   "example": "¿Te puedo ayudar con eso?",
+   "exampleEn": "Can I help you with that?"
+  },
+  {
+   "word": "conseguir",
+   "gloss": "to get / obtain",
+   "example": "Necesito conseguir un trabajo nuevo.",
+   "exampleEn": "I need to get a new job."
+  },
+  {
+   "word": "di",
+   "gloss": "say! (command) / I gave",
+   "example": "Di la verdad, por favor.",
+   "exampleEn": "Tell the truth, please."
+  },
+  {
+   "word": "marido",
+   "gloss": "husband (m., not esposo)",
+   "example": "Mi marido trabaja en un hospital.",
+   "exampleEn": "My husband works at a hospital."
+  },
+  {
+   "word": "paz",
+   "gloss": "peace (f.)",
+   "example": "Déjame en paz, por favor.",
+   "exampleEn": "Leave me alone, please."
+  },
+  {
+   "word": "idiota",
+   "gloss": "idiot (m./f.)",
+   "example": "No seas idiota, ven aquí.",
+   "exampleEn": "Don't be an idiot, come here."
+  },
+  {
+   "word": "plan",
+   "gloss": "plan (m.)",
+   "example": "Tengo un plan para mañana.",
+   "exampleEn": "I have a plan for tomorrow."
+  },
+  {
+   "word": "dado",
+   "gloss": "given",
+   "example": "Me has dado una gran idea.",
+   "exampleEn": "You've given me a great idea."
+  },
+  {
+   "word": "cuanto",
+   "gloss": "as much as",
+   "example": "Come cuanto quieras.",
+   "exampleEn": "Eat as much as you want."
+  },
+  {
+   "word": "peor",
+   "gloss": "worse / worst",
+   "example": "Hoy fue el peor día.",
+   "exampleEn": "Today was the worst day."
+  },
+  {
+   "word": "murió",
+   "gloss": "died (he/she)",
+   "example": "Su abuelo murió el año pasado.",
+   "exampleEn": "His grandfather died last year."
+  },
+  {
+   "word": "pueblo",
+   "gloss": "town / village (m.)",
+   "example": "Mis papás viven en un pueblo.",
+   "exampleEn": "My parents live in a small town."
+  },
+  {
+   "word": "vivo",
+   "gloss": "I live / alive (m.)",
+   "example": "Vivo cerca del centro.",
+   "exampleEn": "I live near downtown."
+  },
+  {
+   "word": "venido",
+   "gloss": "come (past participle)",
+   "example": "¿Por qué no has venido?",
+   "exampleEn": "Why haven't you come?"
+  },
+  {
+   "word": "basta",
+   "gloss": "enough!",
+   "example": "¡Basta! Ya no quiero hablar.",
+   "exampleEn": "Enough! I don't want to talk anymore."
+  },
+  {
+   "word": "paso",
+   "gloss": "step (m.) / I pass",
+   "example": "Un paso a la vez.",
+   "exampleEn": "One step at a time."
+  },
+  {
+   "word": "deberíamos",
+   "gloss": "we should",
+   "example": "Deberíamos irnos ya.",
+   "exampleEn": "We should leave now."
+  },
+  {
+   "word": "música",
+   "gloss": "music (f.)",
+   "example": "Me gusta escuchar música.",
+   "exampleEn": "I like listening to music."
+  },
+  {
+   "word": "diga",
+   "gloss": "say / tell (formal command)",
+   "example": "Diga la verdad, señor.",
+   "exampleEn": "Tell the truth, sir."
+  },
+  {
+   "word": "minuto",
+   "gloss": "minute (m.)",
+   "example": "Espérame un minuto, por favor.",
+   "exampleEn": "Wait for me a minute, please."
+  },
+  {
+   "word": "anoche",
+   "gloss": "last night",
+   "example": "Anoche no dormí nada.",
+   "exampleEn": "I didn't sleep at all last night."
+  },
+  {
+   "word": "llamar",
+   "gloss": "to call",
+   "example": "Te voy a llamar mañana.",
+   "exampleEn": "I'm going to call you tomorrow."
+  },
+  {
+   "word": "piensa",
+   "gloss": "thinks (he/she) / think!",
+   "example": "Ella piensa que es tarde.",
+   "exampleEn": "She thinks it's late."
+  },
+  {
+   "word": "país",
+   "gloss": "country (m.)",
+   "example": "México es un país grande.",
+   "exampleEn": "Mexico is a big country."
+  },
+  {
+   "word": "digas",
+   "gloss": "you say (subj.)",
+   "example": "No le digas a nadie.",
+   "exampleEn": "Don't tell anyone."
+  },
+  {
+   "word": "rey",
+   "gloss": "king (m.)",
+   "example": "El rey vive en un castillo.",
+   "exampleEn": "The king lives in a castle."
+  },
+  {
+   "word": "perdón",
+   "gloss": "sorry / excuse me",
+   "example": "Perdón, no te vi.",
+   "exampleEn": "Sorry, I didn't see you."
+  },
+  {
+   "word": "mucha",
+   "gloss": "a lot of (f.)",
+   "example": "Tengo mucha hambre.",
+   "exampleEn": "I'm very hungry."
+  },
+  {
+   "word": "falta",
+   "gloss": "is missing / lacking",
+   "example": "Me falta un peso.",
+   "exampleEn": "I'm one peso short."
+  },
+  {
+   "word": "pienso",
+   "gloss": "I think",
+   "example": "Pienso que tienes razón.",
+   "exampleEn": "I think you're right."
+  },
+  {
+   "word": "diablos",
+   "gloss": "devils (m.) / heck",
+   "example": "¿Dónde diablos están mis llaves?",
+   "exampleEn": "Where the heck are my keys?"
+  },
+  {
+   "word": "perdido",
+   "gloss": "lost (m.)",
+   "example": "Mi perro está perdido.",
+   "exampleEn": "My dog is lost."
+  },
+  {
+   "word": "niña",
+   "gloss": "girl (f., child)",
+   "example": "La niña está jugando afuera.",
+   "exampleEn": "The girl is playing outside."
+  },
+  {
+   "word": "señorita",
+   "gloss": "miss / young lady (f.)",
+   "example": "Buenas tardes, señorita.",
+   "exampleEn": "Good afternoon, miss."
+  },
+  {
+   "word": "diez",
+   "gloss": "ten",
+   "example": "Llego en diez minutos.",
+   "exampleEn": "I'll be there in ten minutes."
+  },
+  {
+   "word": "lleva",
+   "gloss": "carries / takes (he/she)",
+   "example": "Ella lleva una bolsa roja.",
+   "exampleEn": "She's carrying a red bag."
+  },
+  {
+   "word": "hospital",
+   "gloss": "hospital (m.)",
+   "example": "Mi mamá está en el hospital.",
+   "exampleEn": "My mom is in the hospital."
+  },
+  {
+   "word": "grandes",
+   "gloss": "big (pl.)",
+   "example": "Tus zapatos son muy grandes.",
+   "exampleEn": "Your shoes are very big."
+  },
+  {
+   "word": "maldito",
+   "gloss": "damned (m.)",
+   "example": "Este maldito coche no arranca.",
+   "exampleEn": "This damn car won't start."
+  },
+  {
+   "word": "otras",
+   "gloss": "other / others (f. pl.)",
+   "example": "Hay otras opciones.",
+   "exampleEn": "There are other options."
+  },
+  {
+   "word": "llamado",
+   "gloss": "called",
+   "example": "¿Por qué no me has llamado?",
+   "exampleEn": "Why haven't you called me?"
+  },
+  {
+   "word": "hacemos",
+   "gloss": "we do / we make",
+   "example": "¿Qué hacemos esta noche?",
+   "exampleEn": "What are we doing tonight?"
+  },
+  {
+   "word": "llevar",
+   "gloss": "to take / carry",
+   "example": "Te puedo llevar a tu casa.",
+   "exampleEn": "I can take you home."
+  },
+  {
+   "word": "fuego",
+   "gloss": "fire (m.)",
+   "example": "No juegues con fuego.",
+   "exampleEn": "Don't play with fire."
+  },
+  {
+   "word": "tuvo",
+   "gloss": "had (he/she)",
+   "example": "Ella tuvo un bebé ayer.",
+   "exampleEn": "She had a baby yesterday."
+  },
+  {
+   "word": "poner",
+   "gloss": "to put",
+   "example": "¿Dónde lo quieres poner?",
+   "exampleEn": "Where do you want to put it?"
+  },
+  {
+   "word": "calle",
+   "gloss": "street (f.)",
+   "example": "Vivo en esta calle.",
+   "exampleEn": "I live on this street."
+  },
+  {
+   "word": "acaba",
+   "gloss": "just (… de, he/she)",
+   "example": "Mi hermano acaba de llegar.",
+   "exampleEn": "My brother just arrived."
+  },
+  {
+   "word": "prueba",
+   "gloss": "test / proof (f.)",
+   "example": "Mañana tengo una prueba.",
+   "exampleEn": "I have a test tomorrow."
+  },
+  {
+   "word": "increíble",
+   "gloss": "incredible / amazing",
+   "example": "La comida está increíble.",
+   "exampleEn": "The food is amazing."
+  },
+  {
+   "word": "real",
+   "gloss": "real / royal",
+   "example": "Esta historia es real.",
+   "exampleEn": "This story is real."
+  },
+  {
+   "word": "libro",
+   "gloss": "book (m.)",
+   "example": "Estoy leyendo un libro nuevo.",
+   "exampleEn": "I'm reading a new book."
+  },
+  {
+   "word": "orden",
+   "gloss": "order / command (f.)",
+   "example": "Es una orden, no una pregunta.",
+   "exampleEn": "It's an order, not a question."
+  },
+  {
+   "word": "semanas",
+   "gloss": "weeks (f.)",
+   "example": "Me voy en dos semanas.",
+   "exampleEn": "I'm leaving in two weeks."
+  },
+  {
+   "word": "especial",
+   "gloss": "special",
+   "example": "Hoy es un día especial.",
+   "exampleEn": "Today is a special day."
+  },
+  {
+   "word": "mía",
+   "gloss": "mine (f.)",
+   "example": "Esa taza es mía.",
+   "exampleEn": "That mug is mine."
+  },
+  {
+   "word": "café",
+   "gloss": "coffee (m.)",
+   "example": "¿Quieres un café?",
+   "exampleEn": "Do you want a coffee?"
+  },
+  {
+   "word": "duro",
+   "gloss": "hard / tough (m.)",
+   "example": "Fue un día muy duro.",
+   "exampleEn": "It was a very hard day."
+  },
+  {
+   "word": "empezar",
+   "gloss": "to start / begin",
+   "example": "Vamos a empezar la clase.",
+   "exampleEn": "Let's start the class."
+  },
+  {
+   "word": "afuera",
+   "gloss": "outside / out there",
+   "example": "Los niños juegan afuera.",
+   "exampleEn": "The kids are playing outside."
+  },
+  {
+   "word": "queremos",
+   "gloss": "we want",
+   "example": "Queremos dos tacos, por favor.",
+   "exampleEn": "We want two tacos, please."
+  },
+  {
+   "word": "perro",
+   "gloss": "dog (m.)",
+   "example": "Mi perro se llama Max.",
+   "exampleEn": "My dog is named Max."
+  },
+  {
+   "word": "cielo",
+   "gloss": "sky / heaven (m.)",
+   "example": "El cielo está muy azul.",
+   "exampleEn": "The sky is very blue."
+  },
+  {
+   "word": "puesto",
+   "gloss": "put (past part.) / position (m.)",
+   "example": "¿Dónde has puesto mis llaves?",
+   "exampleEn": "Where have you put my keys?"
+  },
+  {
+   "word": "viaje",
+   "gloss": "trip (m.)",
+   "example": "¡Buen viaje!",
+   "exampleEn": "Have a good trip!"
+  },
+  {
+   "word": "detrás",
+   "gloss": "behind",
+   "example": "El gato está detrás de la puerta.",
+   "exampleEn": "The cat is behind the door."
+  },
+  {
+   "word": "cuarto",
+   "gloss": "room / quarter (m.)",
+   "example": "Mi cuarto es pequeño.",
+   "exampleEn": "My room is small."
+  },
+  {
+   "word": "querida",
+   "gloss": "dear (f.)",
+   "example": "Gracias, querida amiga.",
+   "exampleEn": "Thank you, dear friend."
+  },
+  {
+   "word": "haría",
+   "gloss": "would do (I / he / she)",
+   "example": "Yo no haría eso.",
+   "exampleEn": "I wouldn't do that."
+  },
+  {
+   "word": "preguntas",
+   "gloss": "questions (f.) / you ask",
+   "example": "¿Tienes preguntas?",
+   "exampleEn": "Do you have questions?"
+  },
+  {
+   "word": "piensas",
+   "gloss": "you think",
+   "example": "¿Qué piensas de esto?",
+   "exampleEn": "What do you think of this?"
+  },
+  {
+   "word": "querido",
+   "gloss": "dear (m.)",
+   "example": "Hola, querido, ¿cómo estás?",
+   "exampleEn": "Hi, dear, how are you?"
+  },
+  {
+   "word": "libre",
+   "gloss": "free",
+   "example": "¿Estás libre el sábado?",
+   "exampleEn": "Are you free on Saturday?"
+  },
+  {
+   "word": "buscar",
+   "gloss": "to look for",
+   "example": "Voy a buscar mis lentes.",
+   "exampleEn": "I'm going to look for my glasses."
+  },
+  {
+   "word": "diré",
+   "gloss": "I will say / tell",
+   "example": "Te lo diré mañana.",
+   "exampleEn": "I'll tell you tomorrow."
+  },
+  {
+   "word": "suena",
+   "gloss": "sounds / rings",
+   "example": "Eso suena muy bien.",
+   "exampleEn": "That sounds really good."
+  },
+  {
+   "word": "jugar",
+   "gloss": "to play",
+   "example": "¿Quieres jugar fútbol?",
+   "exampleEn": "Do you want to play soccer?"
+  },
+  {
+   "word": "cambio",
+   "gloss": "change (m.)",
+   "example": "¿Tienes cambio de cien?",
+   "exampleEn": "Do you have change for a hundred?"
+  },
+  {
+   "word": "película",
+   "gloss": "movie (f.)",
+   "example": "Vamos a ver una película.",
+   "exampleEn": "Let's watch a movie."
+  },
+  {
+   "word": "millones",
+   "gloss": "millions (m.)",
+   "example": "La casa cuesta dos millones.",
+   "exampleEn": "The house costs two million."
+  },
+  {
+   "word": "habrá",
+   "gloss": "there will be",
+   "example": "Mañana habrá mucho tráfico.",
+   "exampleEn": "There will be a lot of traffic tomorrow."
+  },
+  {
+   "word": "llamada",
+   "gloss": "call (f.)",
+   "example": "Tengo una llamada importante.",
+   "exampleEn": "I have an important call."
+  },
+  {
+   "word": "resto",
+   "gloss": "rest (m.)",
+   "example": "Yo pago el resto.",
+   "exampleEn": "I'll pay the rest."
+  },
+  {
+   "word": "vemos",
+   "gloss": "we see",
+   "example": "Nos vemos mañana.",
+   "exampleEn": "See you tomorrow."
+  },
+  {
+   "word": "extraño",
+   "gloss": "strange (m.) / I miss",
+   "example": "Te extraño mucho.",
+   "exampleEn": "I miss you a lot."
+  },
+  {
+   "word": "mala",
+   "gloss": "bad (f.)",
+   "example": "Tengo una mala noticia.",
+   "exampleEn": "I have some bad news."
+  },
+  {
+   "word": "presidente",
+   "gloss": "president (m.)",
+   "example": "El presidente habla hoy.",
+   "exampleEn": "The president speaks today."
+  },
+  {
+   "word": "irme",
+   "gloss": "to leave (myself)",
+   "example": "Ya tengo que irme.",
+   "exampleEn": "I have to go now."
+  },
+  {
+   "word": "ropa",
+   "gloss": "clothes (f.)",
+   "example": "Necesito lavar mi ropa.",
+   "exampleEn": "I need to wash my clothes."
+  },
+  {
+   "word": "perder",
+   "gloss": "to lose / to miss (a bus, etc.)",
+   "example": "No quiero perder el camión.",
+   "exampleEn": "I don't want to miss the bus."
+  },
+  {
+   "word": "vuelve",
+   "gloss": "comes back (he/she)",
+   "example": "Mi papá vuelve a las seis.",
+   "exampleEn": "My dad comes back at six."
+  },
+  {
+   "word": "agente",
+   "gloss": "agent (m./f.)",
+   "example": "El agente me ayudó mucho.",
+   "exampleEn": "The agent helped me a lot."
+  },
+  {
+   "word": "palabras",
+   "gloss": "words (f.)",
+   "example": "No tengo palabras.",
+   "exampleEn": "I have no words."
+  },
+  {
+   "word": "información",
+   "gloss": "information (f.)",
+   "example": "Necesito más información.",
+   "exampleEn": "I need more information."
+  },
+  {
+   "word": "raro",
+   "gloss": "weird / strange (m.)",
+   "example": "Qué raro, no contesta.",
+   "exampleEn": "How weird, he's not answering."
+  },
+  {
+   "word": "hará",
+   "gloss": "will do (he/she)",
+   "example": "¿Qué hará ella mañana?",
+   "exampleEn": "What will she do tomorrow?"
+  },
+  {
+   "word": "entiendes",
+   "gloss": "you understand",
+   "example": "¿Entiendes lo que digo?",
+   "exampleEn": "Do you understand what I'm saying?"
+  },
+  {
+   "word": "éste",
+   "gloss": "this one (m.)",
+   "example": "Quiero éste, no el otro.",
+   "exampleEn": "I want this one, not the other one."
+  },
+  {
+   "word": "trabajando",
+   "gloss": "working",
+   "example": "Estoy trabajando en casa.",
+   "exampleEn": "I'm working from home."
+  },
+  {
+   "word": "tratando",
+   "gloss": "trying (tratar de)",
+   "example": "Estoy tratando de dormir.",
+   "exampleEn": "I'm trying to sleep."
+  },
+  {
+   "word": "general",
+   "gloss": "overall (in …)",
+   "example": "En general, me gusta mi trabajo.",
+   "exampleEn": "In general, I like my job."
+  },
+  {
+   "word": "trato",
+   "gloss": "deal (m.) / I treat",
+   "example": "Está bien, es un trato.",
+   "exampleEn": "Okay, it's a deal."
+  },
+  {
+   "word": "usar",
+   "gloss": "to use",
+   "example": "¿Puedo usar tu teléfono?",
+   "exampleEn": "Can I use your phone?"
+  },
+  {
+   "word": "perfecto",
+   "gloss": "perfect (m.)",
+   "example": "¡Perfecto! Nos vemos a las ocho.",
+   "exampleEn": "Perfect! See you at eight."
+  },
+  {
+   "word": "derecho",
+   "gloss": "right (m.) / straight ahead",
+   "example": "Siga derecho dos cuadras.",
+   "exampleEn": "Go straight ahead two blocks."
+  },
+  {
+   "word": "modo",
+   "gloss": "way / manner (m.)",
+   "example": "De ningún modo voy a ir.",
+   "exampleEn": "There's no way I'm going."
+  },
+  {
+   "word": "ayer",
+   "gloss": "yesterday",
+   "example": "Ayer fui al mercado.",
+   "exampleEn": "Yesterday I went to the market."
+  },
+  {
+   "word": "conoces",
+   "gloss": "you know (a person/place)",
+   "example": "¿Conoces a mi hermana?",
+   "exampleEn": "Do you know my sister?"
+  },
+  {
+   "word": "demás",
+   "gloss": "the rest / the others",
+   "example": "¿Dónde están los demás?",
+   "exampleEn": "Where are the others?"
+  },
+  {
+   "word": "quieras",
+   "gloss": "you want (subj.)",
+   "example": "Puedes venir cuando quieras.",
+   "exampleEn": "You can come whenever you want."
+  },
+  {
+   "word": "podríamos",
+   "gloss": "we could",
+   "example": "Podríamos ir al cine.",
+   "exampleEn": "We could go to the movies."
+  },
+  {
+   "word": "noticias",
+   "gloss": "news (f. pl.)",
+   "example": "Tengo buenas noticias.",
+   "exampleEn": "I have good news."
+  },
+  {
+   "word": "asesino",
+   "gloss": "murderer / killer (m.)",
+   "example": "La policía busca al asesino.",
+   "exampleEn": "The police are looking for the killer."
+  },
+  {
+   "word": "encontrado",
+   "gloss": "found",
+   "example": "¿Has encontrado tu cartera?",
+   "exampleEn": "Have you found your wallet?"
+  },
+  {
+   "word": "control",
+   "gloss": "control (m.)",
+   "example": "Todo está bajo control.",
+   "exampleEn": "Everything is under control."
+  },
+  {
+   "word": "odio",
+   "gloss": "I hate / hatred (m.)",
+   "example": "Odio levantarme temprano.",
+   "exampleEn": "I hate getting up early."
+  },
+  {
+   "word": "frente",
+   "gloss": "front (m.) / across from",
+   "example": "Mi casa está frente al parque.",
+   "exampleEn": "My house is across from the park."
+  },
+  {
+   "word": "sexo",
+   "gloss": "sex (m.)",
+   "example": "¿Cuál es el sexo del bebé?",
+   "exampleEn": "What is the baby's sex?"
+  },
+  {
+   "word": "decirle",
+   "gloss": "to tell him/her",
+   "example": "Tengo que decirle la verdad.",
+   "exampleEn": "I have to tell her the truth."
+  },
+  {
+   "word": "estaré",
+   "gloss": "I will be",
+   "example": "Estaré en casa a las cinco.",
+   "exampleEn": "I'll be home at five."
+  },
+  {
+   "word": "divertido",
+   "gloss": "fun (m.)",
+   "example": "El viaje fue muy divertido.",
+   "exampleEn": "The trip was a lot of fun."
+  },
+  {
+   "word": "armas",
+   "gloss": "weapons / guns (f.)",
+   "example": "Bajen las armas ahora.",
+   "exampleEn": "Put down your weapons now."
+  },
+  {
+   "word": "recuerdas",
+   "gloss": "you remember",
+   "example": "¿Recuerdas mi nombre?",
+   "exampleEn": "Do you remember my name?"
+  },
+  {
+   "word": "amiga",
+   "gloss": "friend (f.)",
+   "example": "Ella es mi mejor amiga.",
+   "exampleEn": "She's my best friend."
+  },
+  {
+   "word": "grupo",
+   "gloss": "group (m.)",
+   "example": "Somos un grupo de seis.",
+   "exampleEn": "We're a group of six."
+  },
+  {
+   "word": "asunto",
+   "gloss": "matter / issue (m.)",
+   "example": "No es asunto tuyo.",
+   "exampleEn": "It's none of your business."
+  },
+  {
+   "word": "acabo",
+   "gloss": "I just (… de)",
+   "example": "Acabo de llegar a casa.",
+   "exampleEn": "I just got home."
+  },
+  {
+   "word": "mensaje",
+   "gloss": "message (m.)",
+   "example": "Te mandé un mensaje.",
+   "exampleEn": "I sent you a message."
+  },
+  {
+   "word": "encima",
+   "gloss": "on top / above",
+   "example": "Las llaves están encima de la mesa.",
+   "exampleEn": "The keys are on top of the table."
+  },
+  {
+   "word": "atención",
+   "gloss": "attention (f.)",
+   "example": "Pon atención, por favor.",
+   "exampleEn": "Pay attention, please."
+  },
+  {
+   "word": "diferente",
+   "gloss": "different",
+   "example": "Hoy te ves diferente.",
+   "exampleEn": "You look different today."
+  },
+  {
+   "word": "cállate",
+   "gloss": "shut up / be quiet!",
+   "example": "Cállate y escucha.",
+   "exampleEn": "Be quiet and listen."
+  },
+  {
+   "word": "daño",
+   "gloss": "harm / damage (m.)",
+   "example": "No te voy a hacer daño.",
+   "exampleEn": "I'm not going to hurt you."
+  },
+  {
+   "word": "sucede",
+   "gloss": "happens",
+   "example": "¿Qué sucede aquí?",
+   "exampleEn": "What's going on here?"
+  },
+  {
+   "word": "cambiar",
+   "gloss": "to change",
+   "example": "Quiero cambiar de trabajo.",
+   "exampleEn": "I want to change jobs."
+  },
+  {
+   "word": "siguiente",
+   "gloss": "next / following",
+   "example": "Bájate en la siguiente parada.",
+   "exampleEn": "Get off at the next stop."
+  },
+  {
+   "word": "sino",
+   "gloss": "but rather",
+   "example": "No es azul, sino verde.",
+   "exampleEn": "It's not blue, but green."
+  },
+  {
+   "word": "seas",
+   "gloss": "you are (subj., ser)",
+   "example": "No seas así conmigo.",
+   "exampleEn": "Don't be like that with me."
+  },
+  {
+   "word": "médico",
+   "gloss": "doctor (m.)",
+   "example": "Tienes que ir al médico.",
+   "exampleEn": "You have to go to the doctor."
+  },
+  {
+   "word": "boca",
+   "gloss": "mouth (f.)",
+   "example": "Abre la boca, por favor.",
+   "exampleEn": "Open your mouth, please."
+  },
+  {
+   "word": "dejó",
+   "gloss": "left / let (he/she)",
+   "example": "Mi novia me dejó.",
+   "exampleEn": "My girlfriend left me."
+  },
+  {
+   "word": "error",
+   "gloss": "mistake (m.)",
+   "example": "Fue un error, lo siento.",
+   "exampleEn": "It was a mistake, I'm sorry."
+  },
+  {
+   "word": "jamás",
+   "gloss": "never (ever)",
+   "example": "Jamás voy a olvidar este día.",
+   "exampleEn": "I'll never forget this day."
+  },
+  {
+   "word": "largo",
+   "gloss": "long (m.)",
+   "example": "Fue un viaje muy largo.",
+   "exampleEn": "It was a very long trip."
+  },
+  {
+   "word": "pena",
+   "gloss": "embarrassment / pity (f.)",
+   "example": "Me da pena hablar en público.",
+   "exampleEn": "I'm embarrassed to speak in public."
+  },
+  {
+   "word": "voz",
+   "gloss": "voice (f.)",
+   "example": "Tienes una voz muy bonita.",
+   "exampleEn": "You have a very pretty voice."
+  },
+  {
+   "word": "futuro",
+   "gloss": "future (m.)",
+   "example": "Nadie sabe el futuro.",
+   "exampleEn": "Nobody knows the future."
+  },
+  {
+   "word": "siente",
+   "gloss": "feels (he/she)",
+   "example": "Mi hijo no se siente bien.",
+   "exampleEn": "My son doesn't feel well."
+  },
+  {
+   "word": "secreto",
+   "gloss": "secret (m.)",
+   "example": "¿Me guardas un secreto?",
+   "exampleEn": "Can you keep a secret for me?"
+  },
+  {
+   "word": "baño",
+   "gloss": "bathroom (m.)",
+   "example": "¿Dónde está el baño?",
+   "exampleEn": "Where is the bathroom?"
+  },
+  {
+   "word": "mil",
+   "gloss": "thousand",
+   "example": "Cuesta mil pesos.",
+   "exampleEn": "It costs a thousand pesos."
+  },
+  {
+   "word": "decirte",
+   "gloss": "to tell you",
+   "example": "Tengo algo que decirte.",
+   "exampleEn": "I have something to tell you."
+  },
+  {
+   "word": "pensaba",
+   "gloss": "I was thinking / I thought",
+   "example": "Pensaba que no venías.",
+   "exampleEn": "I thought you weren't coming."
+  },
+  {
+   "word": "novia",
+   "gloss": "girlfriend (f.)",
+   "example": "Te presento a mi novia.",
+   "exampleEn": "Let me introduce my girlfriend."
+  },
+  {
+   "word": "propia",
+   "gloss": "own (f.)",
+   "example": "Ella tiene su propia casa.",
+   "exampleEn": "She has her own house."
+  },
+  {
+   "word": "sueño",
+   "gloss": "dream (m.) / sleepiness",
+   "example": "Tengo mucho sueño.",
+   "exampleEn": "I'm really sleepy."
+  },
+  {
+   "word": "haz",
+   "gloss": "do / make! (command)",
+   "example": "Haz tu tarea ahora.",
+   "exampleEn": "Do your homework now."
+  },
+  {
+   "word": "fuerza",
+   "gloss": "strength / force (f.)",
+   "example": "No tengo fuerza para correr.",
+   "exampleEn": "I don't have the strength to run."
+  },
+  {
+   "word": "deben",
+   "gloss": "they must / should",
+   "example": "Los niños deben dormir temprano.",
+   "exampleEn": "Kids should go to bed early."
+  },
+  {
+   "word": "supone",
+   "gloss": "supposed (se …)",
+   "example": "Se supone que llega hoy.",
+   "exampleEn": "He's supposed to arrive today."
+  },
+  {
+   "word": "estábamos",
+   "gloss": "we were",
+   "example": "Estábamos en casa toda la tarde.",
+   "exampleEn": "We were at home all afternoon."
+  },
+  {
+   "word": "ambos",
+   "gloss": "both (m.)",
+   "example": "Ambos son mis hermanos.",
+   "exampleEn": "Both are my brothers."
+  },
+  {
+   "word": "estuve",
+   "gloss": "I was",
+   "example": "Estuve enfermo toda la semana.",
+   "exampleEn": "I was sick all week."
+  },
+  {
+   "word": "encontré",
+   "gloss": "I found",
+   "example": "Encontré tu celular en el coche.",
+   "exampleEn": "I found your phone in the car."
+  },
+  {
+   "word": "vuelto",
+   "gloss": "returned / come back",
+   "example": "¿Ya has vuelto del trabajo?",
+   "exampleEn": "Are you back from work already?"
+  },
+  {
+   "word": "dolor",
+   "gloss": "pain (m.)",
+   "example": "Tengo dolor de cabeza.",
+   "exampleEn": "I have a headache."
+  },
+  {
+   "word": "dile",
+   "gloss": "tell him/her!",
+   "example": "Dile que la quiero.",
+   "exampleEn": "Tell her I love her."
+  },
+  {
+   "word": "encanta",
+   "gloss": "love it (me …)",
+   "example": "Me encanta la comida mexicana.",
+   "exampleEn": "I love Mexican food."
+  },
+  {
+   "word": "edad",
+   "gloss": "age (f.)",
+   "example": "¿Qué edad tiene tu hijo?",
+   "exampleEn": "How old is your son?"
+  },
+  {
+   "word": "darle",
+   "gloss": "to give him/her",
+   "example": "Quiero darle un regalo.",
+   "exampleEn": "I want to give her a gift."
+  },
+  {
+   "word": "pie",
+   "gloss": "foot (m.)",
+   "example": "Me duele el pie.",
+   "exampleEn": "My foot hurts."
+  },
+  {
+   "word": "negro",
+   "gloss": "black (m.)",
+   "example": "Me gusta el café negro.",
+   "exampleEn": "I like black coffee."
+  },
+  {
+   "word": "ganar",
+   "gloss": "to win / earn",
+   "example": "Vamos a ganar el partido.",
+   "exampleEn": "We're going to win the game."
+  },
+  {
+   "word": "aire",
+   "gloss": "air (m.)",
+   "example": "Necesito un poco de aire.",
+   "exampleEn": "I need a little air."
+  },
+  {
+   "word": "lamento",
+   "gloss": "I'm sorry / I regret",
+   "example": "Lamento llegar tarde.",
+   "exampleEn": "I'm sorry I'm late."
+  },
+  {
+   "word": "verlo",
+   "gloss": "to see him/it",
+   "example": "Quiero verlo antes de comprarlo.",
+   "exampleEn": "I want to see it before buying it."
+  },
+  {
+   "word": "asesinato",
+   "gloss": "murder (m.)",
+   "example": "Hubo un asesinato en la ciudad.",
+   "exampleEn": "There was a murder in the city."
+  },
+  {
+   "word": "vio",
+   "gloss": "saw (he/she)",
+   "example": "Nadie vio nada.",
+   "exampleEn": "Nobody saw anything."
+  },
+  {
+   "word": "adónde",
+   "gloss": "where (to)",
+   "example": "¿Adónde vas tan temprano?",
+   "exampleEn": "Where are you going so early?"
+  },
+  {
+   "word": "llegado",
+   "gloss": "arrived",
+   "example": "¿Ya ha llegado tu hermano?",
+   "exampleEn": "Has your brother arrived yet?"
+  },
+  {
+   "word": "disculpe",
+   "gloss": "excuse me (formal)",
+   "example": "Disculpe, ¿dónde está el metro?",
+   "exampleEn": "Excuse me, where is the subway?"
+  },
+  {
+   "word": "cita",
+   "gloss": "appointment / date (f.)",
+   "example": "Tengo una cita con el doctor.",
+   "exampleEn": "I have an appointment with the doctor."
+  },
+  {
+   "word": "estaría",
+   "gloss": "would be (I / he / she)",
+   "example": "Eso estaría muy bien.",
+   "exampleEn": "That would be great."
+  },
+  {
+   "word": "fuiste",
+   "gloss": "you went / you were",
+   "example": "¿Fuiste a la fiesta?",
+   "exampleEn": "Did you go to the party?"
+  },
+  {
+   "word": "sistema",
+   "gloss": "system (m.)",
+   "example": "El sistema no funciona hoy.",
+   "exampleEn": "The system isn't working today."
+  },
+  {
+   "word": "gusto",
+   "gloss": "pleasure / taste (m.)",
+   "example": "Mucho gusto, soy Ana.",
+   "exampleEn": "Nice to meet you, I'm Ana."
+  },
+  {
+   "word": "pobre",
+   "gloss": "poor",
+   "example": "¡Pobre perro! Tiene frío.",
+   "exampleEn": "Poor dog! He's cold."
+  },
+  {
+   "word": "negocio",
+   "gloss": "business (m.)",
+   "example": "Mi tío tiene un negocio.",
+   "exampleEn": "My uncle has a business."
+  },
+  {
+   "word": "mente",
+   "gloss": "mind (f.)",
+   "example": "Tienes una mente muy abierta.",
+   "exampleEn": "You have a very open mind."
+  },
+  {
+   "word": "tuyo",
+   "gloss": "yours (m.)",
+   "example": "¿Este libro es tuyo?",
+   "exampleEn": "Is this book yours?"
+  },
+  {
+   "word": "campo",
+   "gloss": "countryside / field (m.)",
+   "example": "Mis abuelos viven en el campo.",
+   "exampleEn": "My grandparents live in the countryside."
+  },
+  {
+   "word": "mire",
+   "gloss": "look (formal command)",
+   "example": "Mire, aquí está el problema.",
+   "exampleEn": "Look, here's the problem."
+  },
+  {
+   "word": "situación",
+   "gloss": "situation (f.)",
+   "example": "La situación es difícil.",
+   "exampleEn": "The situation is difficult."
+  },
+  {
+   "word": "tras",
+   "gloss": "after / behind",
+   "example": "Día tras día, trabaja mucho.",
+   "exampleEn": "Day after day, he works hard."
+  },
+  {
+   "word": "hotel",
+   "gloss": "hotel (m.)",
+   "example": "El hotel está cerca de la playa.",
+   "exampleEn": "The hotel is near the beach."
+  },
+  {
+   "word": "funciona",
+   "gloss": "works (it)",
+   "example": "Mi teléfono no funciona.",
+   "exampleEn": "My phone doesn't work."
+  },
+  {
+   "word": "foto",
+   "gloss": "photo (f.)",
+   "example": "¿Nos tomas una foto?",
+   "exampleEn": "Can you take a photo of us?"
+  },
+  {
+   "word": "abogado",
+   "gloss": "lawyer (m.)",
+   "example": "Necesito hablar con un abogado.",
+   "exampleEn": "I need to talk to a lawyer."
+  },
+  {
+   "word": "loca",
+   "gloss": "crazy (f.)",
+   "example": "¿Estás loca? Hace mucho frío.",
+   "exampleEn": "Are you crazy? It's very cold."
+  },
+  {
+   "word": "propio",
+   "gloss": "own (m.)",
+   "example": "Quiero mi propio cuarto.",
+   "exampleEn": "I want my own room."
+  },
+  {
+   "word": "alrededor",
+   "gloss": "around",
+   "example": "Caminamos alrededor del parque.",
+   "exampleEn": "We walked around the park."
+  },
+  {
+   "word": "próxima",
+   "gloss": "next (f.)",
+   "example": "Nos vemos la próxima semana.",
+   "exampleEn": "See you next week."
+  },
+  {
+   "word": "terminado",
+   "gloss": "finished",
+   "example": "¿Ya has terminado la tarea?",
+   "exampleEn": "Have you finished the homework?"
+  },
+  {
+   "word": "hablas",
+   "gloss": "you speak / talk",
+   "example": "¿Hablas inglés?",
+   "exampleEn": "Do you speak English?"
+  },
+  {
+   "word": "pagar",
+   "gloss": "to pay",
+   "example": "¿Puedo pagar con tarjeta?",
+   "exampleEn": "Can I pay by card?"
+  },
+  {
+   "word": "mató",
+   "gloss": "killed (he/she)",
+   "example": "¿Quién mató al perro?",
+   "exampleEn": "Who killed the dog?"
+  },
+  {
+   "word": "llamo",
+   "gloss": "I call / my name is (me …)",
+   "example": "Hola, me llamo Carlos.",
+   "exampleEn": "Hi, my name is Carlos."
+  },
+  {
+   "word": "personal",
+   "gloss": "personal / staff (m.)",
+   "example": "Es un asunto personal.",
+   "exampleEn": "It's a personal matter."
+  },
+  {
+   "word": "sientes",
+   "gloss": "you feel",
+   "example": "¿Cómo te sientes hoy?",
+   "exampleEn": "How do you feel today?"
+  },
+  {
+   "word": "ocurre",
+   "gloss": "happens / occurs",
+   "example": "¿Qué te ocurre?",
+   "exampleEn": "What's the matter?"
+  },
+  {
+   "word": "ésta",
+   "gloss": "this one (f.)",
+   "example": "Me llevo ésta, gracias.",
+   "exampleEn": "I'll take this one, thanks."
+  },
+  {
+   "word": "recuerda",
+   "gloss": "remembers (he/she) / remember!",
+   "example": "Recuerda cerrar la puerta.",
+   "exampleEn": "Remember to close the door."
+  },
+  {
+   "word": "mitad",
+   "gloss": "half (f.)",
+   "example": "Dame la mitad del pastel.",
+   "exampleEn": "Give me half of the cake."
+  },
+  {
+   "word": "quiera",
+   "gloss": "want (subj., I / he / she)",
+   "example": "Que venga quien quiera.",
+   "exampleEn": "Whoever wants to can come."
+  },
+  {
+   "word": "pelo",
+   "gloss": "hair (m.)",
+   "example": "Tienes el pelo muy largo.",
+   "exampleEn": "Your hair is very long."
+  },
+  {
+   "word": "tenías",
+   "gloss": "you had",
+   "example": "Tenías razón, perdón.",
+   "exampleEn": "You were right, sorry."
+  },
+  {
+   "word": "viste",
+   "gloss": "you saw",
+   "example": "¿Viste el partido anoche?",
+   "exampleEn": "Did you see the game last night?"
+  },
+  {
+   "word": "oficial",
+   "gloss": "officer (m.) / official",
+   "example": "Gracias, oficial.",
+   "exampleEn": "Thank you, officer."
+  },
+  {
+   "word": "llegó",
+   "gloss": "arrived (he/she)",
+   "example": "El camión llegó tarde.",
+   "exampleEn": "The bus arrived late."
+  },
+  {
+   "word": "compañía",
+   "gloss": "company (f.)",
+   "example": "Trabajo en una compañía grande.",
+   "exampleEn": "I work at a big company."
+  },
+  {
+   "word": "relación",
+   "gloss": "relationship (f.)",
+   "example": "Tenemos una buena relación.",
+   "exampleEn": "We have a good relationship."
+  },
+  {
+   "word": "conoce",
+   "gloss": "knows (he/she, a person)",
+   "example": "Ella conoce a mi papá.",
+   "exampleEn": "She knows my dad."
+  },
+  {
+   "word": "pase",
+   "gloss": "come in (formal command)",
+   "example": "Pase, por favor, siéntese.",
+   "exampleEn": "Come in, please, have a seat."
+  },
+  {
+   "word": "montón",
+   "gloss": "a lot / pile (m.)",
+   "example": "Tengo un montón de trabajo.",
+   "exampleEn": "I have a ton of work."
+  },
+  {
+   "word": "mejores",
+   "gloss": "better / best (pl.)",
+   "example": "Somos mejores amigos.",
+   "exampleEn": "We're best friends."
+  },
+  {
+   "word": "creí",
+   "gloss": "I thought / believed",
+   "example": "Creí que estabas en casa.",
+   "exampleEn": "I thought you were at home."
+  },
+  {
+   "word": "cena",
+   "gloss": "dinner (f.)",
+   "example": "La cena está lista.",
+   "exampleEn": "Dinner is ready."
+  },
+  {
+   "word": "sentir",
+   "gloss": "to feel",
+   "example": "Me vas a hacer sentir mal.",
+   "exampleEn": "You're going to make me feel bad."
+  },
+  {
+   "word": "través",
+   "gloss": "through (a … de)",
+   "example": "Lo vi a través de la ventana.",
+   "exampleEn": "I saw it through the window."
+  },
+  {
+   "word": "accidente",
+   "gloss": "accident (m.)",
+   "example": "Tuve un accidente en el coche.",
+   "exampleEn": "I had a car accident."
+  },
+  {
+   "word": "caja",
+   "gloss": "box (f.)",
+   "example": "Pon los libros en la caja.",
+   "exampleEn": "Put the books in the box."
+  },
+  {
+   "word": "tranquilo",
+   "gloss": "calm (m.) / relax",
+   "example": "Tranquilo, todo va a estar bien.",
+   "exampleEn": "Relax, everything will be okay."
+  },
+  {
+   "word": "bonito",
+   "gloss": "pretty / nice (m.)",
+   "example": "¡Qué bonito día!",
+   "exampleEn": "What a nice day!"
+  },
+  {
+   "word": "eras",
+   "gloss": "you were (used to be)",
+   "example": "Eras muy alto de niño.",
+   "exampleEn": "You were very tall as a kid."
+  },
+  {
+   "word": "pudo",
+   "gloss": "could / was able (he/she)",
+   "example": "Ella no pudo venir hoy.",
+   "exampleEn": "She couldn't come today."
+  },
+  {
+   "word": "vive",
+   "gloss": "lives (he/she)",
+   "example": "Mi hermana vive en Monterrey.",
+   "exampleEn": "My sister lives in Monterrey."
+  },
+  {
+   "word": "vista",
+   "gloss": "view / sight (f.)",
+   "example": "La vista es muy bonita.",
+   "exampleEn": "The view is very pretty."
+  },
+  {
+   "word": "estúpido",
+   "gloss": "stupid (m.)",
+   "example": "Fue un error estúpido.",
+   "exampleEn": "It was a stupid mistake."
+  },
+  {
+   "word": "línea",
+   "gloss": "line (f.)",
+   "example": "Dibuja una línea recta.",
+   "exampleEn": "Draw a straight line."
+  },
+  {
+   "word": "caballeros",
+   "gloss": "gentlemen (m.)",
+   "example": "Damas y caballeros, bienvenidos.",
+   "exampleEn": "Ladies and gentlemen, welcome."
+  },
+  {
+   "word": "haremos",
+   "gloss": "we will do",
+   "example": "Lo haremos mañana.",
+   "exampleEn": "We'll do it tomorrow."
+  },
+  {
+   "word": "dan",
+   "gloss": "they give",
+   "example": "Aquí dan comida gratis.",
+   "exampleEn": "They give free food here."
+  },
+  {
+   "word": "quédate",
+   "gloss": "stay! (command)",
+   "example": "Quédate aquí conmigo.",
+   "exampleEn": "Stay here with me."
+  },
+  {
+   "word": "tienda",
+   "gloss": "store / shop (f.)",
+   "example": "Voy a la tienda por leche.",
+   "exampleEn": "I'm going to the store for milk."
+  },
+  {
+   "word": "comprar",
+   "gloss": "to buy",
+   "example": "Quiero comprar unos zapatos.",
+   "exampleEn": "I want to buy some shoes."
+  },
+  {
+   "word": "entendido",
+   "gloss": "understood",
+   "example": "Entendido, nos vemos a las tres.",
+   "exampleEn": "Understood, see you at three."
+  },
+  {
+   "word": "centro",
+   "gloss": "downtown / center (m.)",
+   "example": "Vamos al centro el sábado.",
+   "exampleEn": "Let's go downtown on Saturday."
+  },
+  {
+   "word": "salvo",
+   "gloss": "except / safe (m.)",
+   "example": "Abrimos todos los días salvo el domingo.",
+   "exampleEn": "We're open every day except Sunday."
+  },
+  {
+   "word": "mes",
+   "gloss": "month (m.)",
+   "example": "El próximo mes me cambio de casa.",
+   "exampleEn": "Next month I'm moving."
+  },
+  {
+   "word": "sol",
+   "gloss": "sun (m.)",
+   "example": "Hoy hace mucho sol.",
+   "exampleEn": "It's very sunny today."
+  },
+  {
+   "word": "tonto",
+   "gloss": "silly / dumb (m.)",
+   "example": "No seas tonto.",
+   "exampleEn": "Don't be silly."
+  },
+  {
+   "word": "hambre",
+   "gloss": "hunger (f., el …)",
+   "example": "Tengo mucha hambre.",
+   "exampleEn": "I'm very hungry."
+  },
+  {
+   "word": "mesa",
+   "gloss": "table (f.)",
+   "example": "La comida está en la mesa.",
+   "exampleEn": "The food is on the table."
+  },
+  {
+   "word": "respuesta",
+   "gloss": "answer (f.)",
+   "example": "No sé la respuesta.",
+   "exampleEn": "I don't know the answer."
+  },
+  {
+   "word": "completamente",
+   "gloss": "completely",
+   "example": "Estoy completamente seguro.",
+   "exampleEn": "I'm completely sure."
+  },
+  {
+   "word": "carta",
+   "gloss": "letter (f.)",
+   "example": "Te escribí una carta.",
+   "exampleEn": "I wrote you a letter."
+  },
+  {
+   "word": "totalmente",
+   "gloss": "totally",
+   "example": "Tienes totalmente razón.",
+   "exampleEn": "You're totally right."
+  },
+  {
+   "word": "imposible",
+   "gloss": "impossible",
+   "example": "Eso es imposible.",
+   "exampleEn": "That's impossible."
+  },
+  {
+   "word": "pruebas",
+   "gloss": "evidence / tests (f. pl.)",
+   "example": "No hay pruebas de nada.",
+   "exampleEn": "There's no evidence of anything."
+  },
+  {
+   "word": "novio",
+   "gloss": "boyfriend (m.)",
+   "example": "Mi novio es muy amable.",
+   "exampleEn": "My boyfriend is very kind."
+  },
+  {
+   "word": "normal",
+   "gloss": "normal / usual",
+   "example": "Es normal estar nervioso.",
+   "exampleEn": "It's normal to be nervous."
+  },
+  {
+   "word": "gustan",
+   "gloss": "like (plural things, me …)",
+   "example": "Me gustan los tacos.",
+   "exampleEn": "I like tacos."
+  },
+  {
+   "word": "pude",
+   "gloss": "I could / was able",
+   "example": "No pude dormir anoche.",
+   "exampleEn": "I couldn't sleep last night."
+  },
+  {
+   "word": "traje",
+   "gloss": "suit (m.) / I brought",
+   "example": "Te traje un regalo.",
+   "exampleEn": "I brought you a gift."
+  },
+  {
+   "word": "dirección",
+   "gloss": "address / direction (f.)",
+   "example": "¿Cuál es tu dirección?",
+   "exampleEn": "What's your address?"
+  },
+  {
+   "word": "siete",
+   "gloss": "seven",
+   "example": "Me levanto a las siete.",
+   "exampleEn": "I get up at seven."
+  },
+  {
+   "word": "dijeron",
+   "gloss": "they said",
+   "example": "Me dijeron que no hay clase.",
+   "exampleEn": "They told me there's no class."
+  },
+  {
+   "word": "placer",
+   "gloss": "pleasure (m.)",
+   "example": "Es un placer conocerte.",
+   "exampleEn": "It's a pleasure to meet you."
+  },
+  {
+   "word": "sean",
+   "gloss": "are (subj., they / you all)",
+   "example": "Espero que sean felices.",
+   "exampleEn": "I hope you (all) are happy."
+  },
+  {
+   "word": "tendrá",
+   "gloss": "will have (he/she)",
+   "example": "Mañana tendrá los resultados.",
+   "exampleEn": "She'll have the results tomorrow."
+  },
+  {
+   "word": "barco",
+   "gloss": "boat / ship (m.)",
+   "example": "Fuimos a la isla en barco.",
+   "exampleEn": "We went to the island by boat."
+  },
+  {
+   "word": "blanco",
+   "gloss": "white (m.)",
+   "example": "Quiero el vestido blanco.",
+   "exampleEn": "I want the white dress."
+  },
+  {
+   "word": "profesor",
+   "gloss": "professor / teacher (m.)",
+   "example": "El profesor llega a las nueve.",
+   "exampleEn": "The professor arrives at nine."
+  },
+  {
+   "word": "servicio",
+   "gloss": "service (m.)",
+   "example": "El servicio aquí es excelente.",
+   "exampleEn": "The service here is excellent."
+  },
+  {
+   "word": "muchacho",
+   "gloss": "boy / young man (m.)",
+   "example": "Ese muchacho es mi vecino.",
+   "exampleEn": "That young man is my neighbor."
+  },
+  {
+   "word": "reunión",
+   "gloss": "meeting (f.)",
+   "example": "Tengo una reunión a las diez.",
+   "exampleEn": "I have a meeting at ten."
+  },
+  {
+   "word": "dejado",
+   "gloss": "left (past part.)",
+   "example": "¿Dónde has dejado el coche?",
+   "exampleEn": "Where have you left the car?"
+  },
+  {
+   "word": "ley",
+   "gloss": "law (f.)",
+   "example": "Es la ley, no hay opción.",
+   "exampleEn": "It's the law, there's no choice."
+  },
+  {
+   "word": "quisiera",
+   "gloss": "I would like",
+   "example": "Quisiera un café, por favor.",
+   "exampleEn": "I would like a coffee, please."
+  },
+  {
+   "word": "hubo",
+   "gloss": "there was (event)",
+   "example": "Hubo un problema con el vuelo.",
+   "exampleEn": "There was a problem with the flight."
+  },
+  {
+   "word": "programa",
+   "gloss": "program / show (m.)",
+   "example": "Es mi programa favorito.",
+   "exampleEn": "It's my favorite show."
+  },
+  {
+   "word": "carrera",
+   "gloss": "career / degree / race (f.)",
+   "example": "Estudio la carrera de medicina.",
+   "exampleEn": "I'm studying for a medical degree."
+  },
+  {
+   "word": "cumpleaños",
+   "gloss": "birthday (m.)",
+   "example": "¡Feliz cumpleaños, amigo!",
+   "exampleEn": "Happy birthday, my friend!"
+  },
+  {
+   "word": "muchachos",
+   "gloss": "guys / boys (m. pl.)",
+   "example": "Vámonos, muchachos.",
+   "exampleEn": "Let's go, guys."
+  },
+  {
+   "word": "canción",
+   "gloss": "song (f.)",
+   "example": "Me encanta esta canción.",
+   "exampleEn": "I love this song."
+  },
+  {
+   "word": "hermosa",
+   "gloss": "beautiful (f.)",
+   "example": "Tu casa es muy hermosa.",
+   "exampleEn": "Your house is very beautiful."
+  },
+  {
+   "word": "universidad",
+   "gloss": "university / college (f.)",
+   "example": "Mi hijo va a la universidad.",
+   "exampleEn": "My son goes to college."
+  },
+  {
+   "word": "boda",
+   "gloss": "wedding (f.)",
+   "example": "La boda es en junio.",
+   "exampleEn": "The wedding is in June."
+  },
+  {
+   "word": "decirme",
+   "gloss": "to tell me",
+   "example": "¿Puedes decirme la hora?",
+   "exampleEn": "Can you tell me the time?"
+  },
+  {
+   "word": "cualquiera",
+   "gloss": "anyone / any",
+   "example": "Cualquiera puede hacerlo.",
+   "exampleEn": "Anyone can do it."
+  },
+  {
+   "word": "tengas",
+   "gloss": "you have (subj.)",
+   "example": "Que tengas un buen día.",
+   "exampleEn": "Have a good day."
+  },
+  {
+   "word": "hacía",
+   "gloss": "was doing / used to do",
+   "example": "De niño, hacía mucho deporte.",
+   "exampleEn": "As a kid, I did a lot of sports."
+  },
+  {
+   "word": "estés",
+   "gloss": "you are (subj., estar)",
+   "example": "Me alegra que estés aquí.",
+   "exampleEn": "I'm glad you're here."
+  },
+  {
+   "word": "sala",
+   "gloss": "living room / room (f.)",
+   "example": "Estamos en la sala viendo la tele.",
+   "exampleEn": "We're in the living room watching TV."
+  },
+  {
+   "word": "llevo",
+   "gloss": "I carry / I've been (time)",
+   "example": "Llevo dos horas esperando.",
+   "exampleEn": "I've been waiting for two hours."
+  },
+  {
+   "word": "decisión",
+   "gloss": "decision (f.)",
+   "example": "Es una decisión difícil.",
+   "exampleEn": "It's a difficult decision."
+  },
+  {
+   "word": "espere",
+   "gloss": "wait (formal command)",
+   "example": "Espere aquí, por favor.",
+   "exampleEn": "Wait here, please."
+  },
+  {
+   "word": "don",
+   "gloss": "sir (title, m.)",
+   "example": "Buenos días, don José.",
+   "exampleEn": "Good morning, Mr. José."
+  },
+  {
+   "word": "necesario",
+   "gloss": "necessary (m.)",
+   "example": "No es necesario pagar ahora.",
+   "exampleEn": "It's not necessary to pay now."
+  },
+  {
+   "word": "sal",
+   "gloss": "get out! / salt (f.)",
+   "example": "Sal de mi cuarto, por favor.",
+   "exampleEn": "Get out of my room, please."
+  },
+  {
+   "word": "entra",
+   "gloss": "come in! / enters",
+   "example": "Entra, la puerta está abierta.",
+   "exampleEn": "Come in, the door is open."
+  },
+  {
+   "word": "prisa",
+   "gloss": "hurry / rush (f.)",
+   "example": "Lo siento, tengo prisa.",
+   "exampleEn": "Sorry, I'm in a hurry."
+  },
+  {
+   "word": "embargo",
+   "gloss": "however (sin …)",
+   "example": "Sin embargo, no quiero ir.",
+   "exampleEn": "However, I don't want to go."
+  },
+  {
+   "word": "interesante",
+   "gloss": "interesting",
+   "example": "Este libro es muy interesante.",
+   "exampleEn": "This book is very interesting."
+  },
+  {
+   "word": "tendrás",
+   "gloss": "you will have",
+   "example": "Mañana tendrás tu respuesta.",
+   "exampleEn": "You'll have your answer tomorrow."
+  },
+  {
+   "word": "escuchar",
+   "gloss": "to listen (to)",
+   "example": "Me gusta escuchar la radio.",
+   "exampleEn": "I like listening to the radio."
+  },
+  {
+   "word": "abuela",
+   "gloss": "grandmother (f.)",
+   "example": "Mi abuela cocina muy rico.",
+   "exampleEn": "My grandma cooks really well."
+  },
+  {
+   "word": "hicieron",
+   "gloss": "they did / made",
+   "example": "¿Qué hicieron el fin de semana?",
+   "exampleEn": "What did you guys do on the weekend?"
+  },
+  {
+   "word": "detective",
+   "gloss": "detective (m./f.)",
+   "example": "El detective encontró una pista.",
+   "exampleEn": "The detective found a clue."
+  },
+  {
+   "word": "horrible",
+   "gloss": "awful",
+   "example": "El tráfico está horrible hoy.",
+   "exampleEn": "The traffic is awful today."
+  },
+  {
+   "word": "suelo",
+   "gloss": "floor / ground (m.)",
+   "example": "Tu ropa está en el suelo.",
+   "exampleEn": "Your clothes are on the floor."
+  },
+  {
+   "word": "fotos",
+   "gloss": "photos (f. pl.)",
+   "example": "Mira mis fotos del viaje.",
+   "exampleEn": "Look at my photos from the trip."
+  },
+  {
+   "word": "cárcel",
+   "gloss": "jail / prison (f.)",
+   "example": "Ese hombre está en la cárcel.",
+   "exampleEn": "That man is in jail."
+  },
+  {
+   "word": "acá",
+   "gloss": "here / over here",
+   "example": "Ven acá, por favor.",
+   "exampleEn": "Come over here, please."
+  },
+  {
+   "word": "siéntate",
+   "gloss": "sit down! (command)",
+   "example": "Siéntate, la comida está lista.",
+   "exampleEn": "Sit down, the food is ready."
+  },
+  {
+   "word": "decía",
+   "gloss": "was saying / used to say",
+   "example": "Mi abuela siempre decía eso.",
+   "exampleEn": "My grandma always used to say that."
+  },
+  {
+   "word": "intentando",
+   "gloss": "trying / attempting (intentar)",
+   "example": "Estoy intentando aprender español.",
+   "exampleEn": "I'm trying to learn Spanish."
+  },
+  {
+   "word": "vámonos",
+   "gloss": "let's go!",
+   "example": "Vámonos, ya es tarde.",
+   "exampleEn": "Let's go, it's late."
+  },
+  {
+   "word": "maldición",
+   "gloss": "damn / curse (f.)",
+   "example": "¡Maldición, perdí el camión!",
+   "exampleEn": "Damn, I missed the bus!"
+  },
+  {
+   "word": "silencio",
+   "gloss": "silence (m.)",
+   "example": "Silencio, por favor, el bebé duerme.",
+   "exampleEn": "Quiet, please, the baby is sleeping."
+  },
+  {
+   "word": "muerta",
+   "gloss": "dead (f.)",
+   "example": "La planta está muerta.",
+   "exampleEn": "The plant is dead."
+  },
+  {
+   "word": "capaz",
+   "gloss": "capable / able",
+   "example": "Eres capaz de hacerlo.",
+   "exampleEn": "You're capable of doing it."
+  },
+  {
+   "word": "salió",
+   "gloss": "went out / left (he/she)",
+   "example": "Mi mamá salió a comprar pan.",
+   "exampleEn": "My mom went out to buy bread."
+  },
+  {
+   "word": "club",
+   "gloss": "club (m.)",
+   "example": "Voy al club los sábados.",
+   "exampleEn": "I go to the club on Saturdays."
+  },
+  {
+   "word": "terminar",
+   "gloss": "to finish",
+   "example": "Tengo que terminar este trabajo.",
+   "exampleEn": "I have to finish this work."
+  },
+  {
+   "word": "temo",
+   "gloss": "I fear / I'm afraid",
+   "example": "Me temo que no puedo ir.",
+   "exampleEn": "I'm afraid I can't go."
+  },
+  {
+   "word": "broma",
+   "gloss": "joke (f.)",
+   "example": "Tranquilo, es una broma.",
+   "exampleEn": "Relax, it's a joke."
+  },
+  {
+   "word": "gobierno",
+   "gloss": "government (m.)",
+   "example": "El gobierno subió los impuestos.",
+   "exampleEn": "The government raised taxes."
+  },
+  {
+   "word": "prometo",
+   "gloss": "I promise",
+   "example": "Te prometo que voy a llegar.",
+   "exampleEn": "I promise you I'll be there."
+  },
+  {
+   "word": "cámara",
+   "gloss": "camera (f.)",
+   "example": "Mi cámara no tiene batería.",
+   "exampleEn": "My camera has no battery."
+  },
+  {
+   "word": "media",
+   "gloss": "half (f.) / half past",
+   "example": "Son las tres y media.",
+   "exampleEn": "It's half past three."
+  },
+  {
+   "word": "terrible",
+   "gloss": "dreadful",
+   "example": "Fue un día terrible.",
+   "exampleEn": "It was a terrible day."
+  },
+  {
+   "word": "llamó",
+   "gloss": "called (he/she)",
+   "example": "Tu mamá llamó hace rato.",
+   "exampleEn": "Your mom called a while ago."
+  },
+  {
+   "word": "regalo",
+   "gloss": "gift / present (m.)",
+   "example": "Este regalo es para ti.",
+   "exampleEn": "This gift is for you."
+  },
+  {
+   "word": "amable",
+   "gloss": "kind / nice",
+   "example": "Gracias, eres muy amable.",
+   "exampleEn": "Thanks, you're very kind."
+  },
+  {
+   "word": "dulce",
+   "gloss": "sweet / candy (m.)",
+   "example": "El pastel está muy dulce.",
+   "exampleEn": "The cake is very sweet."
+  },
+  {
+   "word": "muertos",
+   "gloss": "dead (m. pl.)",
+   "example": "En noviembre recordamos a los muertos.",
+   "exampleEn": "In November we remember the dead."
+  },
+  {
+   "word": "querías",
+   "gloss": "you wanted",
+   "example": "¿Qué querías decirme?",
+   "exampleEn": "What did you want to tell me?"
+  },
+  {
+   "word": "ataque",
+   "gloss": "attack (m.)",
+   "example": "Mi abuelo tuvo un ataque al corazón.",
+   "exampleEn": "My grandfather had a heart attack."
+  },
+  {
+   "word": "das",
+   "gloss": "you give",
+   "example": "¿Me das un vaso de agua?",
+   "exampleEn": "Can you give me a glass of water?"
+  },
+  {
+   "word": "navidad",
+   "gloss": "Christmas (f.)",
+   "example": "¡Feliz Navidad a todos!",
+   "exampleEn": "Merry Christmas, everyone!"
+  },
+  {
+   "word": "negocios",
+   "gloss": "business (m. pl.)",
+   "example": "Viajo mucho por negocios.",
+   "exampleEn": "I travel a lot for business."
+  },
+  {
+   "word": "pudiera",
+   "gloss": "could (subj., I / he / she)",
+   "example": "Si pudiera, te ayudaría.",
+   "exampleEn": "If I could, I'd help you."
+  },
+  {
+   "word": "ocho",
+   "gloss": "eight",
+   "example": "La clase empieza a las ocho.",
+   "exampleEn": "Class starts at eight."
+  },
+  {
+   "word": "avión",
+   "gloss": "plane (m.)",
+   "example": "El avión sale a las diez.",
+   "exampleEn": "The plane leaves at ten."
+  },
+  {
+   "word": "investigación",
+   "gloss": "investigation / research (f.)",
+   "example": "La policía abrió una investigación.",
+   "exampleEn": "The police opened an investigation."
+  },
+  {
+   "word": "acabó",
+   "gloss": "ended / finished (it)",
+   "example": "La película ya acabó.",
+   "exampleEn": "The movie already ended."
+  },
+  {
+   "word": "juro",
+   "gloss": "I swear",
+   "example": "Te juro que no fui yo.",
+   "exampleEn": "I swear it wasn't me."
+  },
+  {
+   "word": "mantener",
+   "gloss": "to keep / maintain",
+   "example": "Hay que mantener la calma.",
+   "exampleEn": "We have to keep calm."
+  },
+  {
+   "word": "ejército",
+   "gloss": "army (m.)",
+   "example": "Mi primo está en el ejército.",
+   "exampleEn": "My cousin is in the army."
+  },
+  {
+   "word": "papel",
+   "gloss": "paper (m.) / role",
+   "example": "¿Tienes papel y pluma?",
+   "exampleEn": "Do you have paper and a pen?"
+  },
+  {
+   "word": "partes",
+   "gloss": "parts (f. pl.)",
+   "example": "Este juguete tiene muchas partes.",
+   "exampleEn": "This toy has a lot of parts."
+  },
+  {
+   "word": "ten",
+   "gloss": "have / take this! (command)",
+   "example": "Ten, esto es para ti.",
+   "exampleEn": "Here, this is for you."
+  },
+  {
+   "word": "gracioso",
+   "gloss": "funny (m.)",
+   "example": "Tu hermano es muy gracioso.",
+   "exampleEn": "Your brother is very funny."
+  },
+  {
+   "word": "diría",
+   "gloss": "would say (I / he / she)",
+   "example": "Yo no diría eso.",
+   "exampleEn": "I wouldn't say that."
+  },
+  {
+   "word": "principio",
+   "gloss": "beginning (m.)",
+   "example": "Al principio fue difícil.",
+   "exampleEn": "At the beginning it was hard."
+  },
+  {
+   "word": "delante",
+   "gloss": "in front / ahead",
+   "example": "Siéntate delante de mí.",
+   "exampleEn": "Sit in front of me."
+  },
+  {
+   "word": "teniente",
+   "gloss": "lieutenant (m./f.)",
+   "example": "Sí, mi teniente.",
+   "exampleEn": "Yes, lieutenant."
+  },
+  {
+   "word": "deseo",
+   "gloss": "wish (m.) / I wish",
+   "example": "Pide un deseo.",
+   "exampleEn": "Make a wish."
+  },
+  {
+   "word": "vayas",
+   "gloss": "you go (subj.)",
+   "example": "No te vayas todavía.",
+   "exampleEn": "Don't go yet."
+  },
+  {
+   "word": "nave",
+   "gloss": "spaceship / ship (f.)",
+   "example": "La nave llegó a la luna.",
+   "exampleEn": "The spaceship reached the moon."
+  },
+  {
+   "word": "sale",
+   "gloss": "leaves / goes out (he/she/it)",
+   "example": "El tren sale a las cinco.",
+   "exampleEn": "The train leaves at five."
+  },
+  {
+   "word": "basura",
+   "gloss": "trash / garbage (f.)",
+   "example": "¿Puedes sacar la basura?",
+   "exampleEn": "Can you take out the trash?"
+  },
+  {
+   "word": "vine",
+   "gloss": "I came",
+   "example": "Vine a verte.",
+   "exampleEn": "I came to see you."
+  },
+  {
+   "word": "contacto",
+   "gloss": "contact (m.)",
+   "example": "Estamos en contacto.",
+   "exampleEn": "We'll keep in touch."
+  },
+  {
+   "word": "esposo",
+   "gloss": "husband (m., not marido)",
+   "example": "Mi esposo cocina los domingos.",
+   "exampleEn": "My husband cooks on Sundays."
+  },
+  {
+   "word": "tren",
+   "gloss": "train (m.)",
+   "example": "Vamos a Puebla en tren.",
+   "exampleEn": "We're going to Puebla by train."
+  },
+  {
+   "word": "encontramos",
+   "gloss": "we find / we found",
+   "example": "Encontramos un restaurante muy bueno.",
+   "exampleEn": "We found a really good restaurant."
+  },
+  {
+   "word": "dale",
+   "gloss": "give him/her / go ahead!",
+   "example": "Dale el dinero a tu hermano.",
+   "exampleEn": "Give the money to your brother."
+  },
+  {
+   "word": "verdadero",
+   "gloss": "true / real (m.)",
+   "example": "Él es un verdadero amigo.",
+   "exampleEn": "He's a true friend."
+  },
+  {
+   "word": "tuya",
+   "gloss": "yours (f.)",
+   "example": "¿Esta chamarra es tuya?",
+   "exampleEn": "Is this jacket yours?"
+  },
+  {
+   "word": "alma",
+   "gloss": "soul (f., el …)",
+   "example": "Te quiero con toda el alma.",
+   "exampleEn": "I love you with all my soul."
+  },
+  {
+   "word": "hazlo",
+   "gloss": "do it! (command)",
+   "example": "Hazlo ahora, por favor.",
+   "exampleEn": "Do it now, please."
+  },
+  {
+   "word": "disculpa",
+   "gloss": "excuse me / sorry (informal)",
+   "example": "Disculpa, ¿tienes hora?",
+   "exampleEn": "Excuse me, do you have the time?"
+  },
+  {
+   "word": "junto",
+   "gloss": "next to (… a) / together",
+   "example": "Me senté junto a la ventana.",
+   "exampleEn": "I sat next to the window."
+  },
+  {
+   "word": "anda",
+   "gloss": "walks / come on!",
+   "example": "Anda, vamos a bailar.",
+   "exampleEn": "Come on, let's dance."
+  },
+  {
+   "word": "tendré",
+   "gloss": "I will have",
+   "example": "Mañana tendré más tiempo.",
+   "exampleEn": "Tomorrow I'll have more time."
+  },
+  {
+   "word": "matrimonio",
+   "gloss": "marriage (m.)",
+   "example": "Llevan veinte años de matrimonio.",
+   "exampleEn": "They've been married for twenty years."
+  },
+  {
+   "word": "saberlo",
+   "gloss": "to know it",
+   "example": "Quiero saberlo todo.",
+   "exampleEn": "I want to know everything."
+  },
+  {
+   "word": "locura",
+   "gloss": "madness / craziness (f.)",
+   "example": "¡Esto es una locura!",
+   "exampleEn": "This is crazy!"
+  },
+  {
+   "word": "oro",
+   "gloss": "gold (m.)",
+   "example": "Es un anillo de oro.",
+   "exampleEn": "It's a gold ring."
+  },
+  {
+   "word": "permiso",
+   "gloss": "permission (m.) / excuse me",
+   "example": "Con permiso, voy a pasar.",
+   "exampleEn": "Excuse me, I'm coming through."
+  },
+  {
+   "word": "director",
+   "gloss": "principal / head (m.)",
+   "example": "El director quiere hablar contigo.",
+   "exampleEn": "The principal wants to talk to you."
+  },
+  {
+   "word": "peligro",
+   "gloss": "danger (m.)",
+   "example": "Estás en peligro aquí.",
+   "exampleEn": "You're in danger here."
+  },
+  {
+   "word": "libertad",
+   "gloss": "freedom (f.)",
+   "example": "Me gusta mi libertad.",
+   "exampleEn": "I like my freedom."
+  },
+  {
+   "word": "alegro",
+   "gloss": "I'm glad (me …)",
+   "example": "Me alegro mucho por ti.",
+   "exampleEn": "I'm very happy for you."
+  },
+  {
+   "word": "baja",
+   "gloss": "lower / go down! / short (f.)",
+   "example": "Baja la voz, por favor.",
+   "exampleEn": "Lower your voice, please."
+  },
+  {
+   "word": "tendremos",
+   "gloss": "we will have",
+   "example": "Tendremos una fiesta el sábado.",
+   "exampleEn": "We'll have a party on Saturday."
+  },
+  {
+   "word": "derecha",
+   "gloss": "right (side) (f.)",
+   "example": "Da vuelta a la derecha.",
+   "exampleEn": "Turn right."
+  },
+  {
+   "word": "encuentra",
+   "gloss": "finds (he/she)",
+   "example": "Mi papá nunca encuentra sus llaves.",
+   "exampleEn": "My dad never finds his keys."
+  },
+  {
+   "word": "pies",
+   "gloss": "feet (m. pl.)",
+   "example": "Me duelen los pies.",
+   "exampleEn": "My feet hurt."
+  },
+  {
+   "word": "segunda",
+   "gloss": "second (f.)",
+   "example": "Es mi segunda vez aquí.",
+   "exampleEn": "It's my second time here."
+  },
+  {
+   "word": "maravilloso",
+   "gloss": "wonderful (m.)",
+   "example": "Fue un día maravilloso.",
+   "exampleEn": "It was a wonderful day."
+  },
+  {
+   "word": "espacio",
+   "gloss": "space / room (m.)",
+   "example": "No hay espacio en el coche.",
+   "exampleEn": "There's no room in the car."
+  },
+  {
+   "word": "rato",
+   "gloss": "a while (m.)",
+   "example": "Espérame un rato, ya voy.",
+   "exampleEn": "Wait for me a while, I'm coming."
+  },
+  {
+   "word": "abuelo",
+   "gloss": "grandfather (m.)",
+   "example": "Mi abuelo tiene ochenta años.",
+   "exampleEn": "My grandpa is eighty."
+  },
+  {
+   "word": "esperaba",
+   "gloss": "I was expecting / hoping",
+   "example": "No te esperaba tan temprano.",
+   "exampleEn": "I wasn't expecting you so early."
+  },
+  {
+   "word": "mirando",
+   "gloss": "looking / watching",
+   "example": "¿Qué estás mirando?",
+   "exampleEn": "What are you looking at?"
+  },
+  {
+   "word": "salud",
+   "gloss": "health (f.) / cheers!",
+   "example": "¡Salud! Por los novios.",
+   "exampleEn": "Cheers! To the bride and groom."
+  },
+  {
+   "word": "sorpresa",
+   "gloss": "surprise (f.)",
+   "example": "¡Qué sorpresa verte aquí!",
+   "exampleEn": "What a surprise to see you here!"
+  },
+  {
+   "word": "ninguno",
+   "gloss": "none / not one (m.)",
+   "example": "Ninguno de ellos vino.",
+   "exampleEn": "None of them came."
+  },
+  {
+   "word": "miren",
+   "gloss": "look! (you all)",
+   "example": "Miren, ya llegó el camión.",
+   "exampleEn": "Look, the bus is here."
+  },
+  {
+   "word": "triste",
+   "gloss": "sad",
+   "example": "¿Por qué estás triste?",
+   "exampleEn": "Why are you sad?"
+  },
+  {
+   "word": "aun",
+   "gloss": "even (aun así)",
+   "example": "Aun así, quiero intentarlo.",
+   "exampleEn": "Even so, I want to try."
+  },
+  {
+   "word": "pensado",
+   "gloss": "thought (past part.)",
+   "example": "¿Has pensado en mi pregunta?",
+   "exampleEn": "Have you thought about my question?"
+  },
+  {
+   "word": "maestro",
+   "gloss": "(school) teacher (m.)",
+   "example": "Mi maestro de inglés es muy bueno.",
+   "exampleEn": "My English teacher is very good."
+  },
+  {
+   "word": "según",
+   "gloss": "according to",
+   "example": "Según el mapa, es por aquí.",
+   "exampleEn": "According to the map, it's this way."
+  },
+  {
+   "word": "infierno",
+   "gloss": "hell (m.)",
+   "example": "Este calor es un infierno.",
+   "exampleEn": "This heat is hell."
+  },
+  {
+   "word": "podrían",
+   "gloss": "they / you all could",
+   "example": "¿Podrían ayudarme, por favor?",
+   "exampleEn": "Could you help me, please?"
+  },
+  {
+   "word": "tipos",
+   "gloss": "guys / types (m. pl.)",
+   "example": "Esos tipos me dan miedo.",
+   "exampleEn": "Those guys scare me."
+  },
+  {
+   "word": "tía",
+   "gloss": "aunt (f.)",
+   "example": "Mi tía vive en Guadalajara.",
+   "exampleEn": "My aunt lives in Guadalajara."
+  },
+  {
+   "word": "crimen",
+   "gloss": "crime (m.)",
+   "example": "Fue un crimen terrible.",
+   "exampleEn": "It was a terrible crime."
+  },
+  {
+   "word": "conocido",
+   "gloss": "known / acquaintance (m.)",
+   "example": "Es un lugar muy conocido.",
+   "exampleEn": "It's a very well-known place."
+  },
+  {
+   "word": "consejo",
+   "gloss": "advice (m.)",
+   "example": "¿Me das un consejo?",
+   "exampleEn": "Can you give me some advice?"
+  },
+  {
+   "word": "ante",
+   "gloss": "before / in the face of",
+   "example": "Ante todo, gracias por venir.",
+   "exampleEn": "First of all, thanks for coming."
+  },
+  {
+   "word": "iglesia",
+   "gloss": "church (f.)",
+   "example": "La boda es en la iglesia.",
+   "exampleEn": "The wedding is at the church."
+  },
+  {
+   "word": "intento",
+   "gloss": "I try / attempt (m.)",
+   "example": "Siempre intento llegar temprano.",
+   "exampleEn": "I always try to arrive early."
+  },
+  {
+   "word": "mayoría",
+   "gloss": "majority / most (f.)",
+   "example": "La mayoría de mis amigos trabaja.",
+   "exampleEn": "Most of my friends work."
+  },
+  {
+   "word": "doy",
+   "gloss": "I give",
+   "example": "Te doy mi número.",
+   "exampleEn": "I'll give you my number."
+  },
+  {
+   "word": "hicimos",
+   "gloss": "we did / made",
+   "example": "Hicimos un pastel para mamá.",
+   "exampleEn": "We made a cake for mom."
+  }
+ ]
+}

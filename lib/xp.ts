@@ -41,7 +41,7 @@ export function xpEvents(lang: string): XpEvent[] {
 }
 
 export function sessionXp(mode: string, speakingS: number, summary: string | null): number {
-  if (mode === "pairs") {
+  if (mode === "pairs" || mode === "core") {
     const correct = Number((safeJson(summary) as { correct?: number }).correct ?? 0);
     return 5 + 2 * correct;
   }
@@ -98,14 +98,14 @@ export function xpSummary(lang: string, now: Date = new Date()): XpSummary {
   return { today, total, streak: streak(days, now), goal: DAILY_GOAL_XP, week };
 }
 
-/** Record a finished sound-pairs round so it earns XP and counts toward the streak. */
-export function logPairsRound(lang: string, correct: number, total: number, durationS: number): void {
+/** Record a finished lesson round (sound pairs, core words) so it earns XP and counts toward the streak. */
+export function logRound(lang: string, mode: "pairs" | "core", correct: number, total: number, durationS: number): void {
   db()
     .prepare(
       `INSERT INTO sessions (lang, mode, ended_at, duration_s, summary)
-       VALUES (?, 'pairs', datetime('now'), ?, ?)`,
+       VALUES (?, ?, datetime('now'), ?, ?)`,
     )
-    .run(lang, Math.round(durationS), JSON.stringify({ correct, total }));
+    .run(lang, mode, Math.round(durationS), JSON.stringify({ correct, total }));
 }
 
 function safeJson(s: string | null): unknown {

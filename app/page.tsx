@@ -11,7 +11,7 @@ import { minimalPairs } from "@/lib/pairs";
 import { xpSummary } from "@/lib/xp";
 import Echo from "./Echo";
 import LanguagePicker from "./LanguagePicker";
-import { Bolt, Book, Cards, Chat, Ear, Flame, Gear, Lock, Repeat, Check, Target, Trophy, Wave } from "./icons";
+import { Bolt, Book, Cards, Chat, Ear, Flame, Gear, Lock, Repeat, Check, Speaker, Target, Trophy, Wave } from "./icons";
 
 const BACKUP_KEY = "tutor.lastExport";
 const BACKUP_EVERY_DAYS = 14;
@@ -65,14 +65,16 @@ export default function Home() {
   const lastExport = Number(localStorage.getItem(BACKUP_KEY) ?? 0);
   const backupDue = !!getApiKey() && xp.total > 0 && Date.now() - lastExport > BACKUP_EVERY_DAYS * 86_400_000;
 
+  const hasKey = !!getApiKey();
   const steps: Step[] = [
     {
       href: "/session/placement",
       name: "Placement",
-      sub: profile.placed_at ? `Placed at ${profile.cefr_level}` : "Find your level",
+      sub: profile.placed_at ? `Placed at ${profile.cefr_level}` : hasKey ? "Find your level" : "Needs your API key",
       icon: <Target />,
       color: "sun",
       done: !!profile.placed_at,
+      locked: !hasKey && !profile.placed_at,
     },
     {
       href: "/session/pairs",
@@ -83,11 +85,18 @@ export default function Home() {
       done: pairRounds > 0,
     },
     {
-      href: "/session/immersion",
+      href: "/session/core",
       name: "Core words",
-      sub: gate.coreTotal ? `${gate.coreMastered}/${gate.coreTotal} mastered` : "Build your first 1,000",
+      sub: `${gate.coreMastered}/${gate.coreTotal} mastered`,
       icon: <Book />,
       color: "violet",
+    },
+    {
+      href: "/session/immersion",
+      name: "Immerse",
+      sub: `${(gate.immersionMinutes / 60).toFixed(1)} of ${Math.round(gate.requiredImmersionMinutes / 60)}h logged`,
+      icon: <Speaker />,
+      color: "sun",
     },
     {
       href: "/session/conversation",
@@ -109,18 +118,16 @@ export default function Home() {
     {
       href: "/session/drill/shadow",
       name: "Shadow",
-      sub: conversations ? "Speak along" : "After your first talk",
+      sub: "Speak along",
       icon: <Repeat />,
       color: "violet",
-      locked: conversations === 0,
     },
     {
       href: "/session/drill/decode",
       name: "Decode",
-      sub: conversations ? "Real-speed listening" : "After your first talk",
+      sub: "Real-speed listening",
       icon: <Wave />,
       color: "tangerine",
-      locked: conversations === 0,
     },
     {
       href: "/progress",
@@ -153,7 +160,7 @@ export default function Home() {
 
       {!getApiKey() && (
         <div className="banner warn">
-          You&apos;re exploring without a Claude API key. Sound pairs works now; Talk and the rest need one.{" "}
+          You&apos;re exploring without a Claude API key. Words, sound pairs, review and drills all work now; Talk and placement need one.{" "}
           <Link href="/settings">Add your key</Link>.
         </div>
       )}
@@ -176,6 +183,10 @@ export default function Home() {
       {gate.unlocked ? (
         <Link href="/session/conversation" style={{ display: "block" }}>
           <button className="primary">Start talking</button>
+        </Link>
+      ) : !hasKey ? (
+        <Link href="/session/core" style={{ display: "block" }}>
+          <button className="primary">Learn today&apos;s words</button>
         </Link>
       ) : !profile.placed_at ? (
         <Link href="/session/placement" style={{ display: "block" }}>

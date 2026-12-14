@@ -1,4 +1,5 @@
 import { coreMastery } from "./srs";
+import { coreDeck } from "./core-vocab";
 import { getProfile, totalImmersionMinutes } from "./store";
 
 /**
@@ -30,7 +31,10 @@ export interface GateStatus {
 
 export function talkGate(lang: string): GateStatus {
   const profile = getProfile();
-  const { mastered, total } = coreMastery(lang);
+  const core = coreMastery(lang);
+  const mastered = core.mastered;
+  // Measured against the whole bundled deck, not just the words introduced so far.
+  const total = Math.max(core.total, coreDeck(lang).length);
   const immersionMinutes = totalImmersionMinutes(lang);
 
   // Placement measured real comprehension already — a language you didn't

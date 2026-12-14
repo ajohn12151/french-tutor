@@ -1,105 +1,92 @@
-import { anthropic, cachedSystem, costUsd, EFFORT, getModel } from "./anthropic";
-import { loadFrequencyList } from "./frequency";
-import type { LanguagePack } from "./languages/types";
+import frCore from "../data/fr-core.json";
+import esCore from "../data/es-core.json";
 import { addCard } from "./srs";
 import { db } from "./db";
 
 /**
- * The frequency-core deck: the first ~1,000 content words, drilled with FSRS
- * before conversation unlocks. Each word needs a short gloss and an example
- * sentence before it can be a flashcard — the frequency list intentionally
- * ships without glosses (see fetch-frequency.mjs), so this generates them
- * once per word and caches the result as a card.
+ * The frequency-core deck: the most common content words of each language,
+ * with a gloss and an example sentence, written once and shipped in the
+ * bundle (data/<lang>-core.json) so it works without an API key.
+ *
+ * Words are introduced a few per day in frequency order rather than all at
+ * once, so Review never opens on "900 due".
  */
 
-const BATCH_SIZE = 50;
-export const CORE_DECK_SIZE = 1000;
+export interface CoreWord {
+  word: string;
+  gloss: string;
+  example: string;
+  exampleEn: string;
+}
 
-const GLOSS_SCHEMA = {
-  type: "object",
-  properties: {
-    glosses: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          word: { type: "string" },
-          gloss: { type: "string", description: "2-4 word English gloss, the single most common sense." },
-          example: { type: "string", description: "One short, natural example sentence using the word." },
-        },
-        required: ["word", "gloss", "example"],
-        additionalProperties: false,
-      },
-    },
-  },
-  required: ["glosses"],
-  additionalProperties: false,
-} as const;
+const DECKS: Record<string, { words: CoreWord[] }> = { fr: frCore, es: esCore };
 
-export interface SeedProgress {
-  added: number;
-  skipped: number;
+export const NEW_PER_DAY_KEY = "tutor.coreNewPerDay";
+export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20, 30];
+const DEFAULT_NEW_PER_DAY = 15;
+
+export function newPerDay(): number {
+  const v = Number(typeof localStorage === "undefined" ? NaN : localStorage.getItem(NEW_PER_DAY_KEY));
+  return NEW_PER_DAY_OPTIONS.includes(v) ? v : DEFAULT_NEW_PER_DAY;
+}
+
+export function coreDeck(lang: string): CoreWord[] {
+  return DECKS[lang]?.words ?? [];
+}
+
+function coreWords(lang: string, since?: string): string[] {
+  const rows = db()
+    .prepare(
+      `SELECT back FROM cards WHERE lang = ? AND origin = 'core'${since ? " AND created_at >= ?" : ""}`,
+    )
+    .all(...(since ? [lang, since] : [lang])) as { back: string }[];
+  return rows.map((r) => r.back);
+}
+
+/** Local midnight as SQLite's UTC 'YYYY-MM-DD HH:MM:SS', to compare with created_at. */
+function localMidnightUtc(now: Date): string {
+  const d = new Date(now);
+  d.setHours(0, 0, 0, 0);
+  return d.toISOString().replace("T", " ").slice(0, 19);
+}
+
+export interface CoreProgress {
+  /** Deck words that have become cards so far. */
+  introduced: number;
   total: number;
-  costUsd: number;
+  /** Today's new words, in frequency order. */
+  today: CoreWord[];
 }
 
 /**
- * Seed any missing frequency-core cards. Idempotent — already-seeded words are
- * skipped, so calling this again just tops up whatever's left.
+ * Turn today's share of the deck into cards (idempotent: safe to call on
+ * every visit) and return what was introduced today.
  */
-export async function ensureCoreDeck(pack: LanguagePack, targetCount = CORE_DECK_SIZE): Promise<SeedProgress> {
-  const list = loadFrequencyList(pack)
-    .filter((e) => !e.isFunctionWord)
-    .slice(0, targetCount);
+export function introduceToday(lang: string, perDay = newPerDay(), now = new Date()): CoreProgress {
+  const deck = coreDeck(lang);
+  const have = new Set(coreWords(lang));
+  const since = localMidnightUtc(now);
+  let room = perDay - coreWords(lang, since).length;
 
-  const existing = new Set(
-    (
-      db()
-        .prepare("SELECT back FROM cards WHERE lang = ? AND origin = 'core'")
-        .all(pack.code) as { back: string }[]
-    ).map((r) => r.back),
-  );
-
-  const missing = list.filter((e) => !existing.has(e.word));
-  let added = 0;
-  let totalCost = 0;
-
-  for (let i = 0; i < missing.length; i += BATCH_SIZE) {
-    const batch = missing.slice(i, i + BATCH_SIZE);
-    const words = batch.map((e) => e.word);
-
-    const res = await anthropic().messages.create({
-      model: getModel(),
-      max_tokens: 4000,
-      system: cachedSystem(
-        `You are building vocabulary flashcards for a learner of ${pack.name}. For each word, give a ` +
-          "short natural English gloss and one short natural example sentence that uses the word in a " +
-          "common, everyday context.",
-      ),
-      output_config: {
-        effort: EFFORT.generation,
-        format: { type: "json_schema", schema: GLOSS_SCHEMA },
-      },
-      messages: [{ role: "user", content: `Words: ${words.join(", ")}` }],
+  for (const w of deck) {
+    if (room <= 0) break;
+    if (have.has(w.word)) continue;
+    addCard({
+      lang,
+      type: "vocab",
+      front: w.gloss,
+      back: w.word,
+      hint: `${w.example} (${w.exampleEn})`,
+      origin: "core",
     });
-
-    totalCost += costUsd(res.usage);
-    const text = res.content.find((b) => b.type === "text")?.text;
-    if (!text) continue;
-
-    const parsed = JSON.parse(text) as { glosses: { word: string; gloss: string; example: string }[] };
-    for (const g of parsed.glosses) {
-      addCard({
-        lang: pack.code,
-        type: "vocab",
-        front: g.gloss,
-        back: g.word,
-        hint: g.example,
-        origin: "core",
-      });
-      added++;
-    }
+    have.add(w.word);
+    room--;
   }
 
-  return { added, skipped: list.length - missing.length, total: list.length, costUsd: totalCost };
+  const todays = new Set(coreWords(lang, since));
+  return {
+    introduced: deck.filter((w) => have.has(w.word)).length,
+    total: deck.length,
+    today: deck.filter((w) => todays.has(w.word)),
+  };
 }

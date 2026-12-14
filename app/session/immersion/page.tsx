@@ -25,7 +25,6 @@ export default function ImmersionPage() {
   const [gate, setGate] = useState<GateStatus | null>(null);
   const [minutes, setMinutes] = useState("30");
   const [busy, setBusy] = useState(false);
-  const [buildingDeck, setBuildingDeck] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
 
@@ -64,22 +63,6 @@ export default function ImmersionPage() {
     }
   }
 
-  async function buildDeck() {
-    setBuildingDeck(true);
-    setError(null);
-    try {
-      const res = await apiFetch("/api/core-vocab", { method: "POST" });
-      const data = (await res.json()) as { added: number; total: number; error?: string };
-      if (!res.ok) throw new Error(data.error ?? "Couldn't build the deck.");
-      setNote(`Added ${data.added} new core words.`);
-      await refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't build the deck.");
-    } finally {
-      setBuildingDeck(false);
-    }
-  }
-
   const immersionHours = gate ? (gate.immersionMinutes / 60).toFixed(1) : "0";
   const requiredHours = gate ? Math.round(gate.requiredImmersionMinutes / 60) : 0;
 
@@ -114,14 +97,16 @@ export default function ImmersionPage() {
       )}
 
       <div className="card">
-        <h2>Frequency-core deck</h2>
+        <h2>Core words</h2>
         <p>
-          The first ~1,000 words, highest frequency first. Build it once, then drill it in Review —
-          mastering it is most of what unlocks Talk.
+          The most common words, a few new ones each day, said out loud. Mastering them is most of what
+          unlocks Talk.
         </p>
-        <button className="ghost" onClick={buildDeck} disabled={buildingDeck} style={{ width: "100%" }}>
-          {buildingDeck ? "Building…" : "Build / top up deck"}
-        </button>
+        <Link href="/session/core" style={{ display: "block" }}>
+          <button className="ghost" style={{ width: "100%" }}>
+            Learn today&apos;s words
+          </button>
+        </Link>
       </div>
 
       <div className="card">

@@ -33,9 +33,9 @@ export const french: LanguagePack = {
         { target: "an", gloss: "year", confusedWith: "âne (donkey)" },
         { target: "on", gloss: "one / we", confusedWith: "eau (water)" },
         { target: "vin", gloss: "wine", confusedWith: "vais (I go)" },
-        { target: "un", gloss: "a / one", confusedWith: "une" },
+        { target: "plein", gloss: "full (m)", confusedWith: "pleine (full, f)" },
         { target: "pain", gloss: "bread", confusedWith: "paix (peace)" },
-        { target: "temps", gloss: "time / weather", confusedWith: "tant (so much)" },
+        { target: "temps", gloss: "time / weather", confusedWith: "thon (tuna)" },
       ],
     },
     {
@@ -135,12 +135,12 @@ export const french: LanguagePack = {
       label: "é vs è vs e",
       description:
         "Three distinct vowels English merges into one. 'é' is tight and closed, 'è' is open. " +
-        "Confusing them makes past tense sound like infinitive.",
+        "Confusing them makes the passé composé sound like the imparfait (parlé vs parlait).",
       kind: "phoneme",
       fromLevel: "A1",
       examples: [
         { target: "parlé", gloss: "spoken", confusedWith: "parlait (was speaking)" },
-        { target: "père", gloss: "father", confusedWith: "pré (meadow)" },
+        { target: "pré", gloss: "meadow", confusedWith: "prêt (ready)" },
         { target: "les", gloss: "the (plural)", confusedWith: "lait (milk)" },
       ],
     },

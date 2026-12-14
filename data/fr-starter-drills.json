@@ -1,0 +1,29 @@
+{
+  "note": "Starter lines for Shadow and Decode, used until you have conversations of your own (and for Decode without an API key). Hand-written; reviewed for correctness.",
+  "shadow": [
+    "Bonjour, je voudrais un café, s'il vous plaît.",
+    "Excusez-moi, où est la gare ?",
+    "Je ne comprends pas, vous pouvez répéter ?",
+    "On se retrouve devant le cinéma à huit heures.",
+    "Qu'est-ce que tu fais ce week-end ?",
+    "J'ai beaucoup de travail cette semaine.",
+    "Il fait vraiment beau aujourd'hui.",
+    "Je pense que c'est une bonne idée.",
+    "Tu veux venir manger avec nous ce soir ?",
+    "Je suis désolé, je suis un peu en retard.",
+    "Ça fait combien, en tout ?",
+    "J'habite ici depuis deux ans."
+  ],
+  "decode": [
+    { "careful": "Je ne sais pas.", "fast": "Chais pas.", "gloss": "I don't know.", "whatChanged": "dropped ne, je + sais merged" },
+    { "careful": "Tu as faim ?", "fast": "T'as faim ?", "gloss": "Are you hungry?", "whatChanged": "tu as → t'as" },
+    { "careful": "Il y a un problème.", "fast": "Y'a un problème.", "gloss": "There's a problem.", "whatChanged": "il y a → y'a" },
+    { "careful": "Je suis fatigué.", "fast": "J'suis fatigué.", "gloss": "I'm tired.", "whatChanged": "elided the e of je" },
+    { "careful": "Tu es où ?", "fast": "T'es où ?", "gloss": "Where are you?", "whatChanged": "tu es → t'es" },
+    { "careful": "Il ne veut pas venir.", "fast": "I'veut pas v'nir.", "gloss": "He doesn't want to come.", "whatChanged": "dropped ne, il → i', elided venir" },
+    { "careful": "Je ne peux pas, je travaille.", "fast": "J'peux pas, j'travaille.", "gloss": "I can't, I'm working.", "whatChanged": "dropped ne, elided je twice" },
+    { "careful": "Ce n'est pas grave.", "fast": "C'est pas grave.", "gloss": "It's no big deal.", "whatChanged": "dropped ne" },
+    { "careful": "Qu'est-ce que tu veux ?", "fast": "Qu'est-c'que tu veux ?", "gloss": "What do you want?", "whatChanged": "elided the e of ce" },
+    { "careful": "Il y a un petit café juste là.", "fast": "Y'a un p'tit café juste là.", "gloss": "There's a little café right there.", "whatChanged": "il y a → y'a, petit → p'tit" }
+  ]
+}

@@ -7,7 +7,8 @@ import { getSpeech, waitForVoices } from "@/lib/speech";
 import { getPack } from "@/lib/languages";
 import { addCard } from "@/lib/srs";
 import { minimalPairs, whichWordHeard, type MinimalPair } from "@/lib/pairs";
-import { logPairsRound } from "@/lib/xp";
+import { logRound } from "@/lib/xp";
+import { Bar, Confetti } from "@/app/Lesson";
 import Echo, { type Mood } from "@/app/Echo";
 import { Check, Close, Mic, Speaker } from "@/app/icons";
 
@@ -57,7 +58,7 @@ export default function PairsDrill() {
   // Log the round once when it ends, so it earns XP and keeps the streak going.
   useEffect(() => {
     if (finished && round.length > 0) {
-      logPairsRound(profile.lang, score.ear, round.length, (Date.now() - startedAt.current) / 1000);
+      logRound(profile.lang, "pairs", score.ear, round.length, (Date.now() - startedAt.current) / 1000);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
@@ -244,47 +245,6 @@ export default function PairsDrill() {
         </div>
       )}
     </Bar>
-  );
-}
-
-function Bar({ progress, count, children }: { progress: number; count?: string; children: React.ReactNode }) {
-  return (
-    <>
-      <div className="lessonbar">
-        <Link href="/" className="close" aria-label="Leave the drill">
-          <Close />
-        </Link>
-        <div className="meter" role="progressbar" aria-label="Round progress" aria-valuenow={Math.round(progress * 100)}>
-          <i style={{ width: `${Math.max(progress * 100, 3)}%`, "--fill": "var(--mint)" } as React.CSSProperties} />
-        </div>
-        {count && <span className="count">{count}</span>}
-      </div>
-      {children}
-    </>
-  );
-}
-
-const CONFETTI_COLORS = ["var(--sun)", "var(--mint)", "var(--tangerine)", "var(--violet)", "var(--coral)"];
-
-function Confetti() {
-  const bits = useMemo(
-    () =>
-      Array.from({ length: 36 }, (_, i) => ({
-        left: `${Math.random() * 100}%`,
-        background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-        "--d": `${Math.random() * 0.6}s`,
-        "--t": `${1.8 + Math.random() * 1.4}s`,
-        "--dx": `${(Math.random() - 0.5) * 120}px`,
-        "--r": `${360 + Math.random() * 720}deg`,
-      })),
-    [],
-  );
-  return (
-    <div className="confetti" aria-hidden="true">
-      {bits.map((style, i) => (
-        <i key={i} style={style as React.CSSProperties} />
-      ))}
-    </div>
   );
 }
 

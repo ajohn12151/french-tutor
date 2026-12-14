@@ -1,0 +1,79 @@
+{
+  "note": "Starter lines for Shadow and Decode, used until you have conversations of your own (and for Decode without an API key). Hand-written; reviewed for correctness. Mexican Spanish.",
+  "shadow": [
+    "Buenas tardes, ¿me da un café, por favor?",
+    "Disculpe, ¿dónde está la estación del metro?",
+    "No le entendí, ¿me lo puede repetir?",
+    "Nos vemos enfrente del cine a las ocho.",
+    "¿Qué vas a hacer este fin de semana?",
+    "Tengo mucho trabajo esta semana.",
+    "Hoy hace muy buen día.",
+    "Creo que es buena idea.",
+    "¿Quieres venir a comer con nosotros hoy en la noche?",
+    "Perdón, voy un poco tarde.",
+    "¿Cuánto es en total?",
+    "Vivo aquí desde hace dos años."
+  ],
+  "decode": [
+    {
+      "careful": "Voy para la casa.",
+      "fast": "Voy pa' la casa.",
+      "gloss": "I'm heading home.",
+      "whatChanged": "para → pa'"
+    },
+    {
+      "careful": "Estoy muy cansado.",
+      "fast": "'Toy muy cansado.",
+      "gloss": "I'm really tired.",
+      "whatChanged": "estoy → 'toy"
+    },
+    {
+      "careful": "Pues no sé.",
+      "fast": "Pos no sé.",
+      "gloss": "Well, I don't know.",
+      "whatChanged": "pues → pos"
+    },
+    {
+      "careful": "¿Dónde está?",
+      "fast": "¿Ónde 'tá?",
+      "gloss": "Where is it?",
+      "whatChanged": "dropped d of dónde, está → 'tá"
+    },
+    {
+      "careful": "Es para el niño.",
+      "fast": "Es pa'l niño.",
+      "gloss": "It's for the boy.",
+      "whatChanged": "para el → pa'l"
+    },
+    {
+      "careful": "¿Qué es eso?",
+      "fast": "¿Qués eso?",
+      "gloss": "What's that?",
+      "whatChanged": "qué + es run together"
+    },
+    {
+      "careful": "Entonces, ¿qué hacemos?",
+      "fast": "'Tons, ¿qué hacemos?",
+      "gloss": "So, what do we do?",
+      "whatChanged": "entonces → 'tons"
+    },
+    {
+      "careful": "Está bien, no te preocupes.",
+      "fast": "'Tá bien, no te preocupes.",
+      "gloss": "It's fine, don't worry.",
+      "whatChanged": "está → 'tá"
+    },
+    {
+      "careful": "Mira, ahí está.",
+      "fast": "'Ira, ahí 'tá.",
+      "gloss": "Look, there it is.",
+      "whatChanged": "mira → 'ira, está → 'tá"
+    },
+    {
+      "careful": "¿Para qué lo quieres?",
+      "fast": "¿Pa' qué lo quieres?",
+      "gloss": "What do you want it for?",
+      "whatChanged": "para → pa'"
+    }
+  ]
+}

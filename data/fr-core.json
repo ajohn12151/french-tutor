@@ -1,0 +1,5113 @@
+{
+ "source": "Most frequent content words of fr-frequency-1000.json (OpenSubtitles 2018), in frequency order.",
+ "note": "French (France). Glosses and example sentences written once and reviewed independently; shipped in the bundle so Core words works without an API key.",
+ "count": 851,
+ "words": [
+  {
+   "word": "ça",
+   "gloss": "that / it",
+   "example": "Ça va très bien, merci.",
+   "exampleEn": "It's going very well, thanks."
+  },
+  {
+   "word": "bien",
+   "gloss": "well / good",
+   "example": "Je vais bien, et toi ?",
+   "exampleEn": "I'm fine, and you?"
+  },
+  {
+   "word": "tout",
+   "gloss": "all / everything",
+   "example": "C'est tout pour aujourd'hui.",
+   "exampleEn": "That's all for today."
+  },
+  {
+   "word": "fait",
+   "gloss": "does / made / done",
+   "example": "Il fait ses devoirs le soir.",
+   "exampleEn": "He does his homework in the evening."
+  },
+  {
+   "word": "moi",
+   "gloss": "me",
+   "example": "Tu viens avec moi ?",
+   "exampleEn": "Are you coming with me?"
+  },
+  {
+   "word": "va",
+   "gloss": "goes (he/she/it)",
+   "example": "Elle va à l'école à pied.",
+   "exampleEn": "She goes to school on foot."
+  },
+  {
+   "word": "était",
+   "gloss": "was (it/he/she)",
+   "example": "C'était très bon, merci.",
+   "exampleEn": "It was very good, thanks."
+  },
+  {
+   "word": "faire",
+   "gloss": "to do / to make",
+   "example": "Qu'est-ce que tu veux faire ?",
+   "exampleEn": "What do you want to do?"
+  },
+  {
+   "word": "sais",
+   "gloss": "(I/you) know",
+   "example": "Je ne sais pas où il est.",
+   "exampleEn": "I don't know where he is."
+  },
+  {
+   "word": "veux",
+   "gloss": "(I/you) want",
+   "example": "Je veux un café, s'il te plaît.",
+   "exampleEn": "I want a coffee, please."
+  },
+  {
+   "word": "ici",
+   "gloss": "here",
+   "example": "Viens ici, s'il te plaît.",
+   "exampleEn": "Come here, please."
+  },
+  {
+   "word": "toi",
+   "gloss": "you (informal)",
+   "example": "C'est pour toi.",
+   "exampleEn": "It's for you."
+  },
+  {
+   "word": "dit",
+   "gloss": "says / said",
+   "example": "Il dit qu'il est fatigué.",
+   "exampleEn": "He says he's tired."
+  },
+  {
+   "word": "lui",
+   "gloss": "him / to him",
+   "example": "Je lui parle tous les jours.",
+   "exampleEn": "I talk to him every day."
+  },
+  {
+   "word": "là",
+   "gloss": "there",
+   "example": "Il est là, devant la porte.",
+   "exampleEn": "He's there, in front of the door."
+  },
+  {
+   "word": "rien",
+   "gloss": "nothing",
+   "example": "Je n'ai rien mangé ce matin.",
+   "exampleEn": "I didn't eat anything this morning."
+  },
+  {
+   "word": "peux",
+   "gloss": "(I/you) can",
+   "example": "Je peux t'aider ?",
+   "exampleEn": "Can I help you?"
+  },
+  {
+   "word": "dire",
+   "gloss": "to say / to tell",
+   "example": "Je voulais te dire merci.",
+   "exampleEn": "I wanted to say thank you."
+  },
+  {
+   "word": "vais",
+   "gloss": "(I) am going",
+   "example": "Je vais au cinéma ce soir.",
+   "exampleEn": "I'm going to the cinema tonight."
+  },
+  {
+   "word": "alors",
+   "gloss": "so / then",
+   "example": "Alors, on mange quelque chose ?",
+   "exampleEn": "So, shall we eat something?"
+  },
+  {
+   "word": "chose",
+   "gloss": "thing (f.)",
+   "example": "J'ai une chose à te dire.",
+   "exampleEn": "I have something to tell you."
+  },
+  {
+   "word": "bon",
+   "gloss": "good (m.)",
+   "example": "C'est un bon restaurant.",
+   "exampleEn": "It's a good restaurant."
+  },
+  {
+   "word": "merci",
+   "gloss": "thank you",
+   "example": "Merci pour le cadeau !",
+   "exampleEn": "Thank you for the gift!"
+  },
+  {
+   "word": "juste",
+   "gloss": "just / fair",
+   "example": "Je veux juste dormir.",
+   "exampleEn": "I just want to sleep."
+  },
+  {
+   "word": "jamais",
+   "gloss": "never",
+   "example": "Je ne mange jamais de viande.",
+   "exampleEn": "I never eat meat."
+  },
+  {
+   "word": "été",
+   "gloss": "been / summer (m.)",
+   "example": "J'ai été malade hier.",
+   "exampleEn": "I was sick yesterday."
+  },
+  {
+   "word": "aussi",
+   "gloss": "also / too",
+   "example": "Moi aussi, j'ai faim.",
+   "exampleEn": "Me too, I'm hungry."
+  },
+  {
+   "word": "vraiment",
+   "gloss": "really",
+   "example": "C'est vraiment gentil.",
+   "exampleEn": "That's really kind."
+  },
+  {
+   "word": "voir",
+   "gloss": "to see",
+   "example": "Je veux voir ce film.",
+   "exampleEn": "I want to see this film."
+  },
+  {
+   "word": "même",
+   "gloss": "same / even",
+   "example": "On a le même sac !",
+   "exampleEn": "We have the same bag!"
+  },
+  {
+   "word": "maintenant",
+   "gloss": "now",
+   "example": "Je dois partir maintenant.",
+   "exampleEn": "I have to leave now."
+  },
+  {
+   "word": "tous",
+   "gloss": "all (m. pl.)",
+   "example": "Ils sont tous ici.",
+   "exampleEn": "They're all here."
+  },
+  {
+   "word": "peut",
+   "gloss": "can (he/she/it)",
+   "example": "Il peut venir demain.",
+   "exampleEn": "He can come tomorrow."
+  },
+  {
+   "word": "deux",
+   "gloss": "two",
+   "example": "J'ai deux frères.",
+   "exampleEn": "I have two brothers."
+  },
+  {
+   "word": "allez",
+   "gloss": "go (vous) / come on!",
+   "example": "Allez, on y va !",
+   "exampleEn": "Come on, let's go!"
+  },
+  {
+   "word": "autre",
+   "gloss": "other",
+   "example": "Tu veux une autre tasse ?",
+   "exampleEn": "Do you want another cup?"
+  },
+  {
+   "word": "peu",
+   "gloss": "little / not much",
+   "example": "Je parle un peu français.",
+   "exampleEn": "I speak a little French."
+  },
+  {
+   "word": "temps",
+   "gloss": "time / weather (m.)",
+   "example": "Je n'ai pas le temps.",
+   "exampleEn": "I don't have time."
+  },
+  {
+   "word": "quelque",
+   "gloss": "some",
+   "example": "Tu veux quelque chose à boire ?",
+   "exampleEn": "Do you want something to drink?"
+  },
+  {
+   "word": "fais",
+   "gloss": "(I/you) do / make",
+   "example": "Qu'est-ce que tu fais ?",
+   "exampleEn": "What are you doing?"
+  },
+  {
+   "word": "toujours",
+   "gloss": "always / still",
+   "example": "Il est toujours en retard.",
+   "exampleEn": "He's always late."
+  },
+  {
+   "word": "encore",
+   "gloss": "again / still",
+   "example": "Tu es encore là ?",
+   "exampleEn": "Are you still here?"
+  },
+  {
+   "word": "besoin",
+   "gloss": "need (m.)",
+   "example": "J'ai besoin d'aide.",
+   "exampleEn": "I need help."
+  },
+  {
+   "word": "avait",
+   "gloss": "had (he/she/it)",
+   "example": "Il avait un chien.",
+   "exampleEn": "He had a dog."
+  },
+  {
+   "word": "accord",
+   "gloss": "agreement (m.)",
+   "example": "D'accord, je viens avec toi.",
+   "exampleEn": "Okay, I'm coming with you."
+  },
+  {
+   "word": "faut",
+   "gloss": "(it is) necessary / must",
+   "example": "Il faut partir maintenant.",
+   "exampleEn": "We have to leave now."
+  },
+  {
+   "word": "dois",
+   "gloss": "(I/you) must",
+   "example": "Je dois travailler demain.",
+   "exampleEn": "I have to work tomorrow."
+  },
+  {
+   "word": "vie",
+   "gloss": "life (f.)",
+   "example": "C'est la vie !",
+   "exampleEn": "That's life!"
+  },
+  {
+   "word": "peut-être",
+   "gloss": "maybe",
+   "example": "Peut-être demain, je ne sais pas.",
+   "exampleEn": "Maybe tomorrow, I don't know."
+  },
+  {
+   "word": "aller",
+   "gloss": "to go",
+   "example": "Je veux aller à Paris.",
+   "exampleEn": "I want to go to Paris."
+  },
+  {
+   "word": "fois",
+   "gloss": "time (occurrence) (f.)",
+   "example": "Je suis venu deux fois.",
+   "exampleEn": "I came twice."
+  },
+  {
+   "word": "vu",
+   "gloss": "seen",
+   "example": "Tu as vu mon téléphone ?",
+   "exampleEn": "Have you seen my phone?"
+  },
+  {
+   "word": "monde",
+   "gloss": "world / people (m.)",
+   "example": "Il y a du monde ici.",
+   "exampleEn": "There are lots of people here."
+  },
+  {
+   "word": "étais",
+   "gloss": "(I/you) was / were",
+   "example": "J'étais à la maison.",
+   "exampleEn": "I was at home."
+  },
+  {
+   "word": "avant",
+   "gloss": "before",
+   "example": "Lave-toi les mains avant de manger.",
+   "exampleEn": "Wash your hands before eating."
+  },
+  {
+   "word": "sûr",
+   "gloss": "sure (m.)",
+   "example": "Tu es sûr de toi ?",
+   "exampleEn": "Are you sure about that?"
+  },
+  {
+   "word": "trop",
+   "gloss": "too / too much",
+   "example": "C'est trop cher.",
+   "exampleEn": "It's too expensive."
+  },
+  {
+   "word": "parler",
+   "gloss": "to speak / to talk",
+   "example": "Je veux parler avec toi.",
+   "exampleEn": "I want to talk with you."
+  },
+  {
+   "word": "personne",
+   "gloss": "nobody / person (f.)",
+   "example": "Il n'y a personne ici.",
+   "exampleEn": "There's nobody here."
+  },
+  {
+   "word": "avais",
+   "gloss": "(I/you) had",
+   "example": "J'avais faim ce matin.",
+   "exampleEn": "I was hungry this morning."
+  },
+  {
+   "word": "père",
+   "gloss": "father (m.)",
+   "example": "Mon père est médecin.",
+   "exampleEn": "My father is a doctor."
+  },
+  {
+   "word": "crois",
+   "gloss": "(I/you) believe / think",
+   "example": "Je crois qu'il est parti.",
+   "exampleEn": "I think he left."
+  },
+  {
+   "word": "après",
+   "gloss": "after",
+   "example": "On se voit après le travail.",
+   "exampleEn": "See you after work."
+  },
+  {
+   "word": "dieu",
+   "gloss": "god (m.)",
+   "example": "Mars est le dieu de la guerre.",
+   "exampleEn": "Mars is the god of war."
+  },
+  {
+   "word": "ouais",
+   "gloss": "yeah",
+   "example": "Ouais, je suis d'accord.",
+   "exampleEn": "Yeah, I agree."
+  },
+  {
+   "word": "pense",
+   "gloss": "(I/he) think(s)",
+   "example": "Je pense que c'est vrai.",
+   "exampleEn": "I think it's true."
+  },
+  {
+   "word": "eu",
+   "gloss": "had (past participle)",
+   "example": "J'ai eu de la chance.",
+   "exampleEn": "I was lucky."
+  },
+  {
+   "word": "aime",
+   "gloss": "(I/he) like(s) / love(s)",
+   "example": "J'aime le chocolat.",
+   "exampleEn": "I like chocolate."
+  },
+  {
+   "word": "homme",
+   "gloss": "man (m.)",
+   "example": "Cet homme est mon voisin.",
+   "exampleEn": "That man is my neighbor."
+  },
+  {
+   "word": "viens",
+   "gloss": "(I/you) come",
+   "example": "Tu viens avec nous ?",
+   "exampleEn": "Are you coming with us?"
+  },
+  {
+   "word": "vrai",
+   "gloss": "true (m.)",
+   "example": "C'est vrai, ce que tu dis ?",
+   "exampleEn": "Is what you're saying true?"
+  },
+  {
+   "word": "femme",
+   "gloss": "woman / wife (f.)",
+   "example": "Sa femme est très gentille.",
+   "exampleEn": "His wife is very kind."
+  },
+  {
+   "word": "doit",
+   "gloss": "must (he/she/it)",
+   "example": "Il doit partir tôt.",
+   "exampleEn": "He has to leave early."
+  },
+  {
+   "word": "veut",
+   "gloss": "wants (he/she/it)",
+   "example": "Elle veut un chien.",
+   "exampleEn": "She wants a dog."
+  },
+  {
+   "word": "ans",
+   "gloss": "years (m. pl., age)",
+   "example": "J'ai vingt ans.",
+   "exampleEn": "I'm twenty years old."
+  },
+  {
+   "word": "mal",
+   "gloss": "badly / pain (m.)",
+   "example": "J'ai mal à la tête.",
+   "exampleEn": "I have a headache."
+  },
+  {
+   "word": "déjà",
+   "gloss": "already",
+   "example": "Tu as déjà mangé ?",
+   "exampleEn": "Have you already eaten?"
+  },
+  {
+   "word": "depuis",
+   "gloss": "since / for",
+   "example": "J'habite ici depuis deux ans.",
+   "exampleEn": "I've lived here for two years."
+  },
+  {
+   "word": "beaucoup",
+   "gloss": "a lot",
+   "example": "Merci beaucoup pour ton aide !",
+   "exampleEn": "Thanks a lot for your help!"
+  },
+  {
+   "word": "bonne",
+   "gloss": "good (f.)",
+   "example": "Bonne nuit, à demain !",
+   "exampleEn": "Good night, see you tomorrow!"
+  },
+  {
+   "word": "mort",
+   "gloss": "dead (m.) / death (f.)",
+   "example": "Le chat est mort.",
+   "exampleEn": "The cat is dead."
+  },
+  {
+   "word": "mieux",
+   "gloss": "better",
+   "example": "Je me sens mieux.",
+   "exampleEn": "I feel better."
+  },
+  {
+   "word": "vas",
+   "gloss": "(you) go (tu)",
+   "example": "Tu vas où ce soir ?",
+   "exampleEn": "Where are you going tonight?"
+  },
+  {
+   "word": "mère",
+   "gloss": "mother (f.)",
+   "example": "Ma mère aime cuisiner.",
+   "exampleEn": "My mother likes cooking."
+  },
+  {
+   "word": "sera",
+   "gloss": "will be (it/he/she)",
+   "example": "Ce sera prêt demain.",
+   "exampleEn": "It will be ready tomorrow."
+  },
+  {
+   "word": "dis",
+   "gloss": "(I/you) say / tell",
+   "example": "Dis-moi la vérité.",
+   "exampleEn": "Tell me the truth."
+  },
+  {
+   "word": "fille",
+   "gloss": "girl / daughter (f.)",
+   "example": "Ma fille a cinq ans.",
+   "exampleEn": "My daughter is five."
+  },
+  {
+   "word": "gens",
+   "gloss": "people (m. pl.)",
+   "example": "Les gens sont sympas ici.",
+   "exampleEn": "People are nice here."
+  },
+  {
+   "word": "quel",
+   "gloss": "which / what (m.)",
+   "example": "Quel jour on est ?",
+   "exampleEn": "What day is it?"
+  },
+  {
+   "word": "vois",
+   "gloss": "(I/you) see",
+   "example": "Je vois la mer.",
+   "exampleEn": "I can see the sea."
+  },
+  {
+   "word": "désolé",
+   "gloss": "sorry (m.)",
+   "example": "Je suis désolé, je suis en retard.",
+   "exampleEn": "I'm sorry, I'm late."
+  },
+  {
+   "word": "voilà",
+   "gloss": "there you go / there is",
+   "example": "Voilà ton café, madame.",
+   "exampleEn": "Here's your coffee, madam."
+  },
+  {
+   "word": "petit",
+   "gloss": "small / little (m.)",
+   "example": "J'ai un petit chien.",
+   "exampleEn": "I have a small dog."
+  },
+  {
+   "word": "maison",
+   "gloss": "house / home (f.)",
+   "example": "Je rentre à la maison.",
+   "exampleEn": "I'm going home."
+  },
+  {
+   "word": "soit",
+   "gloss": "be (subjunctive, it/he/she)",
+   "example": "Il faut que ce soit prêt.",
+   "exampleEn": "It has to be ready."
+  },
+  {
+   "word": "cela",
+   "gloss": "that",
+   "example": "Cela ne me dérange pas.",
+   "exampleEn": "That doesn't bother me."
+  },
+  {
+   "word": "autres",
+   "gloss": "others / other (pl.)",
+   "example": "Où sont les autres ?",
+   "exampleEn": "Where are the others?"
+  },
+  {
+   "word": "toute",
+   "gloss": "all / whole (f.)",
+   "example": "J'ai dormi toute la journée.",
+   "exampleEn": "I slept all day."
+  },
+  {
+   "word": "soir",
+   "gloss": "evening (m.)",
+   "example": "On se voit ce soir ?",
+   "exampleEn": "Shall we meet tonight?"
+  },
+  {
+   "word": "passé",
+   "gloss": "past / spent",
+   "example": "J'ai passé une bonne journée.",
+   "exampleEn": "I had a good day."
+  },
+  {
+   "word": "prendre",
+   "gloss": "to take",
+   "example": "Je vais prendre le bus.",
+   "exampleEn": "I'm going to take the bus."
+  },
+  {
+   "word": "jour",
+   "gloss": "day (m.)",
+   "example": "C'est un beau jour pour sortir.",
+   "exampleEn": "It's a nice day to go out."
+  },
+  {
+   "word": "monsieur",
+   "gloss": "sir / Mr. (m.)",
+   "example": "Bonjour, monsieur, vous allez bien ?",
+   "exampleEn": "Hello, sir, how are you?"
+  },
+  {
+   "word": "savoir",
+   "gloss": "to know (a fact / how to)",
+   "example": "Je veux savoir la vérité.",
+   "exampleEn": "I want to know the truth."
+  },
+  {
+   "word": "choses",
+   "gloss": "things (f. pl.)",
+   "example": "J'ai beaucoup de choses à faire.",
+   "exampleEn": "I have a lot of things to do."
+  },
+  {
+   "word": "salut",
+   "gloss": "hi / bye",
+   "example": "Salut, ça va bien ?",
+   "exampleEn": "Hi, are you doing well?"
+  },
+  {
+   "word": "nom",
+   "gloss": "name (m.)",
+   "example": "Quel est ton nom ?",
+   "exampleEn": "What's your name?"
+  },
+  {
+   "word": "argent",
+   "gloss": "money (m.)",
+   "example": "Je n'ai pas d'argent.",
+   "exampleEn": "I don't have any money."
+  },
+  {
+   "word": "bonjour",
+   "gloss": "hello / good morning",
+   "example": "Bonjour, je voudrais un café.",
+   "exampleEn": "Hello, I'd like a coffee."
+  },
+  {
+   "word": "nuit",
+   "gloss": "night (f.)",
+   "example": "Bonne nuit, à demain.",
+   "exampleEn": "Good night, see you tomorrow."
+  },
+  {
+   "word": "raison",
+   "gloss": "reason / right (f.)",
+   "example": "Tu as raison, c'est trop cher.",
+   "exampleEn": "You're right, it's too expensive."
+  },
+  {
+   "word": "arrive",
+   "gloss": "(I am) coming / gets here",
+   "example": "J'arrive dans cinq minutes.",
+   "exampleEn": "I'll be there in five minutes."
+  },
+  {
+   "word": "maman",
+   "gloss": "mom (f.)",
+   "example": "Maman, j'ai faim !",
+   "exampleEn": "Mom, I'm hungry!"
+  },
+  {
+   "word": "reste",
+   "gloss": "stays / rest (m.)",
+   "example": "Je reste à la maison ce soir.",
+   "exampleEn": "I'm staying home tonight."
+  },
+  {
+   "word": "moment",
+   "gloss": "a while (m.)",
+   "example": "Attends un moment, s'il te plaît.",
+   "exampleEn": "Wait a moment, please."
+  },
+  {
+   "word": "voulais",
+   "gloss": "(I/you) wanted",
+   "example": "Je voulais te parler.",
+   "exampleEn": "I wanted to talk to you."
+  },
+  {
+   "word": "seul",
+   "gloss": "alone (m.)",
+   "example": "Il habite seul à Paris.",
+   "exampleEn": "He lives alone in Paris."
+  },
+  {
+   "word": "aider",
+   "gloss": "to help",
+   "example": "Tu peux m'aider ?",
+   "exampleEn": "Can you help me?"
+  },
+  {
+   "word": "air",
+   "gloss": "look / appearance (m.)",
+   "example": "Tu as l'air fatigué.",
+   "exampleEn": "You look tired."
+  },
+  {
+   "word": "papa",
+   "gloss": "dad (m.)",
+   "example": "Papa, tu viens avec nous ?",
+   "exampleEn": "Dad, are you coming with us?"
+  },
+  {
+   "word": "passe",
+   "gloss": "happens / goes by",
+   "example": "Qu'est-ce qui se passe ?",
+   "exampleEn": "What's happening?"
+  },
+  {
+   "word": "aurais",
+   "gloss": "(I/you) would have",
+   "example": "J'aurais dû venir.",
+   "exampleEn": "I should have come."
+  },
+  {
+   "word": "problème",
+   "gloss": "problem (m.)",
+   "example": "Pas de problème, je t'aide.",
+   "exampleEn": "No problem, I'll help you."
+  },
+  {
+   "word": "peur",
+   "gloss": "fear (f.)",
+   "example": "J'ai peur du noir.",
+   "exampleEn": "I'm afraid of the dark."
+  },
+  {
+   "word": "regarde",
+   "gloss": "look! / (I/he) look(s)",
+   "example": "Regarde, il neige dehors !",
+   "exampleEn": "Look, it's snowing outside!"
+  },
+  {
+   "word": "voulez",
+   "gloss": "(you formal) want",
+   "example": "Vous voulez du thé ?",
+   "exampleEn": "Would you like some tea?"
+  },
+  {
+   "word": "gars",
+   "gloss": "lad / guy (m.)",
+   "example": "C'est un gars sympa.",
+   "exampleEn": "He's a nice guy."
+  },
+  {
+   "word": "trouvé",
+   "gloss": "found",
+   "example": "J'ai trouvé mes clés.",
+   "exampleEn": "I found my keys."
+  },
+  {
+   "word": "fils",
+   "gloss": "son (m.)",
+   "example": "Mon fils a dix ans.",
+   "exampleEn": "My son is ten."
+  },
+  {
+   "word": "attends",
+   "gloss": "wait! / (I/you) wait",
+   "example": "Attends-moi, j'arrive tout de suite !",
+   "exampleEn": "Wait for me, I'm coming right away!"
+  },
+  {
+   "word": "savez",
+   "gloss": "(you formal) know",
+   "example": "Vous savez où est la gare ?",
+   "exampleEn": "Do you know where the station is?"
+  },
+  {
+   "word": "trouver",
+   "gloss": "to find",
+   "example": "Je n'arrive pas à trouver mon sac.",
+   "exampleEn": "I can't find my bag."
+  },
+  {
+   "word": "trois",
+   "gloss": "three",
+   "example": "J'ai trois enfants.",
+   "exampleEn": "I have three children."
+  },
+  {
+   "word": "assez",
+   "gloss": "enough",
+   "example": "J'ai assez mangé.",
+   "exampleEn": "I've eaten enough."
+  },
+  {
+   "word": "famille",
+   "gloss": "family (f.)",
+   "example": "J'aime ma famille.",
+   "exampleEn": "I love my family."
+  },
+  {
+   "word": "dû",
+   "gloss": "had to / must have",
+   "example": "J'ai dû partir tôt.",
+   "exampleEn": "I had to leave early."
+  },
+  {
+   "word": "toutes",
+   "gloss": "all (f. pl.)",
+   "example": "Toutes les filles sont là.",
+   "exampleEn": "All the girls are here."
+  },
+  {
+   "word": "plaît",
+   "gloss": "pleases (it)",
+   "example": "Ça te plaît, ta nouvelle chambre ?",
+   "exampleEn": "Do you like your new room?"
+  },
+  {
+   "word": "pourrait",
+   "gloss": "could (he/she/it)",
+   "example": "Il pourrait pleuvoir demain.",
+   "exampleEn": "It could rain tomorrow."
+  },
+  {
+   "word": "travail",
+   "gloss": "work / job (m.)",
+   "example": "Je vais au travail en bus.",
+   "exampleEn": "I go to work by bus."
+  },
+  {
+   "word": "pris",
+   "gloss": "taken",
+   "example": "J'ai pris le train ce matin.",
+   "exampleEn": "I took the train this morning."
+  },
+  {
+   "word": "pu",
+   "gloss": "been able to",
+   "example": "Je n'ai pas pu dormir.",
+   "exampleEn": "I couldn't sleep."
+  },
+  {
+   "word": "tête",
+   "gloss": "head (f.)",
+   "example": "J'ai mal à la tête.",
+   "exampleEn": "I have a headache."
+  },
+  {
+   "word": "quelle",
+   "gloss": "which / what (f.)",
+   "example": "Tu sais quelle heure il est ?",
+   "exampleEn": "Do you know what time it is?"
+  },
+  {
+   "word": "sait",
+   "gloss": "knows (he/she/it)",
+   "example": "Elle sait très bien nager.",
+   "exampleEn": "She knows how to swim very well."
+  },
+  {
+   "word": "appelle",
+   "gloss": "(I) call / am named (je m'___)",
+   "example": "Je m'appelle Marie.",
+   "exampleEn": "My name is Marie."
+  },
+  {
+   "word": "quelques",
+   "gloss": "a few",
+   "example": "J'ai quelques questions.",
+   "exampleEn": "I have a few questions."
+  },
+  {
+   "word": "faites",
+   "gloss": "(you formal) do / make",
+   "example": "Qu'est-ce que vous faites ?",
+   "exampleEn": "What are you doing?"
+  },
+  {
+   "word": "partir",
+   "gloss": "to leave / go away",
+   "example": "Je dois partir maintenant.",
+   "exampleEn": "I have to leave now."
+  },
+  {
+   "word": "vite",
+   "gloss": "fast / quickly",
+   "example": "Viens vite, le bus arrive !",
+   "exampleEn": "Come quickly, the bus is coming!"
+  },
+  {
+   "word": "arrête",
+   "gloss": "stop! (tu)",
+   "example": "Arrête, c'est pas drôle !",
+   "exampleEn": "Stop, it's not funny!"
+  },
+  {
+   "word": "seule",
+   "gloss": "alone (f.)",
+   "example": "Elle habite seule avec son chat.",
+   "exampleEn": "She lives alone with her cat."
+  },
+  {
+   "word": "serait",
+   "gloss": "would be (it/he/she)",
+   "example": "Ce serait super de te voir.",
+   "exampleEn": "It would be great to see you."
+  },
+  {
+   "word": "voiture",
+   "gloss": "car (f.)",
+   "example": "Ma voiture est rouge.",
+   "exampleEn": "My car is red."
+  },
+  {
+   "word": "enfants",
+   "gloss": "children (m. pl.)",
+   "example": "Les enfants jouent dehors.",
+   "exampleEn": "The children are playing outside."
+  },
+  {
+   "word": "tuer",
+   "gloss": "to kill",
+   "example": "Ce travail va me tuer !",
+   "exampleEn": "This job is going to kill me!"
+  },
+  {
+   "word": "pendant",
+   "gloss": "during",
+   "example": "J'ai dormi pendant le film.",
+   "exampleEn": "I slept during the film."
+  },
+  {
+   "word": "idée",
+   "gloss": "idea (f.)",
+   "example": "C'est une bonne idée !",
+   "exampleEn": "That's a good idea!"
+  },
+  {
+   "word": "chance",
+   "gloss": "luck (f.)",
+   "example": "Bonne chance pour demain !",
+   "exampleEn": "Good luck for tomorrow!"
+  },
+  {
+   "word": "parle",
+   "gloss": "(I/he) speak(s)",
+   "example": "Il parle trois langues.",
+   "exampleEn": "He speaks three languages."
+  },
+  {
+   "word": "aurait",
+   "gloss": "would have (he/she/it)",
+   "example": "Il aurait aimé venir.",
+   "exampleEn": "He would have liked to come."
+  },
+  {
+   "word": "part",
+   "gloss": "share / piece (f.)",
+   "example": "Tu veux une part de gâteau ?",
+   "exampleEn": "Do you want a piece of cake?"
+  },
+  {
+   "word": "jours",
+   "gloss": "days (m. pl.)",
+   "example": "Je reste trois jours.",
+   "exampleEn": "I'm staying three days."
+  },
+  {
+   "word": "grand",
+   "gloss": "big / tall (m.)",
+   "example": "Mon frère est très grand.",
+   "exampleEn": "My brother is very tall."
+  },
+  {
+   "word": "aujourd'hui",
+   "gloss": "today",
+   "example": "Il fait beau aujourd'hui.",
+   "exampleEn": "The weather is nice today."
+  },
+  {
+   "word": "venir",
+   "gloss": "to come",
+   "example": "Tu veux venir avec moi ?",
+   "exampleEn": "Do you want to come with me?"
+  },
+  {
+   "word": "ami",
+   "gloss": "friend (m.)",
+   "example": "C'est mon meilleur ami.",
+   "exampleEn": "He's my best friend."
+  },
+  {
+   "word": "demain",
+   "gloss": "tomorrow",
+   "example": "On se voit demain matin ?",
+   "exampleEn": "Shall we meet tomorrow morning?"
+  },
+  {
+   "word": "tard",
+   "gloss": "late",
+   "example": "Il est tard, je vais dormir.",
+   "exampleEn": "It's late, I'm going to sleep."
+  },
+  {
+   "word": "puis",
+   "gloss": "then",
+   "example": "On mange, puis on sort.",
+   "exampleEn": "We eat, then we go out."
+  },
+  {
+   "word": "truc",
+   "gloss": "thing / stuff (m.)",
+   "example": "C'est quoi, ce truc ?",
+   "exampleEn": "What's this thing?"
+  },
+  {
+   "word": "passer",
+   "gloss": "to pass / to spend (time)",
+   "example": "Je vais passer chez toi.",
+   "exampleEn": "I'll stop by your place."
+  },
+  {
+   "word": "petite",
+   "gloss": "small / little (f.)",
+   "example": "C'est une petite ville.",
+   "exampleEn": "It's a small town."
+  },
+  {
+   "word": "tant",
+   "gloss": "so much / so many",
+   "example": "J'ai tant de travail !",
+   "exampleEn": "I have so much work!"
+  },
+  {
+   "word": "connais",
+   "gloss": "(I/you) know (someone)",
+   "example": "Tu connais mon frère ?",
+   "exampleEn": "Do you know my brother?"
+  },
+  {
+   "word": "combien",
+   "gloss": "how much / how many",
+   "example": "C'est combien, ce pain ?",
+   "exampleEn": "How much is this bread?"
+  },
+  {
+   "word": "mec",
+   "gloss": "dude / guy (m.)",
+   "example": "Ce mec est drôle.",
+   "exampleEn": "That guy is funny."
+  },
+  {
+   "word": "sens",
+   "gloss": "(I/you) feel",
+   "example": "Je me sens fatigué.",
+   "exampleEn": "I feel tired."
+  },
+  {
+   "word": "pouvez",
+   "gloss": "(you formal) can",
+   "example": "Vous pouvez répéter, s'il vous plaît ?",
+   "exampleEn": "Can you repeat that, please?"
+  },
+  {
+   "word": "porte",
+   "gloss": "door (f.)",
+   "example": "Ferme la porte, s'il te plaît.",
+   "exampleEn": "Close the door, please."
+  },
+  {
+   "word": "sortir",
+   "gloss": "to go out",
+   "example": "On va sortir ce soir.",
+   "exampleEn": "We're going out tonight."
+  },
+  {
+   "word": "super",
+   "gloss": "great / awesome",
+   "example": "C'est super, merci beaucoup !",
+   "exampleEn": "That's great, thanks a lot!"
+  },
+  {
+   "word": "heure",
+   "gloss": "hour / time (f.)",
+   "example": "À quelle heure tu pars ?",
+   "exampleEn": "What time are you leaving?"
+  },
+  {
+   "word": "contre",
+   "gloss": "against",
+   "example": "Je suis contre cette idée.",
+   "exampleEn": "I'm against this idea."
+  },
+  {
+   "word": "coup",
+   "gloss": "blow / hit (m.)",
+   "example": "Il m'a donné un coup.",
+   "exampleEn": "He hit me."
+  },
+  {
+   "word": "comprends",
+   "gloss": "(I/you) understand",
+   "example": "Je ne comprends pas.",
+   "exampleEn": "I don't understand."
+  },
+  {
+   "word": "entendu",
+   "gloss": "heard / agreed",
+   "example": "Tu as entendu ce bruit ?",
+   "exampleEn": "Did you hear that noise?"
+  },
+  {
+   "word": "vient",
+   "gloss": "comes (he/she/it)",
+   "example": "Elle vient de Paris.",
+   "exampleEn": "She comes from Paris."
+  },
+  {
+   "word": "allons",
+   "gloss": "let's go / (we) go",
+   "example": "Allons au parc cet après-midi !",
+   "exampleEn": "Let's go to the park this afternoon!"
+  },
+  {
+   "word": "ensemble",
+   "gloss": "together",
+   "example": "On travaille ensemble depuis un an.",
+   "exampleEn": "We've worked together for a year."
+  },
+  {
+   "word": "nouveau",
+   "gloss": "new (m.)",
+   "example": "J'ai un nouveau vélo.",
+   "exampleEn": "I have a new bike."
+  },
+  {
+   "word": "amour",
+   "gloss": "love (m.)",
+   "example": "C'est une histoire d'amour.",
+   "exampleEn": "It's a love story."
+  },
+  {
+   "word": "importe",
+   "gloss": "matters (it)",
+   "example": "Peu importe, on y va.",
+   "exampleEn": "Never mind, let's go."
+  },
+  {
+   "word": "sang",
+   "gloss": "blood (m.)",
+   "example": "Il y a du sang sur ta main.",
+   "exampleEn": "There's blood on your hand."
+  },
+  {
+   "word": "désolée",
+   "gloss": "sorry (f.)",
+   "example": "Je suis désolée, madame.",
+   "exampleEn": "I'm sorry, madam."
+  },
+  {
+   "word": "cas",
+   "gloss": "situation / instance (m.)",
+   "example": "Dans ce cas, je reste.",
+   "exampleEn": "In that case, I'm staying."
+  },
+  {
+   "word": "rester",
+   "gloss": "to stay",
+   "example": "Je veux rester ici.",
+   "exampleEn": "I want to stay here."
+  },
+  {
+   "word": "amis",
+   "gloss": "friends (m. pl.)",
+   "example": "Je sors avec mes amis.",
+   "exampleEn": "I'm going out with my friends."
+  },
+  {
+   "word": "prends",
+   "gloss": "(I/you) take",
+   "example": "Je prends un café.",
+   "exampleEn": "I'll have a coffee."
+  },
+  {
+   "word": "fini",
+   "gloss": "done / over",
+   "example": "J'ai fini mes devoirs.",
+   "exampleEn": "I've finished my homework."
+  },
+  {
+   "word": "hommes",
+   "gloss": "men (m. pl.)",
+   "example": "Deux hommes sont entrés.",
+   "exampleEn": "Two men came in."
+  },
+  {
+   "word": "tué",
+   "gloss": "killed",
+   "example": "Il a tué une mouche.",
+   "exampleEn": "He killed a fly."
+  },
+  {
+   "word": "question",
+   "gloss": "query (f.)",
+   "example": "J'ai une question.",
+   "exampleEn": "I have a question."
+  },
+  {
+   "word": "partie",
+   "gloss": "part / game (f.)",
+   "example": "On fait une partie de cartes ?",
+   "exampleEn": "Shall we play a game of cards?"
+  },
+  {
+   "word": "histoire",
+   "gloss": "story / history (f.)",
+   "example": "Raconte-moi une histoire, papa.",
+   "exampleEn": "Tell me a story, Dad."
+  },
+  {
+   "word": "devrais",
+   "gloss": "(I/you) should",
+   "example": "Tu devrais dormir un peu.",
+   "exampleEn": "You should sleep a little."
+  },
+  {
+   "word": "aide",
+   "gloss": "help (f.) / helps",
+   "example": "Merci pour ton aide.",
+   "exampleEn": "Thanks for your help."
+  },
+  {
+   "word": "dernière",
+   "gloss": "last (f.)",
+   "example": "C'est la dernière fois.",
+   "exampleEn": "It's the last time."
+  },
+  {
+   "word": "demande",
+   "gloss": "(I) ask / request (f.)",
+   "example": "Je demande juste ton avis.",
+   "exampleEn": "I'm just asking your opinion."
+  },
+  {
+   "word": "chercher",
+   "gloss": "to look for",
+   "example": "Je dois chercher un appartement.",
+   "exampleEn": "I have to look for an apartment."
+  },
+  {
+   "word": "pensais",
+   "gloss": "(I/you) thought",
+   "example": "Je pensais que tu dormais.",
+   "exampleEn": "I thought you were sleeping."
+  },
+  {
+   "word": "genre",
+   "gloss": "kind / type (m.)",
+   "example": "Quel genre de musique tu aimes ?",
+   "exampleEn": "What kind of music do you like?"
+  },
+  {
+   "word": "seulement",
+   "gloss": "only",
+   "example": "J'ai seulement dix euros.",
+   "exampleEn": "I only have ten euros."
+  },
+  {
+   "word": "police",
+   "gloss": "police (f.)",
+   "example": "Vite, appelle la police !",
+   "exampleEn": "Quick, call the police!"
+  },
+  {
+   "word": "mois",
+   "gloss": "month (m.)",
+   "example": "Je pars dans un mois.",
+   "exampleEn": "I'm leaving in a month."
+  },
+  {
+   "word": "frère",
+   "gloss": "brother (m.)",
+   "example": "Mon frère habite à Lyon.",
+   "exampleEn": "My brother lives in Lyon."
+  },
+  {
+   "word": "laisser",
+   "gloss": "to let / to leave",
+   "example": "Tu peux laisser la porte ouverte.",
+   "exampleEn": "You can leave the door open."
+  },
+  {
+   "word": "aucun",
+   "gloss": "no / none (m.)",
+   "example": "Je n'ai aucun problème.",
+   "exampleEn": "I have no problem."
+  },
+  {
+   "word": "mettre",
+   "gloss": "to put",
+   "example": "Tu peux mettre ça sur la table.",
+   "exampleEn": "You can put that on the table."
+  },
+  {
+   "word": "eux",
+   "gloss": "them (m.)",
+   "example": "Je vais au cinéma avec eux.",
+   "exampleEn": "I'm going to the cinema with them."
+  },
+  {
+   "word": "laisse",
+   "gloss": "let / leave (tu)",
+   "example": "Laisse-moi tranquille, s'il te plaît !",
+   "exampleEn": "Leave me alone, please!"
+  },
+  {
+   "word": "chaque",
+   "gloss": "each",
+   "example": "Je cours chaque matin.",
+   "exampleEn": "I run every morning."
+  },
+  {
+   "word": "ville",
+   "gloss": "city / town (f.)",
+   "example": "J'habite en ville.",
+   "exampleEn": "I live in town."
+  },
+  {
+   "word": "arrivé",
+   "gloss": "arrived / happened",
+   "example": "Qu'est-ce qui est arrivé ?",
+   "exampleEn": "What happened?"
+  },
+  {
+   "word": "devrait",
+   "gloss": "should (he/she/it)",
+   "example": "Il devrait arriver bientôt.",
+   "exampleEn": "He should arrive soon."
+  },
+  {
+   "word": "parlé",
+   "gloss": "spoken / talked",
+   "example": "J'ai parlé avec ta mère.",
+   "exampleEn": "I talked with your mother."
+  },
+  {
+   "word": "avez-vous",
+   "gloss": "do you have? (formal)",
+   "example": "Avez-vous une chambre libre ?",
+   "exampleEn": "Do you have a free room?"
+  },
+  {
+   "word": "vont",
+   "gloss": "(they) go / are going",
+   "example": "Ils vont à la plage.",
+   "exampleEn": "They're going to the beach."
+  },
+  {
+   "word": "longtemps",
+   "gloss": "a long time",
+   "example": "J'ai attendu longtemps.",
+   "exampleEn": "I waited a long time."
+  },
+  {
+   "word": "aucune",
+   "gloss": "no / none (f.)",
+   "example": "Je n'ai aucune idée.",
+   "exampleEn": "I have no idea."
+  },
+  {
+   "word": "heures",
+   "gloss": "hours / o'clock (f. pl.)",
+   "example": "Il est trois heures.",
+   "exampleEn": "It's three o'clock."
+  },
+  {
+   "word": "bébé",
+   "gloss": "baby (m.)",
+   "example": "Le bébé dort dans sa chambre.",
+   "exampleEn": "The baby is sleeping in his room."
+  },
+  {
+   "word": "place",
+   "gloss": "seat / spot (f.)",
+   "example": "Cette place est libre ?",
+   "exampleEn": "Is this seat free?"
+  },
+  {
+   "word": "revoir",
+   "gloss": "to see again",
+   "example": "J'aimerais revoir ce film.",
+   "exampleEn": "I'd like to see this film again."
+  },
+  {
+   "word": "compris",
+   "gloss": "understood",
+   "example": "Tu as bien compris ?",
+   "exampleEn": "Did you understand properly?"
+  },
+  {
+   "word": "savais",
+   "gloss": "(I/you) knew",
+   "example": "Je ne savais pas.",
+   "exampleEn": "I didn't know."
+  },
+  {
+   "word": "étaient",
+   "gloss": "(they) were",
+   "example": "Ils étaient très contents.",
+   "exampleEn": "They were very happy."
+  },
+  {
+   "word": "attention",
+   "gloss": "watch out (f.)",
+   "example": "Attention, la route est glissante !",
+   "exampleEn": "Careful, the road is slippery!"
+  },
+  {
+   "word": "donner",
+   "gloss": "to give",
+   "example": "Je vais te donner mon numéro.",
+   "exampleEn": "I'll give you my number."
+  },
+  {
+   "word": "affaire",
+   "gloss": "matter / deal (f.)",
+   "example": "C'est une bonne affaire.",
+   "exampleEn": "It's a good deal."
+  },
+  {
+   "word": "endroit",
+   "gloss": "place / spot (m.)",
+   "example": "C'est un bel endroit.",
+   "exampleEn": "It's a beautiful place."
+  },
+  {
+   "word": "pourrais",
+   "gloss": "(I/you) could",
+   "example": "Tu pourrais m'aider ?",
+   "exampleEn": "Could you help me?"
+  },
+  {
+   "word": "corps",
+   "gloss": "body (m.)",
+   "example": "J'ai mal partout dans le corps.",
+   "exampleEn": "My whole body aches."
+  },
+  {
+   "word": "façon",
+   "gloss": "way (f.)",
+   "example": "C'est la meilleure façon.",
+   "exampleEn": "It's the best way."
+  },
+  {
+   "word": "donné",
+   "gloss": "given",
+   "example": "Il m'a donné un livre.",
+   "exampleEn": "He gave me a book."
+  },
+  {
+   "word": "est-il",
+   "gloss": "is it / is he?",
+   "example": "Où est-il en ce moment ?",
+   "exampleEn": "Where is he right now?"
+  },
+  {
+   "word": "voici",
+   "gloss": "here is / here are",
+   "example": "Voici ma sœur, elle s'appelle Léa.",
+   "exampleEn": "This is my sister, her name is Léa."
+  },
+  {
+   "word": "train",
+   "gloss": "in the middle of (en ___ de)",
+   "example": "Je suis en train de manger.",
+   "exampleEn": "I'm eating right now."
+  },
+  {
+   "word": "écoute",
+   "gloss": "listen! (tu)",
+   "example": "Écoute, j'ai une idée.",
+   "exampleEn": "Listen, I have an idea."
+  },
+  {
+   "word": "yeux",
+   "gloss": "eyes (m. pl.)",
+   "example": "Elle a les yeux bleus.",
+   "exampleEn": "She has blue eyes."
+  },
+  {
+   "word": "trouve",
+   "gloss": "(I) find / think",
+   "example": "Je trouve ça très beau.",
+   "exampleEn": "I find that very beautiful."
+  },
+  {
+   "word": "pouvoir",
+   "gloss": "to be able to",
+   "example": "Je voudrais pouvoir t'aider.",
+   "exampleEn": "I'd like to be able to help you."
+  },
+  {
+   "word": "type",
+   "gloss": "fellow / guy (m.)",
+   "example": "C'est un type bizarre.",
+   "exampleEn": "He's a weird guy."
+  },
+  {
+   "word": "perdu",
+   "gloss": "lost",
+   "example": "J'ai perdu mon téléphone.",
+   "exampleEn": "I lost my phone."
+  },
+  {
+   "word": "premier",
+   "gloss": "first (m.)",
+   "example": "C'est mon premier jour.",
+   "exampleEn": "It's my first day."
+  },
+  {
+   "word": "première",
+   "gloss": "first (f.)",
+   "example": "C'est la première fois.",
+   "exampleEn": "It's the first time."
+  },
+  {
+   "word": "côté",
+   "gloss": "side (m.)",
+   "example": "Il habite à côté.",
+   "exampleEn": "He lives next door."
+  },
+  {
+   "word": "point",
+   "gloss": "dot / period (m.)",
+   "example": "Mets un point à la fin.",
+   "exampleEn": "Put a period at the end."
+  },
+  {
+   "word": "tellement",
+   "gloss": "so / so much",
+   "example": "Je suis tellement fatigué.",
+   "exampleEn": "I'm so tired."
+  },
+  {
+   "word": "main",
+   "gloss": "hand (f.)",
+   "example": "Donne-moi la main pour traverser.",
+   "exampleEn": "Give me your hand to cross."
+  },
+  {
+   "word": "tiens",
+   "gloss": "here! / (I) hold",
+   "example": "Tiens, c'est pour toi.",
+   "exampleEn": "Here, this is for you."
+  },
+  {
+   "word": "sois",
+   "gloss": "be! (tu)",
+   "example": "Sois gentil avec ta sœur.",
+   "exampleEn": "Be nice to your sister."
+  },
+  {
+   "word": "enfant",
+   "gloss": "child (m./f.)",
+   "example": "C'est un enfant très calme.",
+   "exampleEn": "He's a very calm child."
+  },
+  {
+   "word": "vieux",
+   "gloss": "old (m.)",
+   "example": "Mon chien est vieux.",
+   "exampleEn": "My dog is old."
+  },
+  {
+   "word": "matin",
+   "gloss": "morning (m.)",
+   "example": "Je me lève tôt le matin.",
+   "exampleEn": "I get up early in the morning."
+  },
+  {
+   "word": "venu",
+   "gloss": "came / come (past participle)",
+   "example": "Il est venu hier.",
+   "exampleEn": "He came yesterday."
+  },
+  {
+   "word": "pardon",
+   "gloss": "sorry / excuse me",
+   "example": "Pardon, je ne savais pas.",
+   "exampleEn": "Sorry, I didn't know."
+  },
+  {
+   "word": "là-bas",
+   "gloss": "over there",
+   "example": "Le café est là-bas.",
+   "exampleEn": "The café is over there."
+  },
+  {
+   "word": "suite",
+   "gloss": "right away (tout de ___)",
+   "example": "Viens ici tout de suite !",
+   "exampleEn": "Come here right now!"
+  },
+  {
+   "word": "minutes",
+   "gloss": "mins (f. pl.)",
+   "example": "J'arrive dans dix minutes.",
+   "exampleEn": "I'll be there in ten minutes."
+  },
+  {
+   "word": "demandé",
+   "gloss": "asked",
+   "example": "Je lui ai demandé son nom.",
+   "exampleEn": "I asked him his name."
+  },
+  {
+   "word": "venez",
+   "gloss": "(you formal) come",
+   "example": "Vous venez avec nous ?",
+   "exampleEn": "Are you coming with us?"
+  },
+  {
+   "word": "devant",
+   "gloss": "in front (of)",
+   "example": "Je t'attends devant la gare.",
+   "exampleEn": "I'll wait for you in front of the station."
+  },
+  {
+   "word": "enfin",
+   "gloss": "finally / at last",
+   "example": "Enfin, tu es là !",
+   "exampleEn": "Finally, you're here!"
+  },
+  {
+   "word": "arrêter",
+   "gloss": "to stop",
+   "example": "Je dois arrêter de fumer.",
+   "exampleEn": "I have to stop smoking."
+  },
+  {
+   "word": "cause",
+   "gloss": "due to (à ___ de)",
+   "example": "Je suis en retard à cause du bus.",
+   "exampleEn": "I'm late because of the bus."
+  },
+  {
+   "word": "nouvelle",
+   "gloss": "new (f.)",
+   "example": "J'ai une nouvelle voiture.",
+   "exampleEn": "I have a new car."
+  },
+  {
+   "word": "attendez",
+   "gloss": "wait! (formal)",
+   "example": "Attendez, s'il vous plaît.",
+   "exampleEn": "Wait, please."
+  },
+  {
+   "word": "chambre",
+   "gloss": "bedroom (f.)",
+   "example": "Ma chambre est petite.",
+   "exampleEn": "My bedroom is small."
+  },
+  {
+   "word": "droit",
+   "gloss": "right (m.) / straight",
+   "example": "Tu n'as pas le droit !",
+   "exampleEn": "You're not allowed!"
+  },
+  {
+   "word": "parti",
+   "gloss": "left / gone (est ___)",
+   "example": "Il est parti ce matin.",
+   "exampleEn": "He left this morning."
+  },
+  {
+   "word": "mis",
+   "gloss": "put (past participle)",
+   "example": "J'ai mis la clé sur la table.",
+   "exampleEn": "I put the key on the table."
+  },
+  {
+   "word": "eau",
+   "gloss": "water (f.)",
+   "example": "Je voudrais un verre d'eau.",
+   "exampleEn": "I'd like a glass of water."
+  },
+  {
+   "word": "compte",
+   "gloss": "account (m.)",
+   "example": "J'ai un compte en banque.",
+   "exampleEn": "I have a bank account."
+  },
+  {
+   "word": "dirait",
+   "gloss": "would say / looks like (on ___)",
+   "example": "On dirait qu'il va pleuvoir.",
+   "exampleEn": "It looks like it's going to rain."
+  },
+  {
+   "word": "terre",
+   "gloss": "earth / ground (f.)",
+   "example": "Le livre est tombé par terre.",
+   "exampleEn": "The book fell on the floor."
+  },
+  {
+   "word": "belle",
+   "gloss": "beautiful (f.)",
+   "example": "Elle est très belle.",
+   "exampleEn": "She's very beautiful."
+  },
+  {
+   "word": "espère",
+   "gloss": "(I) hope",
+   "example": "J'espère que tu vas bien.",
+   "exampleEn": "I hope you're well."
+  },
+  {
+   "word": "aimerais",
+   "gloss": "(I/you) would love",
+   "example": "J'aimerais aller en France.",
+   "exampleEn": "I'd love to go to France."
+  },
+  {
+   "word": "loin",
+   "gloss": "far",
+   "example": "C'est loin d'ici ?",
+   "exampleEn": "Is it far from here?"
+  },
+  {
+   "word": "as-tu",
+   "gloss": "do you have? (tu)",
+   "example": "As-tu faim ce soir ?",
+   "exampleEn": "Are you hungry tonight?"
+  },
+  {
+   "word": "mari",
+   "gloss": "husband (m.)",
+   "example": "Mon mari travaille à Paris.",
+   "exampleEn": "My husband works in Paris."
+  },
+  {
+   "word": "donne",
+   "gloss": "give! / (I) give",
+   "example": "Donne-moi ton sac, je t'aide.",
+   "exampleEn": "Give me your bag, I'll help you."
+  },
+  {
+   "word": "fin",
+   "gloss": "end (f.)",
+   "example": "C'est la fin du film.",
+   "exampleEn": "It's the end of the film."
+  },
+  {
+   "word": "croire",
+   "gloss": "to believe",
+   "example": "Je n'arrive pas à y croire !",
+   "exampleEn": "I can't believe it!"
+  },
+  {
+   "word": "aura",
+   "gloss": "will have (he/she/it)",
+   "example": "Il aura dix ans demain.",
+   "exampleEn": "He'll be ten tomorrow."
+  },
+  {
+   "word": "gros",
+   "gloss": "big / fat (m.)",
+   "example": "C'est un gros chien.",
+   "exampleEn": "It's a big dog."
+  },
+  {
+   "word": "boulot",
+   "gloss": "job (m., informal)",
+   "example": "Je cherche du boulot.",
+   "exampleEn": "I'm looking for a job."
+  },
+  {
+   "word": "plutôt",
+   "gloss": "rather",
+   "example": "Je vais plutôt prendre un thé.",
+   "exampleEn": "I'll have tea instead."
+  },
+  {
+   "word": "chérie",
+   "gloss": "darling (f.)",
+   "example": "Bonne nuit, ma chérie.",
+   "exampleEn": "Good night, my darling."
+  },
+  {
+   "word": "prêt",
+   "gloss": "ready (m.)",
+   "example": "Tu es prêt ? On part.",
+   "exampleEn": "Are you ready? We're leaving."
+  },
+  {
+   "word": "filles",
+   "gloss": "girls / daughters (f. pl.)",
+   "example": "J'ai deux filles.",
+   "exampleEn": "I have two daughters."
+  },
+  {
+   "word": "bureau",
+   "gloss": "office / desk (m.)",
+   "example": "Je suis au bureau.",
+   "exampleEn": "I'm at the office."
+  },
+  {
+   "word": "mourir",
+   "gloss": "to die",
+   "example": "Je ne veux pas mourir.",
+   "exampleEn": "I don't want to die."
+  },
+  {
+   "word": "hier",
+   "gloss": "yesterday",
+   "example": "Je l'ai vu hier.",
+   "exampleEn": "I saw him yesterday."
+  },
+  {
+   "word": "possible",
+   "gloss": "doable / feasible",
+   "example": "C'est possible demain ?",
+   "exampleEn": "Is tomorrow possible?"
+  },
+  {
+   "word": "jouer",
+   "gloss": "to play",
+   "example": "Les enfants veulent jouer.",
+   "exampleEn": "The children want to play."
+  },
+  {
+   "word": "demander",
+   "gloss": "to ask",
+   "example": "Je vais demander à mon père.",
+   "exampleEn": "I'll ask my father."
+  },
+  {
+   "word": "celui",
+   "gloss": "the one (m.)",
+   "example": "Je préfère celui-ci, il est moins cher.",
+   "exampleEn": "I prefer this one, it's cheaper."
+  },
+  {
+   "word": "voulait",
+   "gloss": "wanted (he/she/it)",
+   "example": "Il voulait partir tout de suite.",
+   "exampleEn": "He wanted to leave right away."
+  },
+  {
+   "word": "beau",
+   "gloss": "handsome / nice (m.)",
+   "example": "Il fait beau aujourd'hui.",
+   "exampleEn": "The weather is nice today."
+  },
+  {
+   "word": "jeune",
+   "gloss": "young",
+   "example": "Elle est très jeune.",
+   "exampleEn": "She's very young."
+  },
+  {
+   "word": "dehors",
+   "gloss": "outside",
+   "example": "Il fait froid dehors.",
+   "exampleEn": "It's cold outside."
+  },
+  {
+   "word": "docteur",
+   "gloss": "doctor (m., as a title)",
+   "example": "Je dois voir le docteur.",
+   "exampleEn": "I need to see the doctor."
+  },
+  {
+   "word": "a-t-il",
+   "gloss": "has he? / does he have?",
+   "example": "Quel âge a-t-il, ton fils ?",
+   "exampleEn": "How old is your son?"
+  },
+  {
+   "word": "confiance",
+   "gloss": "trust (f.)",
+   "example": "J'ai confiance en toi.",
+   "exampleEn": "I trust you."
+  },
+  {
+   "word": "appeler",
+   "gloss": "to call",
+   "example": "Je vais appeler ma mère.",
+   "exampleEn": "I'm going to call my mother."
+  },
+  {
+   "word": "années",
+   "gloss": "years (f. pl.)",
+   "example": "J'ai habité là pendant des années.",
+   "exampleEn": "I lived there for years."
+  },
+  {
+   "word": "vérité",
+   "gloss": "truth (f.)",
+   "example": "Je veux savoir la vérité.",
+   "exampleEn": "I want to know the truth."
+  },
+  {
+   "word": "école",
+   "gloss": "school (f.)",
+   "example": "Mon fils va à l'école.",
+   "exampleEn": "My son goes to school."
+  },
+  {
+   "word": "chef",
+   "gloss": "boss / chef (m.)",
+   "example": "Mon chef est sympa.",
+   "exampleEn": "My boss is nice."
+  },
+  {
+   "word": "femmes",
+   "gloss": "women (f. pl.)",
+   "example": "Trois femmes attendent dehors.",
+   "exampleEn": "Three women are waiting outside."
+  },
+  {
+   "word": "propos",
+   "gloss": "about (à ___ de)",
+   "example": "C'est à propos de ton frère.",
+   "exampleEn": "It's about your brother."
+  },
+  {
+   "word": "semaine",
+   "gloss": "week (f.)",
+   "example": "À la semaine prochaine !",
+   "exampleEn": "See you next week!"
+  },
+  {
+   "word": "vivre",
+   "gloss": "to live",
+   "example": "Je veux vivre au bord de la mer.",
+   "exampleEn": "I want to live by the sea."
+  },
+  {
+   "word": "regardez",
+   "gloss": "look! (formal)",
+   "example": "Regardez, il pleut encore !",
+   "exampleEn": "Look, it's raining again!"
+  },
+  {
+   "word": "feu",
+   "gloss": "fire (m.)",
+   "example": "Attention au feu, c'est chaud !",
+   "exampleEn": "Careful with the fire, it's hot!"
+  },
+  {
+   "word": "journée",
+   "gloss": "(whole) day (f.)",
+   "example": "Bonne journée et à demain !",
+   "exampleEn": "Have a nice day, see you tomorrow!"
+  },
+  {
+   "word": "madame",
+   "gloss": "madam / Mrs. (f.)",
+   "example": "Merci beaucoup, madame, au revoir.",
+   "exampleEn": "Thank you very much, madam, goodbye."
+  },
+  {
+   "word": "téléphone",
+   "gloss": "phone (m.)",
+   "example": "Où est mon téléphone ?",
+   "exampleEn": "Where's my phone?"
+  },
+  {
+   "word": "près",
+   "gloss": "near",
+   "example": "J'habite près d'ici.",
+   "exampleEn": "I live near here."
+  },
+  {
+   "word": "affaires",
+   "gloss": "things / business (f. pl.)",
+   "example": "Range tes affaires, s'il te plaît !",
+   "exampleEn": "Put your things away, please!"
+  },
+  {
+   "word": "meilleur",
+   "gloss": "best / better (m.)",
+   "example": "C'est mon meilleur ami.",
+   "exampleEn": "He's my best friend."
+  },
+  {
+   "word": "devez",
+   "gloss": "(you formal) must",
+   "example": "Vous devez signer ici.",
+   "exampleEn": "You have to sign here."
+  },
+  {
+   "word": "dessus",
+   "gloss": "on top / on it",
+   "example": "Mets ton nom dessus.",
+   "exampleEn": "Put your name on it."
+  },
+  {
+   "word": "mains",
+   "gloss": "hands (f. pl.)",
+   "example": "Lave-toi les mains avant de manger !",
+   "exampleEn": "Wash your hands before eating!"
+  },
+  {
+   "word": "penses",
+   "gloss": "(you) think (tu)",
+   "example": "Qu'est-ce que tu en penses ?",
+   "exampleEn": "What do you think of it?"
+  },
+  {
+   "word": "prie",
+   "gloss": "(I) pray / beg",
+   "example": "Je vous en prie.",
+   "exampleEn": "You're welcome."
+  },
+  {
+   "word": "équipe",
+   "gloss": "team (f.)",
+   "example": "Notre équipe a gagné !",
+   "exampleEn": "Our team won!"
+  },
+  {
+   "word": "vas-y",
+   "gloss": "go ahead! / go on!",
+   "example": "Vas-y, je te regarde.",
+   "exampleEn": "Go ahead, I'm watching you."
+  },
+  {
+   "word": "grande",
+   "gloss": "big / tall (f.)",
+   "example": "Ma sœur est grande.",
+   "exampleEn": "My sister is tall."
+  },
+  {
+   "word": "manger",
+   "gloss": "to eat",
+   "example": "On va manger au restaurant.",
+   "exampleEn": "We're going to eat at a restaurant."
+  },
+  {
+   "word": "arriver",
+   "gloss": "to arrive / to happen",
+   "example": "Je vais arriver en retard.",
+   "exampleEn": "I'm going to arrive late."
+  },
+  {
+   "word": "dur",
+   "gloss": "hard (m.)",
+   "example": "C'est dur, le français !",
+   "exampleEn": "French is hard!"
+  },
+  {
+   "word": "guerre",
+   "gloss": "war (f.)",
+   "example": "Mon grand-père a fait la guerre.",
+   "exampleEn": "My grandfather fought in the war."
+  },
+  {
+   "word": "ait",
+   "gloss": "have (subjunctive, he/she/it)",
+   "example": "Je veux qu'il ait du temps.",
+   "exampleEn": "I want him to have time."
+  },
+  {
+   "word": "appelé",
+   "gloss": "called",
+   "example": "Je t'ai appelé hier.",
+   "exampleEn": "I called you yesterday."
+  },
+  {
+   "word": "marche",
+   "gloss": "works / walks (it/he)",
+   "example": "Ma télé ne marche pas.",
+   "exampleEn": "My TV doesn't work."
+  },
+  {
+   "word": "sécurité",
+   "gloss": "safety / security (f.)",
+   "example": "Mets ta ceinture de sécurité.",
+   "exampleEn": "Put on your seat belt."
+  },
+  {
+   "word": "garçon",
+   "gloss": "boy (m.)",
+   "example": "C'est un garçon très gentil.",
+   "exampleEn": "He's a very nice boy."
+  },
+  {
+   "word": "essaie",
+   "gloss": "(I/he) try / tries",
+   "example": "J'essaie de dormir.",
+   "exampleEn": "I'm trying to sleep."
+  },
+  {
+   "word": "important",
+   "gloss": "significant / key (m.)",
+   "example": "C'est très important pour moi.",
+   "exampleEn": "It's very important to me."
+  },
+  {
+   "word": "dites",
+   "gloss": "(you formal) say / tell",
+   "example": "Qu'est-ce que vous dites ?",
+   "exampleEn": "What are you saying?"
+  },
+  {
+   "word": "exactement",
+   "gloss": "exactly",
+   "example": "C'est exactement ça !",
+   "exampleEn": "That's exactly it!"
+  },
+  {
+   "word": "font",
+   "gloss": "(they) do / make",
+   "example": "Qu'est-ce qu'ils font ?",
+   "exampleEn": "What are they doing?"
+  },
+  {
+   "word": "fort",
+   "gloss": "strong / loud (m.)",
+   "example": "Il est très fort.",
+   "exampleEn": "He's very strong."
+  },
+  {
+   "word": "presque",
+   "gloss": "almost",
+   "example": "J'ai presque fini.",
+   "exampleEn": "I'm almost done."
+  },
+  {
+   "word": "plein",
+   "gloss": "full (m.)",
+   "example": "Mon verre est plein.",
+   "exampleEn": "My glass is full."
+  },
+  {
+   "word": "derrière",
+   "gloss": "behind",
+   "example": "Le chat est derrière la porte.",
+   "exampleEn": "The cat is behind the door."
+  },
+  {
+   "word": "mariage",
+   "gloss": "wedding (m.)",
+   "example": "Le mariage est en juin.",
+   "exampleEn": "The wedding is in June."
+  },
+  {
+   "word": "parents",
+   "gloss": "mom and dad (m. pl.)",
+   "example": "Mes parents habitent à Lyon.",
+   "exampleEn": "My parents live in Lyon."
+  },
+  {
+   "word": "capitaine",
+   "gloss": "captain (m.)",
+   "example": "Le capitaine parle aux joueurs.",
+   "exampleEn": "The captain is talking to the players."
+  },
+  {
+   "word": "dernier",
+   "gloss": "last (m.)",
+   "example": "C'est le dernier bus.",
+   "exampleEn": "It's the last bus."
+  },
+  {
+   "word": "fou",
+   "gloss": "crazy (m.)",
+   "example": "Tu es fou, il fait froid !",
+   "exampleEn": "You're crazy, it's cold!"
+  },
+  {
+   "word": "ceux",
+   "gloss": "those (m. pl.)",
+   "example": "Je préfère ceux-là, ils sont jolis.",
+   "exampleEn": "I prefer those ones, they're pretty."
+  },
+  {
+   "word": "tomber",
+   "gloss": "to fall",
+   "example": "Attention, tu vas tomber !",
+   "exampleEn": "Careful, you're going to fall!"
+  },
+  {
+   "word": "attendre",
+   "gloss": "to wait",
+   "example": "Je vais t'attendre ici.",
+   "exampleEn": "I'll wait for you here."
+  },
+  {
+   "word": "vue",
+   "gloss": "view / sight (f.)",
+   "example": "La vue est magnifique.",
+   "exampleEn": "The view is magnificent."
+  },
+  {
+   "word": "pensé",
+   "gloss": "thought (past participle)",
+   "example": "J'ai pensé à toi.",
+   "exampleEn": "I thought of you."
+  },
+  {
+   "word": "souviens",
+   "gloss": "(I/you) remember (me/te)",
+   "example": "Je me souviens de toi.",
+   "exampleEn": "I remember you."
+  },
+  {
+   "word": "envie",
+   "gloss": "desire / want (f.)",
+   "example": "J'ai envie d'une glace.",
+   "exampleEn": "I feel like an ice cream."
+  },
+  {
+   "word": "fête",
+   "gloss": "party (f.)",
+   "example": "On fait une fête samedi.",
+   "exampleEn": "We're having a party on Saturday."
+  },
+  {
+   "word": "jeu",
+   "gloss": "game (m.)",
+   "example": "C'est un jeu très drôle.",
+   "exampleEn": "It's a very funny game."
+  },
+  {
+   "word": "génial",
+   "gloss": "awesome / great (m.)",
+   "example": "C'est génial, ton idée !",
+   "exampleEn": "Your idea is awesome!"
+  },
+  {
+   "word": "pays",
+   "gloss": "country (m.)",
+   "example": "La France est un beau pays.",
+   "exampleEn": "France is a beautiful country."
+  },
+  {
+   "word": "garde",
+   "gloss": "keep! / guard",
+   "example": "Garde la monnaie, merci.",
+   "exampleEn": "Keep the change, thanks."
+  },
+  {
+   "word": "cours",
+   "gloss": "class / lesson (m.)",
+   "example": "J'ai cours demain matin.",
+   "exampleEn": "I have class tomorrow morning."
+  },
+  {
+   "word": "bientôt",
+   "gloss": "soon",
+   "example": "À bientôt, et bon voyage !",
+   "exampleEn": "See you soon, and have a good trip!"
+  },
+  {
+   "word": "numéro",
+   "gloss": "number (m.)",
+   "example": "Quel est ton numéro ?",
+   "exampleEn": "What's your number?"
+  },
+  {
+   "word": "personnes",
+   "gloss": "persons / people (f. pl.)",
+   "example": "Nous sommes quatre personnes.",
+   "exampleEn": "There are four of us."
+  },
+  {
+   "word": "cinq",
+   "gloss": "five",
+   "example": "J'ai cinq euros.",
+   "exampleEn": "I have five euros."
+  },
+  {
+   "word": "parfait",
+   "gloss": "perfect (m.)",
+   "example": "C'est parfait, merci.",
+   "exampleEn": "It's perfect, thanks."
+  },
+  {
+   "word": "excusez-moi",
+   "gloss": "excuse me (formal)",
+   "example": "Excusez-moi, où est la gare ?",
+   "exampleEn": "Excuse me, where is the station?"
+  },
+  {
+   "word": "laissé",
+   "gloss": "left (behind) / let",
+   "example": "J'ai laissé mon sac au bureau.",
+   "exampleEn": "I left my bag at the office."
+  },
+  {
+   "word": "ainsi",
+   "gloss": "thus / like this",
+   "example": "C'est ainsi, on ne peut rien faire.",
+   "exampleEn": "That's how it is, we can't do anything."
+  },
+  {
+   "word": "retour",
+   "gloss": "return (m.)",
+   "example": "Bon retour à la maison !",
+   "exampleEn": "Have a safe trip home!"
+  },
+  {
+   "word": "semble",
+   "gloss": "seems (it)",
+   "example": "Il semble très fatigué ce soir.",
+   "exampleEn": "He seems very tired tonight."
+  },
+  {
+   "word": "autant",
+   "gloss": "as much / as many",
+   "example": "Je n'ai jamais autant mangé.",
+   "exampleEn": "I've never eaten so much."
+  },
+  {
+   "word": "peine",
+   "gloss": "trouble / effort (f.)",
+   "example": "Ce n'est pas la peine.",
+   "exampleEn": "It's not worth it."
+  },
+  {
+   "word": "minute",
+   "gloss": "sixty seconds (f.)",
+   "example": "Attends une minute, j'arrive !",
+   "exampleEn": "Wait a minute, I'm coming!"
+  },
+  {
+   "word": "essayé",
+   "gloss": "tried",
+   "example": "J'ai essayé, mais c'est difficile.",
+   "exampleEn": "I tried, but it's difficult."
+  },
+  {
+   "word": "plan",
+   "gloss": "scheme / map (m.)",
+   "example": "J'ai un plan.",
+   "exampleEn": "I have a plan."
+  },
+  {
+   "word": "instant",
+   "gloss": "brief moment (m.)",
+   "example": "Un instant, s'il vous plaît.",
+   "exampleEn": "One moment, please."
+  },
+  {
+   "word": "serai",
+   "gloss": "(I) will be",
+   "example": "Je serai là à huit heures.",
+   "exampleEn": "I'll be there at eight."
+  },
+  {
+   "word": "prison",
+   "gloss": "jail (f.)",
+   "example": "Il est en prison.",
+   "exampleEn": "He's in jail."
+  },
+  {
+   "word": "penser",
+   "gloss": "to think",
+   "example": "Je vais y penser.",
+   "exampleEn": "I'll think about it."
+  },
+  {
+   "word": "essayer",
+   "gloss": "to try",
+   "example": "Tu veux essayer ma veste ?",
+   "exampleEn": "Do you want to try my jacket?"
+  },
+  {
+   "word": "prend",
+   "gloss": "takes (he/she/it)",
+   "example": "Elle prend le métro.",
+   "exampleEn": "She takes the metro."
+  },
+  {
+   "word": "arme",
+   "gloss": "weapon (f.)",
+   "example": "Il a une arme !",
+   "exampleEn": "He has a weapon!"
+  },
+  {
+   "word": "mauvais",
+   "gloss": "bad (m.)",
+   "example": "C'est un mauvais film.",
+   "exampleEn": "It's a bad movie."
+  },
+  {
+   "word": "mot",
+   "gloss": "word (m.)",
+   "example": "Je ne connais pas ce mot.",
+   "exampleEn": "I don't know this word."
+  },
+  {
+   "word": "travailler",
+   "gloss": "to work",
+   "example": "Je dois travailler ce soir.",
+   "exampleEn": "I have to work tonight."
+  },
+  {
+   "word": "quatre",
+   "gloss": "four",
+   "example": "On est quatre à table.",
+   "exampleEn": "There are four of us at the table."
+  },
+  {
+   "word": "rentrer",
+   "gloss": "to go home / go back in",
+   "example": "Je vais rentrer tôt.",
+   "exampleEn": "I'm going to go home early."
+  },
+  {
+   "word": "regarder",
+   "gloss": "to watch / look at",
+   "example": "On va regarder un film.",
+   "exampleEn": "We're going to watch a film."
+  },
+  {
+   "word": "choix",
+   "gloss": "choice (m.)",
+   "example": "Je n'ai pas le choix.",
+   "exampleEn": "I don't have a choice."
+  },
+  {
+   "word": "êtes-vous",
+   "gloss": "are you? (formal)",
+   "example": "Où êtes-vous en ce moment ?",
+   "exampleEn": "Where are you right now?"
+  },
+  {
+   "word": "parfois",
+   "gloss": "sometimes",
+   "example": "Parfois, je cours le matin.",
+   "exampleEn": "Sometimes I run in the morning."
+  },
+  {
+   "word": "film",
+   "gloss": "movie (m.)",
+   "example": "Ce film est très drôle.",
+   "exampleEn": "This movie is very funny."
+  },
+  {
+   "word": "voyez",
+   "gloss": "(you formal) see",
+   "example": "Vous voyez la maison là-bas ?",
+   "exampleEn": "Do you see the house over there?"
+  },
+  {
+   "word": "faute",
+   "gloss": "fault / mistake (f.)",
+   "example": "C'est ma faute.",
+   "exampleEn": "It's my fault."
+  },
+  {
+   "word": "facile",
+   "gloss": "easy",
+   "example": "C'est facile, tu vas voir !",
+   "exampleEn": "It's easy, you'll see!"
+  },
+  {
+   "word": "croyais",
+   "gloss": "(I/you) believed",
+   "example": "Je croyais que tu étais parti.",
+   "exampleEn": "I thought you had left."
+  },
+  {
+   "word": "bas",
+   "gloss": "low / down",
+   "example": "Parle plus bas, s'il te plaît.",
+   "exampleEn": "Speak more quietly, please."
+  },
+  {
+   "word": "changer",
+   "gloss": "to change",
+   "example": "Je dois changer de chemise.",
+   "exampleEn": "I need to change my shirt."
+  },
+  {
+   "word": "entendre",
+   "gloss": "to hear",
+   "example": "J'ai du mal à t'entendre, parle plus fort.",
+   "exampleEn": "I can hardly hear you, speak louder."
+  },
+  {
+   "word": "plaisir",
+   "gloss": "pleasure (m.)",
+   "example": "Avec plaisir, je viens demain !",
+   "exampleEn": "With pleasure, I'll come tomorrow!"
+  },
+  {
+   "word": "heureux",
+   "gloss": "happy (m.)",
+   "example": "Je suis très heureux.",
+   "exampleEn": "I'm very happy."
+  },
+  {
+   "word": "entrer",
+   "gloss": "to enter / come in",
+   "example": "Tu peux entrer, la porte est ouverte.",
+   "exampleEn": "You can come in, the door is open."
+  },
+  {
+   "word": "voudrais",
+   "gloss": "(I/you) would like",
+   "example": "Je voudrais un café.",
+   "exampleEn": "I'd like a coffee."
+  },
+  {
+   "word": "es-tu",
+   "gloss": "are you? (tu)",
+   "example": "Où es-tu ? Je ne te vois pas.",
+   "exampleEn": "Where are you? I can't see you."
+  },
+  {
+   "word": "propre",
+   "gloss": "clean / own",
+   "example": "Ma chambre est propre.",
+   "exampleEn": "My room is clean."
+  },
+  {
+   "word": "étiez",
+   "gloss": "(you pl./formal) were",
+   "example": "Où étiez-vous hier soir ?",
+   "exampleEn": "Where were you last night?"
+  },
+  {
+   "word": "tour",
+   "gloss": "turn (m.)",
+   "example": "C'est ton tour.",
+   "exampleEn": "It's your turn."
+  },
+  {
+   "word": "fera",
+   "gloss": "will do / make (he/she/it)",
+   "example": "Il fera beau demain.",
+   "exampleEn": "It will be nice tomorrow."
+  },
+  {
+   "word": "ensuite",
+   "gloss": "then / next",
+   "example": "Ensuite, on va manger ensemble.",
+   "exampleEn": "Then we're going to eat together."
+  },
+  {
+   "word": "garder",
+   "gloss": "to keep",
+   "example": "Tu peux garder le secret ?",
+   "exampleEn": "Can you keep the secret?"
+  },
+  {
+   "word": "agent",
+   "gloss": "officer (m.)",
+   "example": "Merci beaucoup, monsieur l'agent.",
+   "exampleEn": "Thank you very much, officer."
+  },
+  {
+   "word": "allait",
+   "gloss": "was going (he/she)",
+   "example": "Elle allait partir sans moi.",
+   "exampleEn": "She was going to leave without me."
+  },
+  {
+   "word": "lit",
+   "gloss": "bed (m.) / reads",
+   "example": "Je suis déjà au lit.",
+   "exampleEn": "I'm already in bed."
+  },
+  {
+   "word": "travaille",
+   "gloss": "(I/he/she) work(s)",
+   "example": "Je travaille demain matin.",
+   "exampleEn": "I'm working tomorrow morning."
+  },
+  {
+   "word": "adore",
+   "gloss": "(I/he/she) love(s)",
+   "example": "J'adore ce film !",
+   "exampleEn": "I love this movie!"
+  },
+  {
+   "word": "amie",
+   "gloss": "friend (f.)",
+   "example": "C'est une amie d'enfance.",
+   "exampleEn": "She's a childhood friend."
+  },
+  {
+   "word": "rendre",
+   "gloss": "to give back",
+   "example": "Je dois te rendre ton livre.",
+   "exampleEn": "I have to give you back your book."
+  },
+  {
+   "word": "allons-y",
+   "gloss": "let's go",
+   "example": "Allons-y, on est en retard.",
+   "exampleEn": "Let's go, we're late."
+  },
+  {
+   "word": "route",
+   "gloss": "road (f.)",
+   "example": "La route est très longue.",
+   "exampleEn": "The road is very long."
+  },
+  {
+   "word": "lieu",
+   "gloss": "place (m.)",
+   "example": "La fête a lieu samedi soir.",
+   "exampleEn": "The party takes place on Saturday night."
+  },
+  {
+   "word": "année",
+   "gloss": "year (f.)",
+   "example": "Bonne année à tous !",
+   "exampleEn": "Happy New Year, everyone!"
+  },
+  {
+   "word": "voit",
+   "gloss": "sees (he/she/we)",
+   "example": "On se voit demain ?",
+   "exampleEn": "See you tomorrow?"
+  },
+  {
+   "word": "commence",
+   "gloss": "starts (it/he/she)",
+   "example": "Le film commence à huit heures.",
+   "exampleEn": "The movie starts at eight o'clock."
+  },
+  {
+   "word": "service",
+   "gloss": "service / favor (m.)",
+   "example": "Tu peux me rendre un service ?",
+   "exampleEn": "Can you do me a favor?"
+  },
+  {
+   "word": "devoir",
+   "gloss": "to have to / duty (m.)",
+   "example": "C'est mon devoir de t'aider.",
+   "exampleEn": "It's my duty to help you."
+  },
+  {
+   "word": "attend",
+   "gloss": "waits (he/she)",
+   "example": "Il attend le bus.",
+   "exampleEn": "He's waiting for the bus."
+  },
+  {
+   "word": "drôle",
+   "gloss": "funny",
+   "example": "Tu es vraiment très drôle.",
+   "exampleEn": "You're really very funny."
+  },
+  {
+   "word": "difficile",
+   "gloss": "difficult",
+   "example": "C'est trop difficile pour moi.",
+   "exampleEn": "It's too difficult for me."
+  },
+  {
+   "word": "sûre",
+   "gloss": "sure (f.)",
+   "example": "Tu es sûre de toi ?",
+   "exampleEn": "Are you sure of yourself?"
+  },
+  {
+   "word": "pire",
+   "gloss": "worse / worst",
+   "example": "C'est le pire jour de ma vie.",
+   "exampleEn": "It's the worst day of my life."
+  },
+  {
+   "word": "peuvent",
+   "gloss": "can (they)",
+   "example": "Ils peuvent venir ce soir.",
+   "exampleEn": "They can come tonight."
+  },
+  {
+   "word": "sujet",
+   "gloss": "topic / subject (m.)",
+   "example": "Changeons de sujet, d'accord ?",
+   "exampleEn": "Let's change the subject, okay?"
+  },
+  {
+   "word": "état",
+   "gloss": "state / condition (m.)",
+   "example": "La voiture est en bon état.",
+   "exampleEn": "The car is in good condition."
+  },
+  {
+   "word": "ceci",
+   "gloss": "this",
+   "example": "Prends ceci, c'est pour toi.",
+   "exampleEn": "Take this, it's for you."
+  },
+  {
+   "word": "impossible",
+   "gloss": "not possible",
+   "example": "C'est impossible, je suis désolé.",
+   "exampleEn": "It's impossible, I'm sorry."
+  },
+  {
+   "word": "sorte",
+   "gloss": "kind / sort (f.)",
+   "example": "C'est une sorte de gâteau.",
+   "exampleEn": "It's a kind of cake."
+  },
+  {
+   "word": "perdre",
+   "gloss": "to lose",
+   "example": "Je ne veux pas perdre.",
+   "exampleEn": "I don't want to lose."
+  },
+  {
+   "word": "dollars",
+   "gloss": "bucks (m. pl.)",
+   "example": "Ça coûte dix dollars.",
+   "exampleEn": "It costs ten dollars."
+  },
+  {
+   "word": "voulu",
+   "gloss": "wanted (past participle)",
+   "example": "Je n'ai pas voulu dire ça.",
+   "exampleEn": "I didn't mean to say that."
+  },
+  {
+   "word": "morte",
+   "gloss": "dead (f.)",
+   "example": "La plante est morte.",
+   "exampleEn": "The plant is dead."
+  },
+  {
+   "word": "ira",
+   "gloss": "will go (he/she/it)",
+   "example": "Ne t'inquiète pas, tout ira bien.",
+   "exampleEn": "Don't worry, everything will be fine."
+  },
+  {
+   "word": "faisait",
+   "gloss": "was doing (he/she)",
+   "example": "Qu'est-ce qu'il faisait ici ?",
+   "exampleEn": "What was he doing here?"
+  },
+  {
+   "word": "bizarre",
+   "gloss": "weird / strange",
+   "example": "C'est vraiment bizarre, non ?",
+   "exampleEn": "That's really weird, isn't it?"
+  },
+  {
+   "word": "oublié",
+   "gloss": "forgotten",
+   "example": "J'ai oublié mes clés.",
+   "exampleEn": "I forgot my keys."
+  },
+  {
+   "word": "arrêtez",
+   "gloss": "stop! (vous)",
+   "example": "Arrêtez de crier, s'il vous plaît !",
+   "exampleEn": "Stop shouting, please!"
+  },
+  {
+   "word": "ferai",
+   "gloss": "will do (I)",
+   "example": "Je le ferai demain.",
+   "exampleEn": "I'll do it tomorrow."
+  },
+  {
+   "word": "serais",
+   "gloss": "would be (I/you)",
+   "example": "Je serais content de venir.",
+   "exampleEn": "I would be happy to come."
+  },
+  {
+   "word": "tôt",
+   "gloss": "early",
+   "example": "Je me lève tôt le matin.",
+   "exampleEn": "I get up early in the morning."
+  },
+  {
+   "word": "inquiète",
+   "gloss": "worried (f.)",
+   "example": "Je suis inquiète pour lui.",
+   "exampleEn": "I'm worried about him."
+  },
+  {
+   "word": "payer",
+   "gloss": "to pay",
+   "example": "Je vais payer l'addition.",
+   "exampleEn": "I'm going to pay the bill."
+  },
+  {
+   "word": "dès",
+   "gloss": "as soon as / from",
+   "example": "Appelle-moi dès que possible.",
+   "exampleEn": "Call me as soon as possible."
+  },
+  {
+   "word": "pouvais",
+   "gloss": "could (I/you)",
+   "example": "Je ne pouvais pas dormir.",
+   "exampleEn": "I couldn't sleep."
+  },
+  {
+   "word": "reviens",
+   "gloss": "(I/you) come back",
+   "example": "Je reviens tout de suite.",
+   "exampleEn": "I'll be right back."
+  },
+  {
+   "word": "chien",
+   "gloss": "dog (m.)",
+   "example": "Mon chien est très gentil.",
+   "exampleEn": "My dog is very nice."
+  },
+  {
+   "word": "suffit",
+   "gloss": "(it) is enough",
+   "example": "Ça suffit maintenant !",
+   "exampleEn": "That's enough now!"
+  },
+  {
+   "word": "prenez",
+   "gloss": "take (vous)",
+   "example": "Prenez la première rue à droite.",
+   "exampleEn": "Take the first street on the right."
+  },
+  {
+   "word": "pensez",
+   "gloss": "think (vous)",
+   "example": "Qu'est-ce que vous pensez ?",
+   "exampleEn": "What do you think?"
+  },
+  {
+   "word": "café",
+   "gloss": "coffee (m.)",
+   "example": "Tu veux un café ?",
+   "exampleEn": "Do you want a coffee?"
+  },
+  {
+   "word": "calme",
+   "gloss": "calm",
+   "example": "Reste calme, tout va bien.",
+   "exampleEn": "Stay calm, everything's fine."
+  },
+  {
+   "word": "cherche",
+   "gloss": "(I/he/she) look(s) for",
+   "example": "Je cherche mes lunettes.",
+   "exampleEn": "I'm looking for my glasses."
+  },
+  {
+   "word": "montrer",
+   "gloss": "to show",
+   "example": "Je vais te montrer la maison.",
+   "exampleEn": "I'm going to show you the house."
+  },
+  {
+   "word": "parles",
+   "gloss": "speak (tu)",
+   "example": "Tu parles français ?",
+   "exampleEn": "Do you speak French?"
+  },
+  {
+   "word": "photo",
+   "gloss": "picture (f.)",
+   "example": "Prends une photo de nous !",
+   "exampleEn": "Take a picture of us!"
+  },
+  {
+   "word": "ferme",
+   "gloss": "close! (tu) / farm (f.)",
+   "example": "Ferme la porte, s'il te plaît.",
+   "exampleEn": "Close the door, please."
+  },
+  {
+   "word": "problèmes",
+   "gloss": "problems (m. pl.)",
+   "example": "J'ai beaucoup de problèmes.",
+   "exampleEn": "I have a lot of problems."
+  },
+  {
+   "word": "cœur",
+   "gloss": "heart (m.)",
+   "example": "Tu as un grand cœur.",
+   "exampleEn": "You have a big heart."
+  },
+  {
+   "word": "sûrement",
+   "gloss": "surely / probably",
+   "example": "Il est sûrement chez lui.",
+   "exampleEn": "He's probably at home."
+  },
+  {
+   "word": "verre",
+   "gloss": "glass (m.)",
+   "example": "Un verre d'eau, s'il vous plaît.",
+   "exampleEn": "A glass of water, please."
+  },
+  {
+   "word": "aimes",
+   "gloss": "love / like (tu)",
+   "example": "Tu aimes le chocolat ?",
+   "exampleEn": "Do you like chocolate?"
+  },
+  {
+   "word": "devons",
+   "gloss": "must (we)",
+   "example": "Nous devons partir maintenant.",
+   "exampleEn": "We must leave now."
+  },
+  {
+   "word": "veulent",
+   "gloss": "want (they)",
+   "example": "Les enfants veulent manger.",
+   "exampleEn": "The kids want to eat."
+  },
+  {
+   "word": "doute",
+   "gloss": "doubt (m.)",
+   "example": "Il n'y a aucun doute.",
+   "exampleEn": "There's no doubt."
+  },
+  {
+   "word": "musique",
+   "gloss": "music (f.)",
+   "example": "J'adore cette musique.",
+   "exampleEn": "I love this music."
+  },
+  {
+   "word": "courant",
+   "gloss": "current (m.) / (au courant = aware)",
+   "example": "Tu es au courant ?",
+   "exampleEn": "Do you know about it?"
+  },
+  {
+   "word": "sauf",
+   "gloss": "except",
+   "example": "Tout le monde est venu sauf lui.",
+   "exampleEn": "Everyone came except him."
+  },
+  {
+   "word": "moyen",
+   "gloss": "way / means (m.)",
+   "example": "Il n'y a pas d'autre moyen.",
+   "exampleEn": "There's no other way."
+  },
+  {
+   "word": "nouvelles",
+   "gloss": "news (f. pl.)",
+   "example": "Tu as des nouvelles de lui ?",
+   "exampleEn": "Have you heard from him?"
+  },
+  {
+   "word": "puis-je",
+   "gloss": "may I",
+   "example": "Puis-je vous aider ?",
+   "exampleEn": "May I help you?"
+  },
+  {
+   "word": "avis",
+   "gloss": "opinion (m.)",
+   "example": "À mon avis, c'est faux.",
+   "exampleEn": "In my opinion, it's wrong."
+  },
+  {
+   "word": "sauver",
+   "gloss": "to save",
+   "example": "Il faut sauver le chat.",
+   "exampleEn": "We have to save the cat."
+  },
+  {
+   "word": "hôpital",
+   "gloss": "hospital (m.)",
+   "example": "Elle est à l'hôpital.",
+   "exampleEn": "She's in the hospital."
+  },
+  {
+   "word": "questions",
+   "gloss": "queries (f. pl.)",
+   "example": "J'ai quelques questions pour vous.",
+   "exampleEn": "I have a few questions for you."
+  },
+  {
+   "word": "meurtre",
+   "gloss": "murder (m.)",
+   "example": "La police enquête sur un meurtre.",
+   "exampleEn": "The police are investigating a murder."
+  },
+  {
+   "word": "sérieux",
+   "gloss": "serious (m.)",
+   "example": "Tu es sérieux ?",
+   "exampleEn": "Are you serious?"
+  },
+  {
+   "word": "seconde",
+   "gloss": "second (f.)",
+   "example": "Une seconde, s'il te plaît.",
+   "exampleEn": "One second, please."
+  },
+  {
+   "word": "trucs",
+   "gloss": "things / stuff (m. pl.)",
+   "example": "J'ai plein de trucs à faire.",
+   "exampleEn": "I have lots of stuff to do."
+  },
+  {
+   "word": "comprendre",
+   "gloss": "to understand",
+   "example": "C'est difficile à comprendre.",
+   "exampleEn": "It's hard to understand."
+  },
+  {
+   "word": "allais",
+   "gloss": "was going (I/you)",
+   "example": "J'allais t'appeler.",
+   "exampleEn": "I was going to call you."
+  },
+  {
+   "word": "esprit",
+   "gloss": "mind / spirit (m.)",
+   "example": "Ça m'est venu à l'esprit.",
+   "exampleEn": "It came to mind."
+  },
+  {
+   "word": "marché",
+   "gloss": "market (m.) / walked",
+   "example": "Je vais au marché.",
+   "exampleEn": "I'm going to the market."
+  },
+  {
+   "word": "fous",
+   "gloss": "crazy (m. pl.)",
+   "example": "Ces gens sont complètement fous.",
+   "exampleEn": "These people are completely crazy."
+  },
+  {
+   "word": "laisse-moi",
+   "gloss": "let me (tu)",
+   "example": "Laisse-moi t'aider.",
+   "exampleEn": "Let me help you."
+  },
+  {
+   "word": "haut",
+   "gloss": "high / up",
+   "example": "Il habite en haut.",
+   "exampleEn": "He lives upstairs."
+  },
+  {
+   "word": "salle",
+   "gloss": "room / hall (f.)",
+   "example": "Où est la salle de bain ?",
+   "exampleEn": "Where is the bathroom?"
+  },
+  {
+   "word": "malade",
+   "gloss": "sick",
+   "example": "Je suis malade aujourd'hui.",
+   "exampleEn": "I'm sick today."
+  },
+  {
+   "word": "changé",
+   "gloss": "changed",
+   "example": "Tu as beaucoup changé.",
+   "exampleEn": "You've changed a lot."
+  },
+  {
+   "word": "gentil",
+   "gloss": "kind / nice (m.)",
+   "example": "Il est très gentil.",
+   "exampleEn": "He's very nice."
+  },
+  {
+   "word": "allé",
+   "gloss": "gone / went",
+   "example": "Je suis allé au cinéma.",
+   "exampleEn": "I went to the movies."
+  },
+  {
+   "word": "six",
+   "gloss": "6",
+   "example": "Mon fils a six ans.",
+   "exampleEn": "My son is six years old."
+  },
+  {
+   "word": "simple",
+   "gloss": "easy / plain",
+   "example": "C'est très simple, regarde.",
+   "exampleEn": "It's very simple, look."
+  },
+  {
+   "word": "semaines",
+   "gloss": "weeks (f. pl.)",
+   "example": "Je pars deux semaines.",
+   "exampleEn": "I'm leaving for two weeks."
+  },
+  {
+   "word": "celle",
+   "gloss": "the one (f.)",
+   "example": "Je préfère celle de gauche.",
+   "exampleEn": "I prefer the one on the left."
+  },
+  {
+   "word": "appris",
+   "gloss": "learned",
+   "example": "J'ai appris le français à l'école.",
+   "exampleEn": "I learned French at school."
+  },
+  {
+   "word": "seigneur",
+   "gloss": "Lord (m.)",
+   "example": "Seigneur, quelle journée !",
+   "exampleEn": "Lord, what a day!"
+  },
+  {
+   "word": "dîner",
+   "gloss": "dinner (m.) / to dine",
+   "example": "Le dîner est prêt !",
+   "exampleEn": "Dinner is ready!"
+  },
+  {
+   "word": "sors",
+   "gloss": "(I/you) go out",
+   "example": "Je sors ce soir.",
+   "exampleEn": "I'm going out tonight."
+  },
+  {
+   "word": "commencé",
+   "gloss": "started",
+   "example": "Le film a commencé.",
+   "exampleEn": "The movie has started."
+  },
+  {
+   "word": "suppose",
+   "gloss": "(I) assume / guess",
+   "example": "Je suppose que oui.",
+   "exampleEn": "I suppose so."
+  },
+  {
+   "word": "chemin",
+   "gloss": "way / path (m.)",
+   "example": "Je connais le chemin.",
+   "exampleEn": "I know the way."
+  },
+  {
+   "word": "partout",
+   "gloss": "everywhere",
+   "example": "Je t'ai cherché partout.",
+   "exampleEn": "I looked for you everywhere."
+  },
+  {
+   "word": "bras",
+   "gloss": "arm (m.)",
+   "example": "J'ai mal au bras.",
+   "exampleEn": "My arm hurts."
+  },
+  {
+   "word": "cul",
+   "gloss": "ass (m., vulgar)",
+   "example": "Il est tombé sur le cul.",
+   "exampleEn": "He fell on his ass."
+  },
+  {
+   "word": "prochaine",
+   "gloss": "next (f.)",
+   "example": "La prochaine fois, appelle-moi.",
+   "exampleEn": "Next time, call me."
+  },
+  {
+   "word": "visage",
+   "gloss": "face (m.)",
+   "example": "Elle a un joli visage.",
+   "exampleEn": "She has a pretty face."
+  },
+  {
+   "word": "meilleure",
+   "gloss": "better / best (f.)",
+   "example": "C'est ma meilleure amie.",
+   "exampleEn": "She's my best friend."
+  },
+  {
+   "word": "face",
+   "gloss": "face / side (f.); (en face = opposite)",
+   "example": "La banque est juste en face.",
+   "exampleEn": "The bank is right across the street."
+  },
+  {
+   "word": "soirée",
+   "gloss": "evening / party (f.)",
+   "example": "Bonne soirée à tous !",
+   "exampleEn": "Have a nice evening, everyone!"
+  },
+  {
+   "word": "roi",
+   "gloss": "king (m.)",
+   "example": "Le roi est mort.",
+   "exampleEn": "The king is dead."
+  },
+  {
+   "word": "surtout",
+   "gloss": "especially / above all",
+   "example": "J'aime surtout le chocolat.",
+   "exampleEn": "I especially like chocolate."
+  },
+  {
+   "word": "retard",
+   "gloss": "lateness / delay (m.)",
+   "example": "Désolé, je suis en retard.",
+   "exampleEn": "Sorry, I'm late."
+  },
+  {
+   "word": "écrit",
+   "gloss": "writes / written",
+   "example": "Il écrit une lettre.",
+   "exampleEn": "He's writing a letter."
+  },
+  {
+   "word": "livre",
+   "gloss": "book (m.)",
+   "example": "Je lis un bon livre.",
+   "exampleEn": "I'm reading a good book."
+  },
+  {
+   "word": "rapport",
+   "gloss": "connection / report (m.)",
+   "example": "Ça n'a aucun rapport.",
+   "exampleEn": "That has nothing to do with it."
+  },
+  {
+   "word": "chéri",
+   "gloss": "darling (m.)",
+   "example": "Bonne nuit, mon chéri.",
+   "exampleEn": "Good night, darling."
+  },
+  {
+   "word": "message",
+   "gloss": "text / note (m.)",
+   "example": "J'ai reçu ton message.",
+   "exampleEn": "I got your message."
+  },
+  {
+   "word": "voulez-vous",
+   "gloss": "do you want (vous)",
+   "example": "Voulez-vous du café ?",
+   "exampleEn": "Would you like some coffee?"
+  },
+  {
+   "word": "vaut",
+   "gloss": "(it) is worth",
+   "example": "Ça vaut la peine.",
+   "exampleEn": "It's worth it."
+  },
+  {
+   "word": "ferais",
+   "gloss": "would do (I/you)",
+   "example": "Je ferais ça pour toi.",
+   "exampleEn": "I would do that for you."
+  },
+  {
+   "word": "morts",
+   "gloss": "dead (m. pl.)",
+   "example": "Les morts ne parlent pas.",
+   "exampleEn": "The dead don't talk."
+  },
+  {
+   "word": "boire",
+   "gloss": "to drink",
+   "example": "Tu veux boire quelque chose ?",
+   "exampleEn": "Do you want something to drink?"
+  },
+  {
+   "word": "soyez",
+   "gloss": "be! (vous)",
+   "example": "Soyez prudents, les enfants.",
+   "exampleEn": "Be careful, kids."
+  },
+  {
+   "word": "président",
+   "gloss": "president (m.)",
+   "example": "Le président parle ce soir.",
+   "exampleEn": "The president is speaking tonight."
+  },
+  {
+   "word": "bois",
+   "gloss": "(I/you) drink / wood (m.)",
+   "example": "Je bois du café le matin.",
+   "exampleEn": "I drink coffee in the morning."
+  },
+  {
+   "word": "sinon",
+   "gloss": "otherwise",
+   "example": "Mange, sinon tu auras faim.",
+   "exampleEn": "Eat, otherwise you'll be hungry."
+  },
+  {
+   "word": "erreur",
+   "gloss": "mistake (f.)",
+   "example": "C'est une grosse erreur.",
+   "exampleEn": "It's a big mistake."
+  },
+  {
+   "word": "rentre",
+   "gloss": "(I/he/she) go(es) home",
+   "example": "Je rentre à la maison.",
+   "exampleEn": "I'm going home."
+  },
+  {
+   "word": "rendez-vous",
+   "gloss": "appointment / date (m.)",
+   "example": "J'ai un rendez-vous chez le médecin.",
+   "exampleEn": "I have a doctor's appointment."
+  },
+  {
+   "word": "devait",
+   "gloss": "was supposed to (he/she)",
+   "example": "Il devait venir hier.",
+   "exampleEn": "He was supposed to come yesterday."
+  },
+  {
+   "word": "revenir",
+   "gloss": "to come back",
+   "example": "Tu peux revenir demain ?",
+   "exampleEn": "Can you come back tomorrow?"
+  },
+  {
+   "word": "joue",
+   "gloss": "plays (he/she)",
+   "example": "Il joue au foot le samedi.",
+   "exampleEn": "He plays soccer on Saturdays."
+  },
+  {
+   "word": "pauvre",
+   "gloss": "poor",
+   "example": "Le pauvre, il est malade.",
+   "exampleEn": "Poor guy, he's sick."
+  },
+  {
+   "word": "devenir",
+   "gloss": "to become",
+   "example": "Je veux devenir médecin.",
+   "exampleEn": "I want to become a doctor."
+  },
+  {
+   "word": "rencontrer",
+   "gloss": "to meet",
+   "example": "Je suis ravi de te rencontrer.",
+   "exampleEn": "I'm delighted to meet you."
+  },
+  {
+   "word": "sort",
+   "gloss": "goes out (he/she) / fate (m.)",
+   "example": "Elle sort ce soir.",
+   "exampleEn": "She's going out tonight."
+  },
+  {
+   "word": "commencer",
+   "gloss": "to start",
+   "example": "On peut commencer maintenant ?",
+   "exampleEn": "Can we start now?"
+  },
+  {
+   "word": "pouvait",
+   "gloss": "could (he/she)",
+   "example": "Il ne pouvait pas venir.",
+   "exampleEn": "He couldn't come."
+  },
+  {
+   "word": "occupe",
+   "gloss": "(I) take care (of)",
+   "example": "Je m'occupe de tout.",
+   "exampleEn": "I'll take care of everything."
+  },
+  {
+   "word": "entends",
+   "gloss": "(I/you) hear",
+   "example": "Tu entends ce bruit ?",
+   "exampleEn": "Do you hear that noise?"
+  },
+  {
+   "word": "souvent",
+   "gloss": "often",
+   "example": "Je viens souvent ici.",
+   "exampleEn": "I come here often."
+  },
+  {
+   "word": "pièce",
+   "gloss": "room / coin (f.)",
+   "example": "Cette pièce est très grande.",
+   "exampleEn": "This room is very big."
+  },
+  {
+   "word": "reçu",
+   "gloss": "received",
+   "example": "J'ai reçu une lettre.",
+   "exampleEn": "I received a letter."
+  },
+  {
+   "word": "grave",
+   "gloss": "serious",
+   "example": "Ce n'est pas grave.",
+   "exampleEn": "It's no big deal."
+  },
+  {
+   "word": "mets",
+   "gloss": "(I/you) put",
+   "example": "Je mets la table.",
+   "exampleEn": "I'm setting the table."
+  },
+  {
+   "word": "intérieur",
+   "gloss": "inside (m.)",
+   "example": "Il fait chaud à l'intérieur.",
+   "exampleEn": "It's warm inside."
+  },
+  {
+   "word": "honneur",
+   "gloss": "honor (m.)",
+   "example": "C'est un honneur pour moi.",
+   "exampleEn": "It's an honor for me."
+  },
+  {
+   "word": "dormir",
+   "gloss": "to sleep",
+   "example": "Je n'arrive pas à dormir.",
+   "exampleEn": "I can't sleep."
+  },
+  {
+   "word": "an",
+   "gloss": "year (m.)",
+   "example": "Je vais en France une fois par an.",
+   "exampleEn": "I go to France once a year."
+  },
+  {
+   "word": "faux",
+   "gloss": "wrong / fake",
+   "example": "C'est faux, je n'ai rien fait !",
+   "exampleEn": "That's not true, I didn't do anything!"
+  },
+  {
+   "word": "messieurs",
+   "gloss": "gentlemen",
+   "example": "Bonjour, mesdames et messieurs.",
+   "exampleEn": "Hello, ladies and gentlemen."
+  },
+  {
+   "word": "groupe",
+   "gloss": "group (m.)",
+   "example": "On part en groupe.",
+   "exampleEn": "We're leaving as a group."
+  },
+  {
+   "word": "rêve",
+   "gloss": "dream (m.)",
+   "example": "J'ai fait un rêve bizarre.",
+   "exampleEn": "I had a weird dream."
+  },
+  {
+   "word": "carte",
+   "gloss": "card / map (f.)",
+   "example": "Je peux payer par carte ?",
+   "exampleEn": "Can I pay by card?"
+  },
+  {
+   "word": "aviez",
+   "gloss": "had (vous)",
+   "example": "Vous aviez raison, monsieur.",
+   "exampleEn": "You were right, sir."
+  },
+  {
+   "word": "appel",
+   "gloss": "call (m.)",
+   "example": "J'attends un appel important.",
+   "exampleEn": "I'm waiting for an important call."
+  },
+  {
+   "word": "manque",
+   "gloss": "is missing / lack (m.)",
+   "example": "Ma famille me manque.",
+   "exampleEn": "I miss my family."
+  },
+  {
+   "word": "envoyé",
+   "gloss": "sent",
+   "example": "Je t'ai envoyé un message.",
+   "exampleEn": "I sent you a message."
+  },
+  {
+   "word": "début",
+   "gloss": "beginning (m.)",
+   "example": "Au début, c'était difficile.",
+   "exampleEn": "At first, it was difficult."
+  },
+  {
+   "word": "puisse",
+   "gloss": "can (subjunctive)",
+   "example": "Je ne crois pas qu'il puisse venir.",
+   "exampleEn": "I don't think he can come."
+  },
+  {
+   "word": "écoutez",
+   "gloss": "listen! (vous)",
+   "example": "Écoutez-moi bien, s'il vous plaît.",
+   "exampleEn": "Listen to me carefully, please."
+  },
+  {
+   "word": "laissez-moi",
+   "gloss": "let me / leave me (vous)",
+   "example": "Laissez-moi tranquille !",
+   "exampleEn": "Leave me alone!"
+  },
+  {
+   "word": "bonsoir",
+   "gloss": "good evening",
+   "example": "Bonsoir, comment ça va ?",
+   "exampleEn": "Good evening, how are you?"
+  },
+  {
+   "word": "content",
+   "gloss": "happy / pleased (m.)",
+   "example": "Je suis content de te voir.",
+   "exampleEn": "I'm happy to see you."
+  },
+  {
+   "word": "secret",
+   "gloss": "hidden thing (m.)",
+   "example": "C'est un secret entre nous.",
+   "exampleEn": "It's a secret between us."
+  },
+  {
+   "word": "venue",
+   "gloss": "come (f., past participle)",
+   "example": "Elle est venue hier.",
+   "exampleEn": "She came yesterday."
+  },
+  {
+   "word": "cher",
+   "gloss": "expensive / dear (m.)",
+   "example": "C'est trop cher pour moi.",
+   "exampleEn": "It's too expensive for me."
+  },
+  {
+   "word": "dis-moi",
+   "gloss": "tell me (tu)",
+   "example": "Dis-moi la vérité.",
+   "exampleEn": "Tell me the truth."
+  },
+  {
+   "word": "effet",
+   "gloss": "effect (m.)",
+   "example": "Le médicament a un effet rapide.",
+   "exampleEn": "The medicine has a quick effect."
+  },
+  {
+   "word": "voyons",
+   "gloss": "let's see",
+   "example": "Voyons ce qu'il y a dedans.",
+   "exampleEn": "Let's see what's inside."
+  },
+  {
+   "word": "sac",
+   "gloss": "bag (m.)",
+   "example": "Où est mon sac ?",
+   "exampleEn": "Where is my bag?"
+  },
+  {
+   "word": "continue",
+   "gloss": "keep going! (tu)",
+   "example": "Continue, c'est très bien !",
+   "exampleEn": "Keep going, it's very good!"
+  },
+  {
+   "word": "acheter",
+   "gloss": "to buy",
+   "example": "Je dois acheter du pain.",
+   "exampleEn": "I have to buy bread."
+  },
+  {
+   "word": "voix",
+   "gloss": "voice (f.)",
+   "example": "Tu as une belle voix.",
+   "exampleEn": "You have a beautiful voice."
+  },
+  {
+   "word": "certains",
+   "gloss": "some (m. pl.)",
+   "example": "Certains jours, je suis fatigué.",
+   "exampleEn": "Some days, I'm tired."
+  },
+  {
+   "word": "occuper",
+   "gloss": "to take care (of)",
+   "example": "Je vais m'occuper de ça.",
+   "exampleEn": "I'll take care of that."
+  },
+  {
+   "word": "noël",
+   "gloss": "Christmas (m.)",
+   "example": "Joyeux Noël à toi !",
+   "exampleEn": "Merry Christmas to you!"
+  },
+  {
+   "word": "gagner",
+   "gloss": "to win / earn",
+   "example": "Je veux gagner le match.",
+   "exampleEn": "I want to win the match."
+  },
+  {
+   "word": "grâce",
+   "gloss": "grace (f.) / (grâce à = thanks to)",
+   "example": "Merci, c'est grâce à toi.",
+   "exampleEn": "Thanks, it's thanks to you."
+  },
+  {
+   "word": "maître",
+   "gloss": "master (m.)",
+   "example": "Le chien attend son maître.",
+   "exampleEn": "The dog is waiting for its master."
+  },
+  {
+   "word": "prix",
+   "gloss": "price / prize (m.)",
+   "example": "Quel est le prix de ce livre ?",
+   "exampleEn": "What is the price of this book?"
+  },
+  {
+   "word": "mauvaise",
+   "gloss": "bad (f.)",
+   "example": "C'est une mauvaise idée.",
+   "exampleEn": "It's a bad idea."
+  },
+  {
+   "word": "général",
+   "gloss": "general (en général = in general)",
+   "example": "En général, je dors bien.",
+   "exampleEn": "In general, I sleep well."
+  },
+  {
+   "word": "âge",
+   "gloss": "age (m.)",
+   "example": "Quel âge as-tu ?",
+   "exampleEn": "How old are you?"
+  },
+  {
+   "word": "long",
+   "gloss": "lengthy (m.)",
+   "example": "Le film est très long.",
+   "exampleEn": "The movie is very long."
+  },
+  {
+   "word": "rue",
+   "gloss": "street (f.)",
+   "example": "J'habite dans cette rue.",
+   "exampleEn": "I live on this street."
+  },
+  {
+   "word": "tirer",
+   "gloss": "to pull / shoot",
+   "example": "Il faut tirer la porte.",
+   "exampleEn": "You have to pull the door."
+  },
+  {
+   "word": "apprendre",
+   "gloss": "to learn",
+   "example": "J'aime apprendre le français.",
+   "exampleEn": "I like learning French."
+  },
+  {
+   "word": "cheveux",
+   "gloss": "hair (m. pl.)",
+   "example": "Elle a les cheveux longs.",
+   "exampleEn": "She has long hair."
+  },
+  {
+   "word": "noir",
+   "gloss": "black (m.)",
+   "example": "Il porte un pull noir.",
+   "exampleEn": "He's wearing a black sweater."
+  },
+  {
+   "word": "promis",
+   "gloss": "promised",
+   "example": "Tu m'as promis de venir !",
+   "exampleEn": "You promised me you'd come!"
+  },
+  {
+   "word": "avaient",
+   "gloss": "had (they)",
+   "example": "Ils avaient très faim.",
+   "exampleEn": "They were very hungry."
+  },
+  {
+   "word": "patron",
+   "gloss": "boss / owner (m.)",
+   "example": "Mon patron est sympa.",
+   "exampleEn": "My boss is nice."
+  },
+  {
+   "word": "avocat",
+   "gloss": "lawyer (m.)",
+   "example": "Je veux parler à mon avocat.",
+   "exampleEn": "I want to talk to my lawyer."
+  },
+  {
+   "word": "force",
+   "gloss": "strength (f.)",
+   "example": "Je n'ai plus de force.",
+   "exampleEn": "I have no strength left."
+  },
+  {
+   "word": "accident",
+   "gloss": "crash / mishap (m.)",
+   "example": "Il a eu un accident de voiture.",
+   "exampleEn": "He had a car accident."
+  },
+  {
+   "word": "dix",
+   "gloss": "ten",
+   "example": "J'ai dix euros sur moi.",
+   "exampleEn": "I have ten euros on me."
+  },
+  {
+   "word": "probablement",
+   "gloss": "probably",
+   "example": "Il va probablement pleuvoir.",
+   "exampleEn": "It's probably going to rain."
+  },
+  {
+   "word": "laissez",
+   "gloss": "leave / let (vous)",
+   "example": "Laissez la porte ouverte.",
+   "exampleEn": "Leave the door open."
+  },
+  {
+   "word": "bout",
+   "gloss": "end / bit (m.)",
+   "example": "C'est au bout de la rue.",
+   "exampleEn": "It's at the end of the street."
+  },
+  {
+   "word": "ordre",
+   "gloss": "order (m.)",
+   "example": "C'est un ordre, pas une question !",
+   "exampleEn": "That's an order, not a question!"
+  },
+  {
+   "word": "armes",
+   "gloss": "weapons (f. pl.)",
+   "example": "Posez vos armes tout de suite !",
+   "exampleEn": "Put down your weapons right now!"
+  },
+  {
+   "word": "cru",
+   "gloss": "believed",
+   "example": "Je t'ai cru, tu sais.",
+   "exampleEn": "I believed you, you know."
+  },
+  {
+   "word": "déteste",
+   "gloss": "(I/he/she) hate(s)",
+   "example": "Je déteste les lundis.",
+   "exampleEn": "I hate Mondays."
+  },
+  {
+   "word": "retrouver",
+   "gloss": "to find (again)",
+   "example": "Je dois retrouver mes clés.",
+   "exampleEn": "I have to find my keys."
+  },
+  {
+   "word": "millions",
+   "gloss": "1,000,000s (m. pl.)",
+   "example": "Il a gagné deux millions.",
+   "exampleEn": "He won two million."
+  },
+  {
+   "word": "incroyable",
+   "gloss": "unbelievable",
+   "example": "C'est incroyable, regarde ça !",
+   "exampleEn": "It's unbelievable, look at that!"
+  },
+  {
+   "word": "voyage",
+   "gloss": "trip (m.)",
+   "example": "Bon voyage et à bientôt !",
+   "exampleEn": "Have a good trip and see you soon!"
+  },
+  {
+   "word": "ailleurs",
+   "gloss": "elsewhere",
+   "example": "Allons manger ailleurs ce soir.",
+   "exampleEn": "Let's go eat somewhere else tonight."
+  },
+  {
+   "word": "oublie",
+   "gloss": "forget! (tu) / forgets",
+   "example": "N'oublie pas ton sac.",
+   "exampleEn": "Don't forget your bag."
+  },
+  {
+   "word": "ressemble",
+   "gloss": "looks like (he/she/it)",
+   "example": "Il ressemble à son père.",
+   "exampleEn": "He looks like his father."
+  },
+  {
+   "word": "bienvenue",
+   "gloss": "welcome",
+   "example": "Bienvenue chez nous !",
+   "exampleEn": "Welcome to our home!"
+  },
+  {
+   "word": "disparu",
+   "gloss": "disappeared",
+   "example": "Mon chat a disparu.",
+   "exampleEn": "My cat has disappeared."
+  },
+  {
+   "word": "protéger",
+   "gloss": "to protect",
+   "example": "Je vais te protéger.",
+   "exampleEn": "I'm going to protect you."
+  },
+  {
+   "word": "utiliser",
+   "gloss": "to use",
+   "example": "Je peux utiliser ton téléphone ?",
+   "exampleEn": "Can I use your phone?"
+  },
+  {
+   "word": "situation",
+   "gloss": "state of affairs (f.)",
+   "example": "La situation est très grave.",
+   "exampleEn": "The situation is very serious."
+  },
+  {
+   "word": "petits",
+   "gloss": "small (m. pl.)",
+   "example": "Les enfants sont encore petits.",
+   "exampleEn": "The kids are still small."
+  },
+  {
+   "word": "aurai",
+   "gloss": "will have (I)",
+   "example": "J'aurai vingt ans demain.",
+   "exampleEn": "I'll be twenty tomorrow."
+  },
+  {
+   "word": "veux-tu",
+   "gloss": "do you want (tu)",
+   "example": "Que veux-tu manger ?",
+   "exampleEn": "What do you want to eat?"
+  },
+  {
+   "word": "connaissez",
+   "gloss": "know (vous)",
+   "example": "Vous connaissez cet homme ?",
+   "exampleEn": "Do you know this man?"
+  },
+  {
+   "word": "simplement",
+   "gloss": "simply",
+   "example": "Explique-le simplement, s'il te plaît.",
+   "exampleEn": "Explain it simply, please."
+  },
+  {
+   "word": "scène",
+   "gloss": "stage / scene (f.)",
+   "example": "Elle monte sur scène ce soir.",
+   "exampleEn": "She goes on stage tonight."
+  },
+  {
+   "word": "sœur",
+   "gloss": "sister (f.)",
+   "example": "J'ai une petite sœur.",
+   "exampleEn": "I have a little sister."
+  },
+  {
+   "word": "prête",
+   "gloss": "ready (f.)",
+   "example": "Je suis prête, on y va !",
+   "exampleEn": "I'm ready, let's go!"
+  },
+  {
+   "word": "oncle",
+   "gloss": "uncle (m.)",
+   "example": "Mon oncle habite à Lyon.",
+   "exampleEn": "My uncle lives in Lyon."
+  },
+  {
+   "word": "devriez",
+   "gloss": "should (vous)",
+   "example": "Vous devriez dormir un peu.",
+   "exampleEn": "You should get some sleep."
+  },
+  {
+   "word": "liste",
+   "gloss": "list (f.)",
+   "example": "Fais une liste de courses.",
+   "exampleEn": "Make a shopping list."
+  },
+  {
+   "word": "complètement",
+   "gloss": "completely",
+   "example": "J'ai complètement oublié.",
+   "exampleEn": "I completely forgot."
+  },
+  {
+   "word": "dos",
+   "gloss": "back (m.)",
+   "example": "J'ai mal au dos.",
+   "exampleEn": "My back hurts."
+  },
+  {
+   "word": "armée",
+   "gloss": "army (f.)",
+   "example": "Mon frère est dans l'armée.",
+   "exampleEn": "My brother is in the army."
+  },
+  {
+   "word": "paix",
+   "gloss": "peace (f.)",
+   "example": "Laisse-moi en paix, s'il te plaît.",
+   "exampleEn": "Leave me in peace, please."
+  },
+  {
+   "word": "battre",
+   "gloss": "to beat / fight",
+   "example": "On va les battre ce soir.",
+   "exampleEn": "We're going to beat them tonight."
+  },
+  {
+   "word": "crime",
+   "gloss": "criminal act (m.)",
+   "example": "C'est un crime très grave.",
+   "exampleEn": "It's a very serious crime."
+  },
+  {
+   "word": "anniversaire",
+   "gloss": "birthday (m.)",
+   "example": "Joyeux anniversaire, mon ami !",
+   "exampleEn": "Happy birthday, my friend!"
+  },
+  {
+   "word": "finir",
+   "gloss": "to finish",
+   "example": "Je dois finir mes devoirs.",
+   "exampleEn": "I have to finish my homework."
+  },
+  {
+   "word": "réussi",
+   "gloss": "succeeded / passed",
+   "example": "J'ai réussi mon examen.",
+   "exampleEn": "I passed my exam."
+  },
+  {
+   "word": "agit",
+   "gloss": "(it) is about",
+   "example": "Il s'agit de ton frère.",
+   "exampleEn": "It's about your brother."
+  },
+  {
+   "word": "retourner",
+   "gloss": "to go back",
+   "example": "Je veux retourner en France.",
+   "exampleEn": "I want to go back to France."
+  },
+  {
+   "word": "sale",
+   "gloss": "dirty",
+   "example": "Ta chemise est sale.",
+   "exampleEn": "Your shirt is dirty."
+  },
+  {
+   "word": "libre",
+   "gloss": "free",
+   "example": "Tu es libre ce soir ?",
+   "exampleEn": "Are you free tonight?"
+  },
+  {
+   "word": "bouge",
+   "gloss": "move! (tu) / moves",
+   "example": "Ne bouge pas, s'il te plaît.",
+   "exampleEn": "Don't move, please."
+  },
+  {
+   "word": "contrôle",
+   "gloss": "control (m.)",
+   "example": "Tout est sous contrôle.",
+   "exampleEn": "Everything is under control."
+  },
+  {
+   "word": "rappelle",
+   "gloss": "(I) call back / remind",
+   "example": "Je te rappelle demain.",
+   "exampleEn": "I'll call you back tomorrow."
+  },
+  {
+   "word": "arrêté",
+   "gloss": "stopped / arrested",
+   "example": "La police l'a arrêté hier.",
+   "exampleEn": "The police arrested him yesterday."
+  },
+  {
+   "word": "hôtel",
+   "gloss": "hotel (m.)",
+   "example": "On dort à l'hôtel ce soir.",
+   "exampleEn": "We're sleeping at the hotel tonight."
+  },
+  {
+   "word": "idiot",
+   "gloss": "fool / moron (m.)",
+   "example": "Tu es un vrai idiot.",
+   "exampleEn": "You're a real idiot."
+  },
+  {
+   "word": "rencontré",
+   "gloss": "met",
+   "example": "Je l'ai rencontré hier soir.",
+   "exampleEn": "I met him last night."
+  },
+  {
+   "word": "restez",
+   "gloss": "stay (vous)",
+   "example": "Restez ici, s'il vous plaît.",
+   "exampleEn": "Stay here, please."
+  },
+  {
+   "word": "absolument",
+   "gloss": "absolutely",
+   "example": "C'est absolument vrai.",
+   "exampleEn": "It's absolutely true."
+  },
+  {
+   "word": "mots",
+   "gloss": "words (m. pl.)",
+   "example": "Je ne connais pas ces mots.",
+   "exampleEn": "I don't know these words."
+  },
+  {
+   "word": "victime",
+   "gloss": "victim (f.)",
+   "example": "La victime va bien.",
+   "exampleEn": "The victim is okay."
+  },
+  {
+   "word": "impression",
+   "gloss": "feeling (f.)",
+   "example": "J'ai l'impression qu'il ment.",
+   "exampleEn": "I have the feeling he's lying."
+  },
+  {
+   "word": "décidé",
+   "gloss": "decided",
+   "example": "J'ai décidé de partir.",
+   "exampleEn": "I've decided to leave."
+  },
+  {
+   "word": "sympa",
+   "gloss": "nice / friendly",
+   "example": "Ton ami est très sympa.",
+   "exampleEn": "Your friend is very nice."
+  },
+  {
+   "word": "pars",
+   "gloss": "(I/you) leave",
+   "example": "Je pars demain matin.",
+   "exampleEn": "I'm leaving tomorrow morning."
+  },
+  {
+   "word": "fasse",
+   "gloss": "do (subjunctive)",
+   "example": "Il faut que je fasse mes devoirs.",
+   "exampleEn": "I have to do my homework."
+  },
+  {
+   "word": "avion",
+   "gloss": "plane (m.)",
+   "example": "L'avion part à midi.",
+   "exampleEn": "The plane leaves at noon."
+  },
+  {
+   "word": "bordel",
+   "gloss": "mess / damn (m., vulgar)",
+   "example": "Range ce bordel tout de suite !",
+   "exampleEn": "Clean up this mess right now!"
+  },
+  {
+   "word": "habitude",
+   "gloss": "habit (f.)",
+   "example": "C'est une mauvaise habitude.",
+   "exampleEn": "It's a bad habit."
+  },
+  {
+   "word": "table",
+   "gloss": "dining surface (f.)",
+   "example": "Le dîner est sur la table.",
+   "exampleEn": "Dinner is on the table."
+  },
+  {
+   "word": "rouge",
+   "gloss": "red",
+   "example": "J'aime ta robe rouge.",
+   "exampleEn": "I like your red dress."
+  },
+  {
+   "word": "système",
+   "gloss": "system (m.)",
+   "example": "Le système ne marche pas.",
+   "exampleEn": "The system isn't working."
+  },
+  {
+   "word": "photos",
+   "gloss": "pictures (f. pl.)",
+   "example": "Regarde mes photos de vacances !",
+   "exampleEn": "Look at my vacation photos!"
+  },
+  {
+   "word": "médecin",
+   "gloss": "doctor (m., the profession)",
+   "example": "Je dois voir un médecin.",
+   "exampleEn": "I need to see a doctor."
+  },
+  {
+   "word": "seras",
+   "gloss": "will be (tu)",
+   "example": "Tu seras là demain ?",
+   "exampleEn": "Will you be there tomorrow?"
+  },
+  {
+   "word": "bateau",
+   "gloss": "boat (m.)",
+   "example": "On prend le bateau demain.",
+   "exampleEn": "We're taking the boat tomorrow."
+  },
+  {
+   "word": "stupide",
+   "gloss": "stupid",
+   "example": "C'est une question stupide.",
+   "exampleEn": "It's a stupid question."
+  },
+  {
+   "word": "faim",
+   "gloss": "hunger (f.)",
+   "example": "J'ai faim, on mange ?",
+   "exampleEn": "I'm hungry, shall we eat?"
+  },
+  {
+   "word": "autour",
+   "gloss": "around",
+   "example": "Regarde autour de toi.",
+   "exampleEn": "Look around you."
+  },
+  {
+   "word": "fond",
+   "gloss": "bottom / back (m.)",
+   "example": "C'est au fond du couloir.",
+   "exampleEn": "It's at the end of the hallway."
+  },
+  {
+   "word": "surprise",
+   "gloss": "unexpected thing (f.)",
+   "example": "C'est une surprise pour toi.",
+   "exampleEn": "It's a surprise for you."
+  },
+  {
+   "word": "croyez",
+   "gloss": "believe (vous)",
+   "example": "Vous me croyez ?",
+   "exampleEn": "Do you believe me?"
+  },
+  {
+   "word": "devais",
+   "gloss": "was supposed to (I/you)",
+   "example": "Je devais partir tôt.",
+   "exampleEn": "I was supposed to leave early."
+  },
+  {
+   "word": "ligne",
+   "gloss": "line (f.)",
+   "example": "Prends la ligne quatre du métro.",
+   "exampleEn": "Take metro line four."
+  },
+  {
+   "word": "porter",
+   "gloss": "to carry / wear",
+   "example": "Je peux porter ton sac.",
+   "exampleEn": "I can carry your bag."
+  },
+  {
+   "word": "imagine",
+   "gloss": "(I) picture / guess",
+   "example": "J'imagine que oui.",
+   "exampleEn": "I guess so."
+  },
+  {
+   "word": "colère",
+   "gloss": "anger (f.)",
+   "example": "Il est en colère contre moi.",
+   "exampleEn": "He's angry with me."
+  },
+  {
+   "word": "clair",
+   "gloss": "clear (m.)",
+   "example": "C'est clair pour tout le monde ?",
+   "exampleEn": "Is that clear to everyone?"
+  },
+  {
+   "word": "seront",
+   "gloss": "will be (they)",
+   "example": "Ils seront là à huit heures.",
+   "exampleEn": "They'll be there at eight."
+  },
+  {
+   "word": "savait",
+   "gloss": "knew (he/she)",
+   "example": "Elle savait tout depuis le début.",
+   "exampleEn": "She knew everything from the start."
+  },
+  {
+   "word": "balle",
+   "gloss": "ball / bullet (f.)",
+   "example": "Lance-moi la balle !",
+   "exampleEn": "Throw me the ball!"
+  },
+  {
+   "word": "gagné",
+   "gloss": "won",
+   "example": "On a gagné le match !",
+   "exampleEn": "We won the match!"
+  },
+  {
+   "word": "hors",
+   "gloss": "out of / outside",
+   "example": "Il est hors de danger.",
+   "exampleEn": "He's out of danger."
+  },
+  {
+   "word": "magnifique",
+   "gloss": "gorgeous / wonderful",
+   "example": "La vue est magnifique.",
+   "exampleEn": "The view is magnificent."
+  },
+  {
+   "word": "risque",
+   "gloss": "risk (m.)",
+   "example": "Je ne prends pas ce risque.",
+   "exampleEn": "I'm not taking that risk."
+  },
+  {
+   "word": "terminé",
+   "gloss": "finished / over",
+   "example": "C'est terminé entre nous.",
+   "exampleEn": "It's over between us."
+  },
+  {
+   "word": "su",
+   "gloss": "known (past participle)",
+   "example": "Si j'avais su, je serais venu.",
+   "exampleEn": "If I had known, I would have come."
+  },
+  {
+   "word": "heureuse",
+   "gloss": "happy (f.)",
+   "example": "Je suis très heureuse aujourd'hui.",
+   "exampleEn": "I'm very happy today."
+  },
+  {
+   "word": "mission",
+   "gloss": "assignment (f.)",
+   "example": "Ta mission est très simple.",
+   "exampleEn": "Your mission is very simple."
+  },
+  {
+   "word": "jolie",
+   "gloss": "pretty (f.)",
+   "example": "Tu es très jolie ce soir.",
+   "exampleEn": "You look very pretty tonight."
+  },
+  {
+   "word": "parlez",
+   "gloss": "speak (vous)",
+   "example": "Vous parlez anglais ?",
+   "exampleEn": "Do you speak English?"
+  },
+  {
+   "word": "présent",
+   "gloss": "present (m.)",
+   "example": "Il faut vivre dans le présent.",
+   "exampleEn": "You have to live in the present."
+  },
+  {
+   "word": "sorti",
+   "gloss": "gone out",
+   "example": "Il est sorti ce matin.",
+   "exampleEn": "He went out this morning."
+  },
+  {
+   "word": "cadeau",
+   "gloss": "gift (m.)",
+   "example": "Merci pour le cadeau !",
+   "exampleEn": "Thanks for the gift!"
+  },
+  {
+   "word": "expliquer",
+   "gloss": "to explain",
+   "example": "Je vais t'expliquer.",
+   "exampleEn": "I'm going to explain it to you."
+  },
+  {
+   "word": "volé",
+   "gloss": "stolen",
+   "example": "On m'a volé mon vélo.",
+   "exampleEn": "My bike was stolen."
+  },
+  {
+   "word": "plusieurs",
+   "gloss": "several",
+   "example": "J'ai plusieurs amis ici.",
+   "exampleEn": "I have several friends here."
+  },
+  {
+   "word": "gauche",
+   "gloss": "left",
+   "example": "Tourne à gauche ici.",
+   "exampleEn": "Turn left here."
+  },
+  {
+   "word": "ferait",
+   "gloss": "would do (he/she/it)",
+   "example": "Ça me ferait plaisir.",
+   "exampleEn": "That would make me happy."
+  },
+  {
+   "word": "neuf",
+   "gloss": "nine / new (m.)",
+   "example": "Il est neuf heures du matin.",
+   "exampleEn": "It's nine in the morning."
+  },
+  {
+   "word": "passe-t-il",
+   "gloss": "is happening? (inverted)",
+   "example": "Que se passe-t-il ici ?",
+   "exampleEn": "What's going on here?"
+  },
+  {
+   "word": "ouvre",
+   "gloss": "open! (tu) / opens",
+   "example": "Ouvre la fenêtre, s'il te plaît.",
+   "exampleEn": "Open the window, please."
+  },
+  {
+   "word": "disais",
+   "gloss": "were saying (I/you)",
+   "example": "Qu'est-ce que tu disais ?",
+   "exampleEn": "What were you saying?"
+  },
+  {
+   "word": "dedans",
+   "gloss": "inside",
+   "example": "Qu'est-ce qu'il y a dedans ?",
+   "exampleEn": "What's inside?"
+  },
+  {
+   "word": "disent",
+   "gloss": "say (they)",
+   "example": "Qu'est-ce qu'ils disent ?",
+   "exampleEn": "What are they saying?"
+  },
+  {
+   "word": "pouvons",
+   "gloss": "can (we)",
+   "example": "Nous pouvons partir maintenant.",
+   "exampleEn": "We can leave now."
+  },
+  {
+   "word": "allez-y",
+   "gloss": "go ahead (vous)",
+   "example": "Allez-y, je vous écoute.",
+   "exampleEn": "Go ahead, I'm listening."
+  },
+  {
+   "word": "suivre",
+   "gloss": "to follow",
+   "example": "Tu peux me suivre ?",
+   "exampleEn": "Can you follow me?"
+  },
+  {
+   "word": "pourra",
+   "gloss": "will be able (he/she)",
+   "example": "Il pourra venir demain.",
+   "exampleEn": "He'll be able to come tomorrow."
+  },
+  {
+   "word": "inspecteur",
+   "gloss": "inspector (m.)",
+   "example": "L'inspecteur pose des questions.",
+   "exampleEn": "The inspector is asking questions."
+  },
+  {
+   "word": "réponse",
+   "gloss": "answer (f.)",
+   "example": "Je n'ai pas la réponse.",
+   "exampleEn": "I don't have the answer."
+  },
+  {
+   "word": "lumière",
+   "gloss": "light (f.)",
+   "example": "Éteins la lumière, s'il te plaît.",
+   "exampleEn": "Turn off the light, please."
+  },
+  {
+   "word": "pieds",
+   "gloss": "feet (m. pl.)",
+   "example": "J'ai mal aux pieds.",
+   "exampleEn": "My feet hurt."
+  },
+  {
+   "word": "pote",
+   "gloss": "buddy (m.)",
+   "example": "C'est mon meilleur pote.",
+   "exampleEn": "He's my best buddy."
+  },
+  {
+   "word": "montre",
+   "gloss": "watch (f.) / shows",
+   "example": "J'ai perdu ma montre.",
+   "exampleEn": "I lost my watch."
+  },
+  {
+   "word": "pied",
+   "gloss": "foot (m.)",
+   "example": "On y va à pied.",
+   "exampleEn": "We're going on foot."
+  },
+  {
+   "word": "marcher",
+   "gloss": "to walk / work",
+   "example": "J'aime marcher le soir.",
+   "exampleEn": "I like walking in the evening."
+  },
+  {
+   "word": "auras",
+   "gloss": "will have (tu)",
+   "example": "Tu auras ton cadeau demain.",
+   "exampleEn": "You'll get your gift tomorrow."
+  },
+  {
+   "word": "envoyer",
+   "gloss": "to send",
+   "example": "Je vais t'envoyer une photo.",
+   "exampleEn": "I'm going to send you a photo."
+  },
+  {
+   "word": "vraie",
+   "gloss": "true / real (f.)",
+   "example": "C'est une histoire vraie.",
+   "exampleEn": "It's a true story."
+  },
+  {
+   "word": "espèce",
+   "gloss": "kind / species (f.)",
+   "example": "Espèce d'idiot, fais attention !",
+   "exampleEn": "You idiot, be careful!"
+  },
+  {
+   "word": "doivent",
+   "gloss": "must (they)",
+   "example": "Ils doivent partir ce soir.",
+   "exampleEn": "They must leave tonight."
+  },
+  {
+   "word": "allô",
+   "gloss": "hello (on the phone)",
+   "example": "Allô, qui est à l'appareil ?",
+   "exampleEn": "Hello, who's calling?"
+  },
+  {
+   "word": "pareil",
+   "gloss": "same",
+   "example": "C'est pareil pour moi.",
+   "exampleEn": "It's the same for me."
+  },
+  {
+   "word": "vas-tu",
+   "gloss": "are you going (tu)",
+   "example": "Où vas-tu ce soir ?",
+   "exampleEn": "Where are you going tonight?"
+  },
+  {
+   "word": "soleil",
+   "gloss": "sun (m.)",
+   "example": "Le soleil brille aujourd'hui.",
+   "exampleEn": "The sun is shining today."
+  },
+  {
+   "word": "camp",
+   "gloss": "side / encampment (m.)",
+   "example": "Il a changé de camp.",
+   "exampleEn": "He switched sides."
+  },
+  {
+   "word": "fallait",
+   "gloss": "was necessary",
+   "example": "Il fallait me le dire !",
+   "exampleEn": "You should have told me!"
+  },
+  {
+   "word": "coin",
+   "gloss": "corner (m.)",
+   "example": "Il y a un café au coin.",
+   "exampleEn": "There's a café on the corner."
+  },
+  {
+   "word": "ignore",
+   "gloss": "(I) don't know",
+   "example": "J'ignore où il est.",
+   "exampleEn": "I don't know where he is."
+  },
+  {
+   "word": "moitié",
+   "gloss": "half (f.)",
+   "example": "Je te donne la moitié.",
+   "exampleEn": "I'll give you half."
+  },
+  {
+   "word": "selon",
+   "gloss": "according to",
+   "example": "Selon moi, c'est faux.",
+   "exampleEn": "In my view, it's wrong."
+  },
+  {
+   "word": "tenir",
+   "gloss": "to hold",
+   "example": "Tu peux tenir mon sac ?",
+   "exampleEn": "Can you hold my bag?"
+  },
+  {
+   "word": "grosse",
+   "gloss": "big / fat (f.)",
+   "example": "C'est une grosse maison.",
+   "exampleEn": "It's a big house."
+  },
+  {
+   "word": "vouloir",
+   "gloss": "to want",
+   "example": "Sans le vouloir, je l'ai blessé.",
+   "exampleEn": "Without meaning to, I hurt him."
+  },
+  {
+   "word": "vieille",
+   "gloss": "old (f.)",
+   "example": "C'est une vieille maison.",
+   "exampleEn": "It's an old house."
+  },
+  {
+   "word": "devenu",
+   "gloss": "become (past participle)",
+   "example": "Il est devenu médecin.",
+   "exampleEn": "He became a doctor."
+  },
+  {
+   "word": "continuer",
+   "gloss": "to continue",
+   "example": "On peut continuer demain.",
+   "exampleEn": "We can continue tomorrow."
+  },
+  {
+   "word": "rend",
+   "gloss": "gives back / makes",
+   "example": "Ça me rend heureux.",
+   "exampleEn": "That makes me happy."
+  },
+  {
+   "word": "sortie",
+   "gloss": "exit (f.)",
+   "example": "Où est la sortie ?",
+   "exampleEn": "Where is the exit?"
+  },
+  {
+   "word": "recherche",
+   "gloss": "search / research (f.)",
+   "example": "Je suis à la recherche d'un travail.",
+   "exampleEn": "I'm looking for a job."
+  },
+  {
+   "word": "arrière",
+   "gloss": "back / rear (m.)",
+   "example": "Assieds-toi à l'arrière.",
+   "exampleEn": "Sit in the back."
+  },
+  {
+   "word": "lire",
+   "gloss": "to read",
+   "example": "J'aime lire le soir.",
+   "exampleEn": "I like reading in the evening."
+  },
+  {
+   "word": "doucement",
+   "gloss": "gently / slowly",
+   "example": "Parle doucement, il dort.",
+   "exampleEn": "Speak softly, he's sleeping."
+  },
+  {
+   "word": "joli",
+   "gloss": "pretty (m.)",
+   "example": "C'est un joli nom.",
+   "exampleEn": "It's a pretty name."
+  },
+  {
+   "word": "avance",
+   "gloss": "advance / lead (f.); (en avance = early)",
+   "example": "Tu es en avance aujourd'hui.",
+   "exampleEn": "You're early today."
+  },
+  {
+   "word": "exact",
+   "gloss": "correct / precise (m.)",
+   "example": "C'est exact, merci beaucoup.",
+   "exampleEn": "That's right, thank you very much."
+  },
+  {
+   "word": "disait",
+   "gloss": "was saying (he/she)",
+   "example": "Il disait la vérité.",
+   "exampleEn": "He was telling the truth."
+  },
+  {
+   "word": "club",
+   "gloss": "association / team (m.)",
+   "example": "Il joue dans un club de foot.",
+   "exampleEn": "He plays for a soccer club."
+  },
+  {
+   "word": "arrivée",
+   "gloss": "arrival (f.)",
+   "example": "L'arrivée est prévue à midi.",
+   "exampleEn": "Arrival is scheduled for noon."
+  },
+  {
+   "word": "tue",
+   "gloss": "kills",
+   "example": "Ce travail me tue.",
+   "exampleEn": "This job is killing me."
+  },
+  {
+   "word": "laquelle",
+   "gloss": "which one (f.)",
+   "example": "Laquelle tu préfères ?",
+   "exampleEn": "Which one do you prefer?"
+  },
+  {
+   "word": "poser",
+   "gloss": "to ask (a question) / put",
+   "example": "Je peux poser une question ?",
+   "exampleEn": "Can I ask a question?"
+  },
+  {
+   "word": "chaud",
+   "gloss": "hot / warm (m.)",
+   "example": "Il fait très chaud aujourd'hui.",
+   "exampleEn": "It's very hot today."
+  },
+  {
+   "word": "aimé",
+   "gloss": "loved / liked",
+   "example": "J'ai beaucoup aimé le film.",
+   "exampleEn": "I really liked the movie."
+  },
+  {
+   "word": "fais-tu",
+   "gloss": "are you doing (tu)",
+   "example": "Que fais-tu ce soir ?",
+   "exampleEn": "What are you doing tonight?"
+  },
+  {
+   "word": "professeur",
+   "gloss": "teacher (m.)",
+   "example": "Mon professeur est très gentil.",
+   "exampleEn": "My teacher is very nice."
+  },
+  {
+   "word": "quitter",
+   "gloss": "to leave (someone / somewhere)",
+   "example": "Je ne veux pas quitter ma ville.",
+   "exampleEn": "I don't want to leave my town."
+  },
+  {
+   "word": "loi",
+   "gloss": "law (f.)",
+   "example": "C'est contre la loi.",
+   "exampleEn": "It's against the law."
+  },
+  {
+   "word": "tueur",
+   "gloss": "killer (m.)",
+   "example": "Le tueur est en prison.",
+   "exampleEn": "The killer is in prison."
+  },
+  {
+   "word": "donne-moi",
+   "gloss": "give me (tu)",
+   "example": "Donne-moi ton numéro.",
+   "exampleEn": "Give me your number."
+  },
+  {
+   "word": "flics",
+   "gloss": "cops (m. pl.)",
+   "example": "Attention, les flics arrivent !",
+   "exampleEn": "Watch out, the cops are coming!"
+  },
+  {
+   "word": "connaître",
+   "gloss": "to know (a person / place)",
+   "example": "J'aimerais connaître ta famille.",
+   "exampleEn": "I'd like to meet your family."
+  },
+  {
+   "word": "lettre",
+   "gloss": "letter (f.)",
+   "example": "J'écris une lettre à ma mère.",
+   "exampleEn": "I'm writing a letter to my mother."
+  },
+  {
+   "word": "forme",
+   "gloss": "shape / fitness (f.)",
+   "example": "Tu as l'air en forme.",
+   "exampleEn": "You look well."
+  },
+  {
+   "word": "connaît",
+   "gloss": "knows (he/she)",
+   "example": "Tout le monde le connaît.",
+   "exampleEn": "Everyone knows him."
+  },
+  {
+   "word": "conseil",
+   "gloss": "advice (m.)",
+   "example": "Je peux te donner un conseil ?",
+   "exampleEn": "Can I give you some advice?"
+  },
+  {
+   "word": "bar",
+   "gloss": "pub (m.)",
+   "example": "On se retrouve au bar ?",
+   "exampleEn": "Shall we meet at the bar?"
+  },
+  {
+   "word": "normal",
+   "gloss": "usual / ordinary (m.)",
+   "example": "C'est normal, ne t'inquiète pas.",
+   "exampleEn": "That's normal, don't worry."
+  },
+  {
+   "word": "danger",
+   "gloss": "peril (m.)",
+   "example": "Tu es en danger.",
+   "exampleEn": "You're in danger."
+  },
+  {
+   "word": "dangereux",
+   "gloss": "dangerous (m.)",
+   "example": "Ce chien est dangereux.",
+   "exampleEn": "This dog is dangerous."
+  },
+  {
+   "word": "folle",
+   "gloss": "crazy (f.)",
+   "example": "Elle est complètement folle.",
+   "exampleEn": "She's completely crazy."
+  },
+  {
+   "word": "jure",
+   "gloss": "(I) swear",
+   "example": "Je te jure, c'est vrai.",
+   "exampleEn": "I swear to you, it's true."
+  },
+  {
+   "word": "tiré",
+   "gloss": "shot / pulled",
+   "example": "Quelqu'un a tiré sur lui.",
+   "exampleEn": "Someone shot at him."
+  },
+  {
+   "word": "essaye",
+   "gloss": "(I/he/she) try / tries",
+   "example": "J'essaye de dormir.",
+   "exampleEn": "I'm trying to sleep."
+  },
+  {
+   "word": "bonnes",
+   "gloss": "good (f. pl.)",
+   "example": "J'ai de bonnes nouvelles.",
+   "exampleEn": "I have good news."
+  },
+  {
+   "word": "offre",
+   "gloss": "(I) offer / offer (f.)",
+   "example": "Je t'offre un café ?",
+   "exampleEn": "Can I buy you a coffee?"
+  },
+  {
+   "word": "but",
+   "gloss": "goal / aim (m.)",
+   "example": "Il a marqué un but !",
+   "exampleEn": "He scored a goal!"
+  },
+  {
+   "word": "froid",
+   "gloss": "cold (m.)",
+   "example": "Il fait froid ce matin.",
+   "exampleEn": "It's cold this morning."
+  },
+  {
+   "word": "allez-vous",
+   "gloss": "are you going (vous)",
+   "example": "Où allez-vous ce soir ?",
+   "exampleEn": "Where are you going tonight?"
+  },
+  {
+   "word": "prêts",
+   "gloss": "ready (m. pl.)",
+   "example": "Les enfants, vous êtes prêts ?",
+   "exampleEn": "Kids, are you ready?"
+  },
+  {
+   "word": "tranquille",
+   "gloss": "quiet / calm",
+   "example": "Laisse-moi tranquille, s'il te plaît.",
+   "exampleEn": "Leave me alone, please."
+  },
+  {
+   "word": "gamin",
+   "gloss": "kid (m.)",
+   "example": "Ce gamin est très drôle.",
+   "exampleEn": "That kid is very funny."
+  },
+  {
+   "word": "classe",
+   "gloss": "class (f.)",
+   "example": "Il est dans ma classe.",
+   "exampleEn": "He's in my class."
+  },
+  {
+   "word": "joué",
+   "gloss": "played",
+   "example": "On a joué au foot.",
+   "exampleEn": "We played soccer."
+  },
+  {
+   "word": "poste",
+   "gloss": "station / job (m.)",
+   "example": "Suivez-moi au poste de police.",
+   "exampleEn": "Follow me to the police station."
+  },
+  {
+   "word": "con",
+   "gloss": "jerk / idiot (m., vulgar)",
+   "example": "Ne fais pas le con.",
+   "exampleEn": "Don't be an idiot."
+  },
+  {
+   "word": "attaque",
+   "gloss": "attack (f.)",
+   "example": "L'attaque a commencé ce matin.",
+   "exampleEn": "The attack began this morning."
+  },
+  {
+   "word": "boîte",
+   "gloss": "box / nightclub (f.)",
+   "example": "Mets ça dans la boîte.",
+   "exampleEn": "Put that in the box."
+  },
+  {
+   "word": "enquête",
+   "gloss": "investigation (f.)",
+   "example": "La police mène l'enquête.",
+   "exampleEn": "The police are investigating."
+  },
+  {
+   "word": "visite",
+   "gloss": "visit (f.)",
+   "example": "Merci pour ta visite.",
+   "exampleEn": "Thanks for your visit."
+  },
+  {
+   "word": "juge",
+   "gloss": "judge (m.)",
+   "example": "Le juge est très sévère.",
+   "exampleEn": "The judge is very strict."
+  },
+  {
+   "word": "moi-même",
+   "gloss": "myself",
+   "example": "Je l'ai fait moi-même.",
+   "exampleEn": "I did it myself."
+  },
+  {
+   "word": "bord",
+   "gloss": "edge / side (m.)",
+   "example": "On va au bord de la mer.",
+   "exampleEn": "We're going to the seaside."
+  },
+  {
+   "word": "debout",
+   "gloss": "standing / up",
+   "example": "Je suis debout depuis six heures.",
+   "exampleEn": "I've been up since six."
+  },
+  {
+   "word": "envoie",
+   "gloss": "send! (tu) / sends",
+   "example": "Envoie-moi un message ce soir.",
+   "exampleEn": "Send me a message tonight."
+  },
+  {
+   "word": "preuve",
+   "gloss": "proof (f.)",
+   "example": "Tu as une preuve ?",
+   "exampleEn": "Do you have proof?"
+  },
+  {
+   "word": "oublier",
+   "gloss": "to forget",
+   "example": "Je ne veux pas oublier ça.",
+   "exampleEn": "I don't want to forget that."
+  },
+  {
+   "word": "bons",
+   "gloss": "good (m. pl.)",
+   "example": "Ce sont de bons amis.",
+   "exampleEn": "They're good friends."
+  },
+  {
+   "word": "vivant",
+   "gloss": "alive (m.)",
+   "example": "Il est encore vivant.",
+   "exampleEn": "He's still alive."
+  },
+  {
+   "word": "ciel",
+   "gloss": "sky (m.)",
+   "example": "Le ciel est bleu.",
+   "exampleEn": "The sky is blue."
+  },
+  {
+   "word": "lu",
+   "gloss": "read (past participle)",
+   "example": "J'ai lu ce livre.",
+   "exampleEn": "I've read this book."
+  },
+  {
+   "word": "touche",
+   "gloss": "touch(es) / key (f.)",
+   "example": "Ne touche pas à ça !",
+   "exampleEn": "Don't touch that!"
+  },
+  {
+   "word": "aimer",
+   "gloss": "to love / like",
+   "example": "J'apprends à aimer le café.",
+   "exampleEn": "I'm learning to like coffee."
+  },
+  {
+   "word": "faites-vous",
+   "gloss": "are you doing (vous)",
+   "example": "Que faites-vous ici, monsieur ?",
+   "exampleEn": "What are you doing here, sir?"
+  },
+  {
+   "word": "télé",
+   "gloss": "TV (f.)",
+   "example": "On regarde la télé ?",
+   "exampleEn": "Shall we watch TV?"
+  },
+  {
+   "word": "met",
+   "gloss": "puts (he/she)",
+   "example": "Il met son manteau.",
+   "exampleEn": "He's putting on his coat."
+  },
+  {
+   "word": "écouter",
+   "gloss": "to listen (to)",
+   "example": "J'aime écouter de la musique.",
+   "exampleEn": "I like listening to music."
+  },
+  {
+   "word": "serez",
+   "gloss": "will be (vous)",
+   "example": "Vous serez là demain ?",
+   "exampleEn": "Will you be there tomorrow?"
+  },
+  {
+   "word": "pourtant",
+   "gloss": "yet / however",
+   "example": "Pourtant, je t'ai dit la vérité.",
+   "exampleEn": "And yet I told you the truth."
+  },
+  {
+   "word": "change",
+   "gloss": "alters (it/he/she)",
+   "example": "Ça change tout pour moi.",
+   "exampleEn": "That changes everything for me."
+  },
+  {
+   "word": "triste",
+   "gloss": "sad",
+   "example": "Pourquoi tu es triste ?",
+   "exampleEn": "Why are you sad?"
+  },
+  {
+   "word": "droite",
+   "gloss": "right (f.)",
+   "example": "Tourne à droite ici.",
+   "exampleEn": "Turn right here."
+  },
+  {
+   "word": "gueule",
+   "gloss": "mouth / face (f., slang)",
+   "example": "Il fait la gueule depuis ce matin.",
+   "exampleEn": "He's been sulking since this morning."
+  },
+  {
+   "word": "tombe",
+   "gloss": "falls / grave (f.)",
+   "example": "La neige tombe doucement.",
+   "exampleEn": "The snow is falling gently."
+  },
+  {
+   "word": "sentir",
+   "gloss": "to feel / smell",
+   "example": "Ça commence à sentir bon.",
+   "exampleEn": "It's starting to smell good."
+  },
+  {
+   "word": "ouvrir",
+   "gloss": "to open",
+   "example": "Tu peux ouvrir la porte ?",
+   "exampleEn": "Can you open the door?"
+  },
+  {
+   "word": "travers",
+   "gloss": "through (à …)",
+   "example": "On marche à travers la forêt.",
+   "exampleEn": "We're walking through the forest."
+  },
+  {
+   "word": "santé",
+   "gloss": "health (f.)",
+   "example": "Le sport est bon pour la santé.",
+   "exampleEn": "Exercise is good for your health."
+  },
+  {
+   "word": "dossier",
+   "gloss": "file (m.)",
+   "example": "Le dossier est sur mon bureau.",
+   "exampleEn": "The file is on my desk."
+  },
+  {
+   "word": "jeunes",
+   "gloss": "young people / young (pl.)",
+   "example": "Les jeunes aiment la musique.",
+   "exampleEn": "Young people love music."
+  },
+  {
+   "word": "coucher",
+   "gloss": "to put to bed / (se coucher) to go to bed",
+   "example": "Il est l'heure de se coucher.",
+   "exampleEn": "It's time to go to bed."
+  },
+  {
+   "word": "cuisine",
+   "gloss": "kitchen / cooking (f.)",
+   "example": "Maman est dans la cuisine.",
+   "exampleEn": "Mom is in the kitchen."
+  },
+  {
+   "word": "monte",
+   "gloss": "go up / get in! (tu)",
+   "example": "Monte dans la voiture !",
+   "exampleEn": "Get in the car!"
+  },
+  {
+   "word": "pouvez-vous",
+   "gloss": "can you (vous)",
+   "example": "Pouvez-vous m'aider, s'il vous plaît ?",
+   "exampleEn": "Can you help me, please?"
+  },
+  {
+   "word": "signifie",
+   "gloss": "means (it)",
+   "example": "Qu'est-ce que ça signifie ?",
+   "exampleEn": "What does that mean?"
+  }
+ ]
+}

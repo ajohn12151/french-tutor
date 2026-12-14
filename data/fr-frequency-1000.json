@@ -70,7 +70,7 @@
       "rank": 11,
       "word": "c'",
       "count": 4184576,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 12,
@@ -100,7 +100,7 @@
       "rank": 16,
       "word": "l'",
       "count": 3675406,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 17,
@@ -118,7 +118,7 @@
       "rank": 19,
       "word": "j'",
       "count": 2981242,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 20,
@@ -148,7 +148,7 @@
       "rank": 24,
       "word": "d'",
       "count": 2603041,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 25,
@@ -160,7 +160,7 @@
       "rank": 26,
       "word": "qu'",
       "count": 2520219,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 27,
@@ -178,7 +178,7 @@
       "rank": 29,
       "word": "n'",
       "count": 2300252,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 30,
@@ -262,7 +262,7 @@
       "rank": 43,
       "word": "t'",
       "count": 1257857,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 44,
@@ -292,7 +292,7 @@
       "rank": 48,
       "word": "m'",
       "count": 1141238,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 49,
@@ -322,7 +322,7 @@
       "rank": 53,
       "word": "s'",
       "count": 1037629,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 54,
@@ -856,7 +856,7 @@
       "rank": 142,
       "word": "quelqu'",
       "count": 265286,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 143,
@@ -1390,7 +1390,7 @@
       "rank": 231,
       "word": "jusqu'",
       "count": 133102,
-      "isFunctionWord": false
+      "isFunctionWord": true
     },
     {
       "rank": 232,

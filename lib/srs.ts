@@ -132,6 +132,8 @@ export function coreMastery(lang: string): { mastered: number; total: number } {
 }
 
 export interface GradeResult {
+  /** Pass to undoReview() to take this grade back (retry, go back, wrong grade). */
+  reviewId: number;
   nextDue: string;
   intervalDays: number;
   state: number;
@@ -165,15 +167,35 @@ export function grade(
     toSqlite(next.due),
     cardId,
   );
-  tx.prepare(
-    "INSERT INTO reviews (card_id, session_id, rating, transcript, elapsed_ms) VALUES (?, ?, ?, ?, ?)",
-  ).run(cardId, opts.sessionId ?? null, rating, opts.transcript ?? null, opts.elapsedMs ?? 0);
+  const { lastInsertRowid: reviewId } = tx
+    .prepare(
+      "INSERT INTO reviews (card_id, session_id, rating, transcript, elapsed_ms, prev_state) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+    .run(cardId, opts.sessionId ?? null, rating, opts.transcript ?? null, opts.elapsedMs ?? 0, row.fsrs_state);
 
   return {
+    reviewId,
     nextDue: next.due.toISOString(),
     intervalDays: next.scheduled_days,
     state: next.state,
   };
+}
+
+/**
+ * Take a grade back: the card returns to its schedule from before that review
+ * and the review row is deleted, so a retried or re-graded card counts once.
+ * Only the card's latest review can be undone (an older one would rewind later reviews).
+ */
+export function undoReview(reviewId: number): void {
+  const r = db()
+    .prepare(
+      "SELECT card_id, prev_state FROM reviews WHERE id = ? AND id = (SELECT MAX(id) FROM reviews r2 WHERE r2.card_id = reviews.card_id)",
+    )
+    .get(reviewId) as { card_id: number; prev_state: string | null } | undefined;
+  if (!r?.prev_state) return;
+  const prev = JSON.parse(r.prev_state) as FsrsCard;
+  db().prepare("UPDATE cards SET fsrs_state = ?, due = ? WHERE id = ?").run(r.prev_state, toSqlite(new Date(prev.due)), r.card_id);
+  db().prepare("DELETE FROM reviews WHERE id = ?").run(reviewId);
 }
 
 /**

@@ -69,3 +69,12 @@ export function VoiceCheck() {
     </div>
   );
 }
+
+/** "Go back to the previous item and redo it", shared by every lesson-style screen. */
+export function BackButton({ onClick, label = "Back", disabled }: { onClick: () => void; label?: string; disabled?: boolean }) {
+  return (
+    <button className="quiet" style={{ width: "100%", marginTop: 8 }} onClick={onClick} disabled={disabled}>
+      ← {label}
+    </button>
+  );
+}

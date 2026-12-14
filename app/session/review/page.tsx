@@ -4,7 +4,7 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { VoiceCheck } from "@/app/Lesson";
+import { BackButton, VoiceCheck } from "@/app/Lesson";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 interface Card {
@@ -17,6 +17,7 @@ interface Card {
 }
 
 interface Graded {
+  reviewId: number;
   rating: number;
   ratingLabel: string;
   intervalDays: number;
@@ -48,6 +49,10 @@ export default function ReviewPage() {
   const startedAtRef = useRef(Date.now());
   const speakingMsRef = useRef(0);
   const cardStartRef = useRef(0);
+  /** The grade given to each card in this queue, so it can be taken back. */
+  const reviewIdsRef = useRef<(number | undefined)[]>([]);
+  /** Set by "Try again": the next answer replaces this card's grade. */
+  const retryRef = useRef(false);
 
   const card = queue[index] ?? null;
 
@@ -87,7 +92,9 @@ export default function ReviewPage() {
       setInterim("");
       speakingMsRef.current += result.durationMs;
       setSaid(result.text);
-      await submit(result.text);
+      const retry = retryRef.current;
+      retryRef.current = false;
+      await submit(result.text, undefined, retry);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Microphone failed.");
       setPhase("error");
@@ -97,7 +104,7 @@ export default function ReviewPage() {
   }, [card]);
 
   const submit = useCallback(
-    async (text: string, manualRating?: number) => {
+    async (text: string, manualRating?: number, retry = false) => {
       if (!card) return;
       setPhase("grading");
       try {
@@ -111,10 +118,14 @@ export default function ReviewPage() {
             elapsedMs: Date.now() - cardStartRef.current,
             sessionId: sessionIdRef.current,
             manualRating,
+            retry,
+            // Re-grading or retrying replaces this card's earlier grade instead of adding one.
+            replaceReviewId: manualRating || retry ? reviewIdsRef.current[index] : undefined,
           }),
         });
         const data = (await res.json()) as Graded & { error?: string };
         if (data.error) throw new Error(data.error);
+        reviewIdsRef.current[index] = data.reviewId;
         setGraded(data);
         setPhase("revealed");
         // Hear the correct form immediately after your attempt — that adjacency
@@ -125,8 +136,38 @@ export default function ReviewPage() {
         setPhase("error");
       }
     },
-    [card],
+    [card, index],
   );
+
+  /** Answer this card again; the new answer replaces the first grade (capped at Hard). */
+  const tryAgain = useCallback(() => {
+    getSpeech().cancel();
+    retryRef.current = true;
+    setGraded(null);
+    setSaid("");
+    setPhase("prompting");
+  }, []);
+
+  /** Go back to the previous card and answer it again; its earlier grade is taken back. */
+  const back = useCallback(async () => {
+    if (index === 0) return;
+    getSpeech().cancel();
+    const prev = reviewIdsRef.current[index - 1];
+    if (prev) {
+      await apiFetch("/api/review", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviewId: prev }),
+      });
+      reviewIdsRef.current[index - 1] = undefined;
+    }
+    retryRef.current = false;
+    setReviewed((n) => Math.max(0, n - 1));
+    setGraded(null);
+    setSaid("");
+    setIndex((i) => i - 1);
+    setPhase("prompting");
+  }, [index]);
 
   const next = useCallback(async () => {
     getSpeech().cancel();
@@ -184,9 +225,12 @@ export default function ReviewPage() {
           </div>
 
           {phase === "prompting" && (
-            <button className="primary" onClick={askCurrent}>
-              Tap, then answer out loud
-            </button>
+            <>
+              <button className="primary" onClick={askCurrent}>
+                {retryRef.current ? "Try again: tap, then answer" : "Tap, then answer out loud"}
+              </button>
+              {index > 0 && <BackButton onClick={back} label="Previous card" />}
+            </>
           )}
 
           {phase === "listening" && (
@@ -231,9 +275,15 @@ export default function ReviewPage() {
                 ))}
               </div>
 
-              <button className="primary" onClick={next}>
-                Next
-              </button>
+              <div className="row">
+                <button className="ghost" style={{ flex: 1 }} onClick={tryAgain}>
+                  Try again
+                </button>
+                <button className="primary" style={{ flex: 1.4 }} onClick={next}>
+                  Next
+                </button>
+              </div>
+              {index > 0 && <BackButton onClick={back} label="Previous card" />}
             </>
           )}
         </>

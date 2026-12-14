@@ -8,7 +8,7 @@ import { getPack } from "@/lib/languages";
 import { addCard } from "@/lib/srs";
 import { minimalPairs, whichWordHeard, type MinimalPair } from "@/lib/pairs";
 import { logRound } from "@/lib/xp";
-import { Bar, Confetti } from "@/app/Lesson";
+import { BackButton, Bar, Confetti } from "@/app/Lesson";
 import Echo, { type Mood } from "@/app/Echo";
 import { Check, Close, Mic, Speaker } from "@/app/icons";
 
@@ -45,6 +45,9 @@ export default function PairsDrill() {
   const [error, setError] = useState<string | null>(null);
   const [pops, setPops] = useState(0);
   const startedAt = useRef(Date.now());
+  /** Questions already scored: retries and going back are practice, scored once. */
+  const earScored = useRef(new Set<number>());
+  const saidScored = useRef(new Set<number>());
 
   const pair = round[index];
   const speech = getSpeech();
@@ -74,8 +77,10 @@ export default function PairsDrill() {
 
   function pick(side: Side) {
     setPicked(side);
+    const first = !earScored.current.has(index);
+    earScored.current.add(index);
     if (side === played) {
-      setScore((s) => ({ ...s, ear: s.ear + 1 }));
+      if (first) setScore((s) => ({ ...s, ear: s.ear + 1 }));
       setPops((n) => n + 1);
     } else saveMiss(pair, played, profile.lang);
   }
@@ -88,7 +93,10 @@ export default function PairsDrill() {
       const side = whichWordHeard(t.text, pair);
       setHeard({ text: t.text, side });
       const ok = side === played;
-      setScore((s) => ({ ...s, said: s.said + 1, mouth: s.mouth + (ok ? 1 : 0) }));
+      if (!saidScored.current.has(index)) {
+        saidScored.current.add(index);
+        setScore((s) => ({ ...s, said: s.said + 1, mouth: s.mouth + (ok ? 1 : 0) }));
+      }
       if (!ok) saveMiss(pair, played, profile.lang);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -106,7 +114,27 @@ export default function PairsDrill() {
     setError(null);
   }
 
+  /** Same pair, a fresh random word: listen and pick again. */
+  function retry() {
+    speech.cancel();
+    setPlayed(randomSide());
+    setPicked(null);
+    setHeard(null);
+    setError(null);
+  }
+
+  function back() {
+    speech.cancel();
+    setIndex((i) => Math.max(0, i - 1));
+    setPlayed(randomSide());
+    setPicked(null);
+    setHeard(null);
+    setError(null);
+  }
+
   function again() {
+    earScored.current.clear();
+    saidScored.current.clear();
     setRoundNo((n) => n + 1);
     setIndex(0);
     setScore({ ear: 0, mouth: 0, said: 0 });
@@ -234,16 +262,22 @@ export default function PairsDrill() {
               Continue
             </button>
           </div>
-          <button
-            className="quiet"
-            style={{ marginTop: 4, color: "inherit" }}
-            onClick={() => play(`${pair.a.word}. ${pair.b.word}.`)}
-            disabled={busy !== null}
-          >
-            Hear both
-          </button>
+          <div className="row">
+            <button
+              className="quiet"
+              style={{ flex: 1, marginTop: 4, color: "inherit" }}
+              onClick={() => play(`${pair.a.word}. ${pair.b.word}.`)}
+              disabled={busy !== null}
+            >
+              Hear both
+            </button>
+            <button className="quiet" style={{ flex: 1, marginTop: 4, color: "inherit" }} onClick={retry} disabled={busy !== null}>
+              Try again
+            </button>
+          </div>
         </div>
       )}
+      {index > 0 && <BackButton onClick={back} label="Previous pair" disabled={busy !== null} />}
     </Bar>
   );
 }

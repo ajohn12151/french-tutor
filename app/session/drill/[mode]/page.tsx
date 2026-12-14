@@ -4,7 +4,7 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
-import { VoiceCheck } from "@/app/Lesson";
+import { BackButton, VoiceCheck } from "@/app/Lesson";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
@@ -92,6 +92,12 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     setRevealed(false);
     setIndex((i) => Math.min(i + 1, lines.length));
   }, [lines.length]);
+
+  const back = useCallback(() => {
+    getSpeech().cancel();
+    setRevealed(false);
+    setIndex((i) => Math.max(0, i - 1));
+  }, []);
 
   if (loading) return <Shell mode={mode}>Loading…</Shell>;
 
@@ -196,6 +202,9 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
               >
                 Play the careful version
               </button>
+              <button className="quiet" style={{ width: "100%", marginBottom: 12 }} onClick={() => setRevealed(false)}>
+                Hide it and try again
+              </button>
             </>
           )}
         </>
@@ -223,6 +232,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
       <button className="ghost" style={{ width: "100%", marginTop: 12 }} onClick={next}>
         Next
       </button>
+      {index > 0 && <BackButton onClick={back} label="Previous line" />}
     </Shell>
   );
 }

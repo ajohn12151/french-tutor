@@ -326,6 +326,7 @@ function migrate(d: Db): void {
   for (const alter of [
     "ALTER TABLE cards ADD COLUMN origin TEXT NOT NULL DEFAULT 'conversation'",
     "ALTER TABLE learner_profile ADD COLUMN demo_unlocked INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE reviews ADD COLUMN prev_state TEXT", // card's FSRS state before this review, for undo
   ]) {
     try {
       d.exec(alter);

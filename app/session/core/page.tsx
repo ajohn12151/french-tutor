@@ -8,7 +8,7 @@ import { introduceToday, type CoreWord } from "@/lib/core-vocab";
 import { ratingFromSpokenAnswer, Rating } from "@/lib/srs";
 import { logRound } from "@/lib/xp";
 import Echo, { type Mood } from "@/app/Echo";
-import { Bar, Confetti } from "@/app/Lesson";
+import { BackButton, Bar, Confetti } from "@/app/Lesson";
 import { Check, Close, Mic, Speaker } from "@/app/icons";
 
 const lang = () => activePack().bcp47;
@@ -26,7 +26,8 @@ export default function CoreLesson() {
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState<"playing" | "listening" | null>(null);
   const [heard, setHeard] = useState<{ text: string; ok: boolean } | null>(null);
-  const [said, setSaid] = useState(0);
+  /** Words said correctly, by index: going back and saying one again counts it once. */
+  const [said, setSaid] = useState<Set<number>>(() => new Set());
   const [error, setError] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
 
@@ -61,7 +62,7 @@ export default function CoreLesson() {
       const t = await speech.listen({ lang: lang(), silenceTimeoutMs: 1500 });
       const ok = ratingFromSpokenAnswer(t.text, word.word) >= Rating.Good;
       setHeard({ text: t.text, ok });
-      if (ok) setSaid((n) => n + 1);
+      if (ok) setSaid((s) => new Set(s).add(index));
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -74,6 +75,13 @@ export default function CoreLesson() {
     setHeard(null);
     setError(null);
     setIndex((i) => i + 1);
+  }
+
+  function back() {
+    speech.cancel();
+    setHeard(null);
+    setError(null);
+    setIndex((i) => Math.max(0, i - 1));
   }
 
   if (words.length === 0) {
@@ -118,7 +126,7 @@ export default function CoreLesson() {
           <div className="tile" style={{ "--c": "var(--mint)" } as React.CSSProperties}>
             <b>Said</b>
             <span>
-              {said}/{words.length}
+              {said.size}/{words.length}
             </span>
           </div>
         </div>
@@ -208,6 +216,7 @@ export default function CoreLesson() {
           </button>
         </div>
       )}
+      {index > 0 && <BackButton onClick={back} label="Previous word" disabled={busy !== null} />}
     </Bar>
   );
 }

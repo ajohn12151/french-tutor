@@ -16,7 +16,7 @@ const dir = mkdtempSync(join(tmpdir(), "ft-test-"));
 // In-memory sql.js database: never touches real progress.
 await (await import("../lib/db.ts")).initDb();
 
-const { addCard, dueCards, dueCount, grade, ratingFromSpokenAnswer, Rating } = await import(
+const { addCard, dueCards, dueCount, grade, ratingFromSpokenAnswer, Rating, undoReview } = await import(
   "../lib/srs.ts"
 );
 
@@ -103,6 +103,27 @@ test("a review row is written for every grade", async () => {
   const row = db().prepare("SELECT rating, transcript FROM reviews WHERE card_id = ?").get(id);
   assert.equal(row.rating, Rating.Good);
   assert.equal(row.transcript, "enregistré");
+});
+
+test("undoing a grade restores the card and removes the review, so a retry counts once", async () => {
+  const { db } = await import("../lib/db.ts");
+  const id = addCard({ lang: "fr", type: "vocab", front: "undo me", back: "défaire" });
+  const before = db().prepare("SELECT fsrs_state, due FROM cards WHERE id = ?").get(id);
+
+  const first = grade(id, Rating.Easy);
+  assert.ok(!dueCards("fr").some((c) => c.id === id));
+  undoReview(first.reviewId);
+
+  assert.deepEqual(db().prepare("SELECT fsrs_state, due FROM cards WHERE id = ?").get(id), before);
+  assert.equal(db().prepare("SELECT COUNT(*) AS n FROM reviews WHERE card_id = ?").get(id).n, 0);
+  assert.ok(dueCards("fr").some((c) => c.id === id), "back in today's queue");
+
+  // Only the latest review of a card can be undone.
+  const a = grade(id, Rating.Good);
+  grade(id, Rating.Good);
+  const mid = db().prepare("SELECT fsrs_state FROM cards WHERE id = ?").get(id).fsrs_state;
+  undoReview(a.reviewId);
+  assert.equal(db().prepare("SELECT fsrs_state FROM cards WHERE id = ?").get(id).fsrs_state, mid);
 });
 
 test("dueCount tracks the queue", () => {

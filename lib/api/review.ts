@@ -1,4 +1,4 @@
-import { dueCards, dueCount, grade, ratingFromSpokenAnswer, Rating, type Grade } from "@/lib/srs";
+import { dueCards, dueCount, grade, ratingFromSpokenAnswer, Rating, undoReview, type Grade } from "@/lib/srs";
 import { getProfile, createSession, endSession } from "@/lib/store";
 
 
@@ -25,16 +25,23 @@ export async function POST(req: Request) {
     sessionId?: number | null;
     /** Set when you override the automatic grade by tapping a button. */
     manualRating?: number;
+    /** An earlier grade of this card to take back first (re-grade or retry). */
+    replaceReviewId?: number;
+    /** A second try after the answer was shown: capped at Hard, so it still comes back soon. */
+    retry?: boolean;
   } | null;
 
   if (!body?.cardId || !body.target) {
     return Response.json({ error: "cardId and target required" }, { status: 400 });
   }
 
-  const rating: Grade =
+  if (body.replaceReviewId) undoReview(body.replaceReviewId);
+
+  let rating: Grade =
     body.manualRating && body.manualRating >= 1 && body.manualRating <= 4
       ? (body.manualRating as Grade)
       : ratingFromSpokenAnswer(body.said ?? "", body.target);
+  if (body.retry && !body.manualRating) rating = Math.min(rating, Rating.Hard) as Grade;
 
   const result = grade(body.cardId, rating, {
     transcript: body.said,
@@ -49,6 +56,13 @@ export async function POST(req: Request) {
     ...result,
     remaining: dueCount(profile.lang),
   });
+}
+
+/** Take back a grade (going back to an earlier card). */
+export async function DELETE(req: Request) {
+  const { reviewId } = (await req.json()) as { reviewId?: number };
+  if (reviewId) undoReview(reviewId);
+  return Response.json({ ok: true });
 }
 
 /** Close out a review session. */

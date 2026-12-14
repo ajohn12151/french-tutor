@@ -114,7 +114,7 @@ export async function POST(req: Request) {
 
   try {
     const res = await anthropic().messages.create({
-      model: getModel(),
+      model: getModel("placement"),
       max_tokens: 2000,
       system: cachedSystem(system),
       output_config: {
@@ -148,7 +148,7 @@ export async function POST(req: Request) {
       )
       .run(result.summary, sessionId);
 
-    return Response.json({ ...result, costUsd: costUsd(res.usage) });
+    return Response.json({ ...result, costUsd: costUsd(res.usage, getModel("placement")) });
   } catch (err) {
     return Response.json(
       { error: err instanceof Error ? err.message : "Placement failed." },

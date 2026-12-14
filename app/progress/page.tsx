@@ -6,7 +6,7 @@ import { getPack } from "@/lib/languages";
 import { SKILL_NAMES } from "@/lib/languages/types";
 import { coverage } from "@/lib/frequency";
 import { db } from "@/lib/db";
-import { costUsd as priceUsage } from "@/lib/anthropic";
+import { costUsd as priceUsage, getModel } from "@/lib/anthropic";
 
 
 
@@ -53,13 +53,14 @@ export default function Progress() {
   const pct = Math.min(100, (spokenHours / hi) * 100);
 
   const costUsd =
-    // Priced at the currently selected model's rates.
+    // ponytail: priced at the conversation model's rates; tokens aren't stored per model,
+    // so feedback calls on a pricier model are undercounted. Store model per call if it matters.
     priceUsage({
       input_tokens: totals.input_tokens,
       output_tokens: totals.output_tokens,
       cache_read_input_tokens: totals.cache_read,
       cache_creation_input_tokens: totals.cache_write,
-    });
+    }, getModel("chat"));
 
   const cacheTotal = totals.cache_read + totals.cache_write;
   const cacheHitRate = cacheTotal > 0 ? totals.cache_read / cacheTotal : 0;

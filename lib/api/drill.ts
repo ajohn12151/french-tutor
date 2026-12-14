@@ -93,7 +93,7 @@ export async function POST(req: Request) {
 
   try {
     const res = await anthropic().messages.create({
-      model: getModel(),
+      model: getModel("drill"),
       max_tokens: 2000,
       system: cachedSystem(
         [
@@ -126,7 +126,7 @@ export async function POST(req: Request) {
     if (!text) return Response.json({ error: "No drill content returned." }, { status: 502 });
 
     const parsed = JSON.parse(text) as { lines: DecodeLine[] };
-    return Response.json({ lines: parsed.lines, costUsd: costUsd(res.usage) });
+    return Response.json({ lines: parsed.lines, costUsd: costUsd(res.usage, getModel("drill")) });
   } catch (err) {
     return Response.json(
       { error: err instanceof Error ? err.message : "Could not build the drill." },

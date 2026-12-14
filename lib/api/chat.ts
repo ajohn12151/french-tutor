@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   let stream: ReturnType<ReturnType<typeof anthropic>["messages"]["stream"]>;
   try {
     stream = anthropic().messages.stream({
-      model: getModel(),
+      model: getModel("chat"),
       max_tokens: 400, // voice turns are 1-3 sentences; this is a generous ceiling
       system: cachedSystem(prefix),
       output_config: { effort: EFFORT.conversation },
@@ -115,7 +115,7 @@ export async function POST(req: Request) {
             output: final.usage.output_tokens,
             cacheRead: final.usage.cache_read_input_tokens ?? 0,
             cacheWrite: final.usage.cache_creation_input_tokens ?? 0,
-            costUsd: costUsd(final.usage),
+            costUsd: costUsd(final.usage, getModel("chat")),
           },
         });
       } catch (err) {

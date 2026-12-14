@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Anthropic from "@anthropic-ai/sdk";
 import {
-  DEFAULT_MODEL,
   getApiKey,
   getModel,
-  MODELS,
+  getModelChoice,
+  MODEL_CHOICES,
   saveSettings,
-  type ModelId,
+  type ModelChoice,
 } from "@/lib/anthropic";
 
 /**
@@ -18,9 +18,7 @@ import {
  */
 export default function KeySetup({ onDone }: { onDone: () => void }) {
   const [key, setKey] = useState(() => getApiKey() ?? "");
-  const [model, setModel] = useState<ModelId>(
-    () => getModel() ?? DEFAULT_MODEL,
-  );
+  const [model, setModel] = useState<ModelChoice>(() => getModelChoice());
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,7 +32,7 @@ export default function KeySetup({ onDone }: { onDone: () => void }) {
       await new Anthropic({
         apiKey,
         dangerouslyAllowBrowser: true,
-      }).models.retrieve(model);
+      }).models.retrieve(model === "mix" ? getModel("chat") : model);
       saveSettings({ apiKey, model });
       onDone();
     } catch (err) {
@@ -102,11 +100,11 @@ export default function KeySetup({ onDone }: { onDone: () => void }) {
         <span>Model</span>
         <select
           value={model}
-          onChange={(e) => setModel(e.target.value as ModelId)}
+          onChange={(e) => setModel(e.target.value as ModelChoice)}
         >
-          {Object.entries(MODELS).map(([id, m]) => (
+          {Object.entries(MODEL_CHOICES).map(([id, label]) => (
             <option key={id} value={id}>
-              {m.label}
+              {label}
             </option>
           ))}
         </select>

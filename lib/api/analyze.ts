@@ -172,7 +172,7 @@ export async function POST(req: Request) {
 
   try {
     const res = await anthropic().messages.create({
-      model: getModel(),
+      model: getModel("analysis"),
       max_tokens: 4000,
       system: cachedSystem(system),
       output_config: {
@@ -207,7 +207,7 @@ export async function POST(req: Request) {
       skillScores: analysis.skillScores,
       findings: analysis.findings,
       cardsCreated: created,
-      costUsd: costUsd(res.usage),
+      costUsd: costUsd(res.usage, getModel("analysis")),
     });
   } catch (err) {
     return Response.json(

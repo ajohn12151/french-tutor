@@ -5,6 +5,7 @@ import { initDb } from "@/lib/db";
 import { getApiKey } from "@/lib/anthropic";
 import KeySetup from "./KeySetup";
 import LanguagePicker from "./LanguagePicker";
+import Echo from "./Echo";
 import { activePack } from "@/lib/store";
 
 const BROWSE_FLAG = "tutor.browseWithoutKey";
@@ -37,20 +38,19 @@ export default function Boot({ children }: { children: React.ReactNode }) {
   }, []);
 
   if (error) return <div className="banner error">Couldn&apos;t open local storage: {error}</div>;
-  if (!ready) return <p className="status">Loading…</p>;
+  if (!ready) return <p className="status" style={{ marginTop: "40vh" }}>Loading…</p>;
 
   if (needsKey) {
     return (
       <>
-        <div className="masthead">
-          <h1>
-            <LanguagePicker onChange={() => rerender((n) => n + 1)} />
-          </h1>
-        </div>
-        <p className="lede">
-          Learn {activePack().name} by speaking it. You talk, the tutor talks back, and afterwards your mistakes
-          become flashcards you answer out loud.
-        </p>
+        <section className="welcome">
+          <Echo mood="idle" />
+          <h1>Learn {activePack().name} by speaking it</h1>
+          <p className="lede">
+            Talk with Echo, your tutor. Afterwards your mistakes become flashcards you answer out loud.
+          </p>
+          <LanguagePicker onChange={() => rerender((n) => n + 1)} />
+        </section>
         <KeySetup onDone={() => setNeedsKey(false)} />
         <button
           className="ghost"

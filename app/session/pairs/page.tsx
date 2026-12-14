@@ -1,13 +1,15 @@
 "use client";
 
-import { activePack } from "@/lib/store";
-import { useEffect, useMemo, useState } from "react";
+import { activePack, getProfile } from "@/lib/store";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { getPack } from "@/lib/languages";
-import { getProfile } from "@/lib/store";
 import { addCard } from "@/lib/srs";
 import { minimalPairs, whichWordHeard, type MinimalPair } from "@/lib/pairs";
+import { logPairsRound } from "@/lib/xp";
+import Echo, { type Mood } from "@/app/Echo";
+import { Check, Close, Mic, Speaker } from "@/app/icons";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
 const lang = () => activePack().bcp47;
@@ -25,7 +27,13 @@ type Side = "a" | "b";
  */
 export default function PairsDrill() {
   const profile = useMemo(() => getProfile(), []);
-  const round = useMemo(() => shuffle(minimalPairs(getPack(profile.lang))).slice(0, ROUND), [profile.lang]);
+  const [roundNo, setRoundNo] = useState(0);
+  const round = useMemo(
+    () => shuffle(minimalPairs(getPack(profile.lang))).slice(0, ROUND),
+    // a new shuffle each round
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [profile.lang, roundNo],
+  );
 
   const [index, setIndex] = useState(0);
   const [played, setPlayed] = useState<Side>(() => randomSide());
@@ -34,14 +42,25 @@ export default function PairsDrill() {
   const [busy, setBusy] = useState<"playing" | "listening" | null>(null);
   const [score, setScore] = useState({ ear: 0, mouth: 0, said: 0 });
   const [error, setError] = useState<string | null>(null);
+  const [pops, setPops] = useState(0);
+  const startedAt = useRef(Date.now());
 
   const pair = round[index];
   const speech = getSpeech();
+  const finished = index >= round.length;
 
   useEffect(() => {
     void waitForVoices();
     return () => speech.cancel();
   }, [speech]);
+
+  // Log the round once when it ends, so it earns XP and keeps the streak going.
+  useEffect(() => {
+    if (finished && round.length > 0) {
+      logPairsRound(profile.lang, score.ear, round.length, (Date.now() - startedAt.current) / 1000);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
 
   async function play(word: string) {
     setBusy("playing");
@@ -54,8 +73,10 @@ export default function PairsDrill() {
 
   function pick(side: Side) {
     setPicked(side);
-    if (side === played) setScore((s) => ({ ...s, ear: s.ear + 1 }));
-    else saveMiss(pair, played, profile.lang);
+    if (side === played) {
+      setScore((s) => ({ ...s, ear: s.ear + 1 }));
+      setPops((n) => n + 1);
+    } else saveMiss(pair, played, profile.lang);
   }
 
   async function say() {
@@ -84,116 +105,186 @@ export default function PairsDrill() {
     setError(null);
   }
 
-  if (index >= round.length) {
+  function again() {
+    setRoundNo((n) => n + 1);
+    setIndex(0);
+    setScore({ ear: 0, mouth: 0, said: 0 });
+    startedAt.current = Date.now();
+  }
+
+  if (round.length === 0) {
     return (
-      <Shell>
-        <div className="card">
-          <h2>Done: {round.length} pairs</h2>
-          <p>
-            Heard correctly {score.ear}/{round.length}
-            {score.said > 0 && ` · said so the recognizer heard the right word ${score.mouth}/${score.said}`}. Misses
-            were added to Review as phoneme cards.
-          </p>
+      <Bar progress={0}>
+        <p className="lede">This language pack has no sound pairs yet.</p>
+      </Bar>
+    );
+  }
+
+  if (finished) {
+    const xp = 5 + 2 * score.ear;
+    return (
+      <div className="celebrate">
+        <Confetti />
+        <Echo mood="happy" />
+        <h2>Round complete!</h2>
+        <p>
+          {score.ear === round.length
+            ? "A perfect ear. Every pair, right."
+            : "Misses went to Review as cards, so they'll come back."}
+        </p>
+        <div className="tiles">
+          <div className="tile">
+            <b>XP</b>
+            <span>+{xp}</span>
+          </div>
+          <div className="tile" style={{ "--c": "var(--mint)" } as React.CSSProperties}>
+            <b>Ear</b>
+            <span>
+              {score.ear}/{round.length}
+            </span>
+          </div>
+          <div className="tile" style={{ "--c": "var(--violet)" } as React.CSSProperties}>
+            <b>Voice</b>
+            <span>{score.said ? `${score.mouth}/${score.said}` : "–"}</span>
+          </div>
         </div>
-        <button className="primary" onClick={() => {
-            setIndex(0);
-            setScore({ ear: 0, mouth: 0, said: 0 });
-          }}
-          style={{ marginBottom: 10 }}>
+        <div className="spacer" />
+        <button className="primary" onClick={again}>
           Another round
         </button>
-        <Link href="/">
+        <Link href="/" style={{ display: "block", marginTop: 10 }}>
           <button className="ghost" style={{ width: "100%" }}>
-            Back
+            Back to the path
           </button>
         </Link>
-      </Shell>
+      </div>
     );
   }
 
   const target = pair[played];
+  const right = picked !== null && picked === played;
+  const mood: Mood =
+    busy === "playing" ? "speaking" : busy === "listening" ? "listening" : picked === null ? "idle" : right ? "happy" : "sad";
 
   return (
-    <Shell meta={`${index + 1} / ${round.length}`}>
-      <div className="card">
-        <h2>{pair.label}</h2>
-        <p>
-          {pair.a.word} <span className="meta">({pair.a.gloss})</span> vs {pair.b.word}
-          {pair.b.gloss && <span className="meta"> ({pair.b.gloss})</span>}
-        </p>
+    <Bar progress={(index + (picked ? 1 : 0)) / round.length} count={`${index + 1}/${round.length}`}>
+      {pops > 0 && right && (
+        <div key={pops} className="xp-pop" aria-hidden="true">
+          +2 XP
+        </div>
+      )}
+
+      <div className="prompt">
+        <Echo mood={mood} />
+        <div>
+          <h2>Which word do you hear?</h2>
+          <p className="meta">{pair.label}</p>
+        </div>
       </div>
 
       <button
-        className="primary"
+        className="go listen"
+        style={{ width: "100%" }}
         onClick={() => play(target.word)}
         disabled={busy !== null || !speech.canSpeak}
-        style={{ marginBottom: 12 }}
       >
-        {busy === "playing" ? "Playing…" : "1. Play: which one is it?"}
+        <Speaker /> {busy === "playing" ? "Playing…" : picked ? "Play it again" : "Play the word"}
       </button>
 
-      <div className="row" style={{ gap: 10 }}>
+      <div className="choices">
         {(["a", "b"] as const).map((side) => (
           <button
             key={side}
-            style={{
-              flex: 1,
-              fontSize: 24,
-              fontFamily: "var(--serif)",
-              opacity: 1,
-              borderColor:
-                picked === null ? undefined : side === played ? "var(--learner)" : side === picked ? "var(--danger)" : undefined,
-            }}
+            lang={lang()}
+            className={picked === null ? "" : side === played ? "right" : side === picked ? "missed" : ""}
             disabled={picked !== null}
             onClick={() => pick(side)}
           >
             {pair[side].word}
+            {pair[side].gloss && <small>{pair[side].gloss}</small>}
           </button>
         ))}
       </div>
 
       {picked !== null && (
-        <>
-          <div className={`banner ${picked === played ? "ok" : "error"}`} style={{ marginTop: 14 }}>
-            {picked === played ? "Right: " : "Not quite. It was "}
-            <strong>{target.word}</strong>
+        <div className={`sheet ${right ? "good" : "bad"}`} role="status">
+          <h3>
+            {right ? <Check /> : <Close />} {right ? "Nice ear!" : "Not quite"}
+          </h3>
+          <p>
+            {right ? "That was " : "It was "}
+            <strong lang={lang()}>{target.word}</strong>
             {target.gloss && ` (${target.gloss})`}.{" "}
-            <button
-              className="ghost"
-              style={{ minHeight: 32, padding: "0 10px", marginLeft: 6 }}
-              onClick={() => play(`${pair.a.word}. ${pair.b.word}.`)}
-              disabled={busy !== null}
-            >
-              Hear both
+            {heard &&
+              (heard.side === played
+                ? `You said it and the recognizer heard "${heard.text}". Spot on.`
+                : `The recognizer heard "${heard.text || "nothing"}"${
+                    heard.side ? `, which is ${pair[heard.side].word}` : ""
+                  }.`)}
+            {error && ` ${error}`}
+          </p>
+          <div className="row">
+            {speech.canListen && (
+              <button className="ghost listen" style={{ flex: 1 }} onClick={say} disabled={busy !== null}>
+                <Mic /> {busy === "listening" ? "Listening…" : "Say it"}
+              </button>
+            )}
+            <button className={right ? "go" : "wrong"} style={{ flex: 1.4 }} onClick={next}>
+              Continue
             </button>
           </div>
-
-          {speech.canListen ? (
-            <button className="primary" onClick={say} disabled={busy !== null} style={{ marginTop: 6 }}>
-              {busy === "listening" ? "Listening…" : `2. Now say "${target.word}"`}
-            </button>
-          ) : (
-            <p className="meta">This browser can&apos;t do speech recognition, so the speaking step is skipped.</p>
-          )}
-
-          {heard && (
-            <div className={`banner ${heard.side === played ? "ok" : "error"}`} style={{ marginTop: 14 }}>
-              The recognizer heard &ldquo;{heard.text || "nothing"}&rdquo;.{" "}
-              {heard.side === played
-                ? "That's the right word."
-                : heard.side
-                  ? `That's ${pair[heard.side].word}, the other word of the pair.`
-                  : "Neither word; try once more or move on."}
-            </div>
-          )}
-          {error && <div className="banner error">{error}</div>}
-
-          <button className="ghost" style={{ width: "100%", marginTop: 12 }} onClick={next}>
-            Next pair
+          <button
+            className="quiet"
+            style={{ marginTop: 4, color: "inherit" }}
+            onClick={() => play(`${pair.a.word}. ${pair.b.word}.`)}
+            disabled={busy !== null}
+          >
+            Hear both
           </button>
-        </>
+        </div>
       )}
-    </Shell>
+    </Bar>
+  );
+}
+
+function Bar({ progress, count, children }: { progress: number; count?: string; children: React.ReactNode }) {
+  return (
+    <>
+      <div className="lessonbar">
+        <Link href="/" className="close" aria-label="Leave the drill">
+          <Close />
+        </Link>
+        <div className="meter" role="progressbar" aria-label="Round progress" aria-valuenow={Math.round(progress * 100)}>
+          <i style={{ width: `${Math.max(progress * 100, 3)}%`, "--fill": "var(--mint)" } as React.CSSProperties} />
+        </div>
+        {count && <span className="count">{count}</span>}
+      </div>
+      {children}
+    </>
+  );
+}
+
+const CONFETTI_COLORS = ["var(--sun)", "var(--mint)", "var(--tangerine)", "var(--violet)", "var(--coral)"];
+
+function Confetti() {
+  const bits = useMemo(
+    () =>
+      Array.from({ length: 36 }, (_, i) => ({
+        left: `${Math.random() * 100}%`,
+        background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+        "--d": `${Math.random() * 0.6}s`,
+        "--t": `${1.8 + Math.random() * 1.4}s`,
+        "--dx": `${(Math.random() - 0.5) * 120}px`,
+        "--r": `${360 + Math.random() * 720}deg`,
+      })),
+    [],
+  );
+  return (
+    <div className="confetti" aria-hidden="true">
+      {bits.map((style, i) => (
+        <i key={i} style={style as React.CSSProperties} />
+      ))}
+    </div>
   );
 }
 
@@ -220,20 +311,4 @@ function shuffle<T>(xs: T[]): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-function Shell({ meta, children }: { meta?: string; children: React.ReactNode }) {
-  return (
-    <>
-      <div className="masthead">
-        <h1>
-          <Link href="/" style={{ color: "var(--text)" }}>
-            ← Sound pairs
-          </Link>
-        </h1>
-        {meta && <span className="level">{meta}</span>}
-      </div>
-      {children}
-    </>
-  );
 }

@@ -1,207 +1,248 @@
 "use client";
 
 import Link from "next/link";
-import { getProfile } from "@/lib/store";
+import { useState } from "react";
+import { db } from "@/lib/db";
 import { getPack } from "@/lib/languages";
 import { talkGate } from "@/lib/gate";
-import { db } from "@/lib/db";
-import { useState } from "react";
-import { unlockDemo } from "@/lib/store";
+import { getProfile, unlockDemo } from "@/lib/store";
 import { getApiKey } from "@/lib/anthropic";
 import { minimalPairs } from "@/lib/pairs";
+import { xpSummary } from "@/lib/xp";
+import Echo from "./Echo";
 import LanguagePicker from "./LanguagePicker";
+import { Bolt, Book, Cards, Chat, Ear, Flame, Gear, Lock, Repeat, Check, Target, Trophy, Wave } from "./icons";
 
 const BACKUP_KEY = "tutor.lastExport";
 const BACKUP_EVERY_DAYS = 14;
 
+/** What Echo says on the home screen, in the language being learned, with a gloss. */
+const HELLO: Record<string, [string, string]> = {
+  fr: ["Salut ! On parle ?", "Hi! Shall we talk?"],
+  es: ["¡Hola! ¿Platicamos?", "Hi! Shall we chat?"],
+};
+
+/** Horizontal offsets that make the path wind like a river. */
+const WIND = ["0px", "54px", "78px", "54px", "0px", "-54px", "-78px", "-54px"];
+
+interface Step {
+  href: string;
+  name: string;
+  sub: string;
+  icon: React.ReactNode;
+  color: "tangerine" | "mint" | "violet" | "sun";
+  done?: boolean;
+  locked?: boolean;
+  badge?: number;
+}
+
 export default function Home() {
   const [, rerender] = useState(0);
+  const refresh = () => rerender((n) => n + 1);
   const profile = getProfile();
   const pack = getPack(profile.lang);
-
-  const stats = db()
-    .prepare(
-      `SELECT COALESCE(SUM(speaking_s), 0) AS speaking_s,
-              COUNT(*)                     AS sessions
-         FROM sessions
-        WHERE lang = ? AND ended_at IS NOT NULL`,
-    )
-    .get(profile.lang) as { speaking_s: number; sessions: number };
-
-  const dueCount = (
-    db()
-      .prepare(
-        `SELECT COUNT(*) AS n FROM cards
-          WHERE lang = ? AND suspended = 0 AND due <= datetime('now')`,
-      )
-      .get(profile.lang) as { n: number }
-  ).n;
-
-  const hasConversations = (
-    db()
-      .prepare(
-        `SELECT COUNT(*) AS n FROM sessions
-          WHERE lang = ? AND mode IN ('conversation','placement') AND transcript != '[]'`,
-      )
-      .get(profile.lang) as { n: number }
-  ).n;
-
-  const spokenHours = stats.speaking_s / 3600;
-  const [lo, hi] = pack.hoursToConversational;
+  const xp = xpSummary(profile.lang);
   const gate = talkGate(profile.lang);
+
+  const count = (sql: string) => (db().prepare(sql).get(profile.lang) as { n: number }).n;
+  const dueCount = count(
+    `SELECT COUNT(*) AS n FROM cards WHERE lang = ? AND suspended = 0 AND due <= datetime('now')`,
+  );
+  const conversations = count(
+    `SELECT COUNT(*) AS n FROM sessions
+      WHERE lang = ? AND mode IN ('conversation','placement') AND transcript != '[]'`,
+  );
+  const pairRounds = count(`SELECT COUNT(*) AS n FROM sessions WHERE lang = ? AND mode = 'pairs'`);
+  const spokenS = count(
+    `SELECT COALESCE(SUM(speaking_s), 0) AS n FROM sessions WHERE lang = ? AND ended_at IS NOT NULL`,
+  );
+
   const pair = minimalPairs(pack)[0];
+  const [hello, gloss] = HELLO[pack.code] ?? [`${pack.name}?`, "Shall we talk?"];
+  const [, hoursHi] = pack.hoursToConversational;
 
   // Progress lives only in this browser, so nudge toward an export now and then.
   const lastExport = Number(localStorage.getItem(BACKUP_KEY) ?? 0);
-  const backupDue =
-    stats.sessions + dueCount > 0 &&
-    Date.now() - lastExport > BACKUP_EVERY_DAYS * 86_400_000;
+  const backupDue = !!getApiKey() && xp.total > 0 && Date.now() - lastExport > BACKUP_EVERY_DAYS * 86_400_000;
+
+  const steps: Step[] = [
+    {
+      href: "/session/placement",
+      name: "Placement",
+      sub: profile.placed_at ? `Placed at ${profile.cefr_level}` : "Find your level",
+      icon: <Target />,
+      color: "sun",
+      done: !!profile.placed_at,
+    },
+    {
+      href: "/session/pairs",
+      name: "Sound pairs",
+      sub: pair ? `${pair.a.word} or ${pair.b.word}?` : "Train your ear",
+      icon: <Ear />,
+      color: "mint",
+      done: pairRounds > 0,
+    },
+    {
+      href: "/session/immersion",
+      name: "Core words",
+      sub: gate.coreTotal ? `${gate.coreMastered}/${gate.coreTotal} mastered` : "Build your first 1,000",
+      icon: <Book />,
+      color: "violet",
+    },
+    {
+      href: "/session/conversation",
+      name: "Talk",
+      sub: gate.unlocked ? "Real conversations" : "Unlocks after core words",
+      icon: <Chat />,
+      color: "tangerine",
+      locked: !gate.unlocked,
+      done: conversations > 0,
+    },
+    {
+      href: "/session/review",
+      name: "Review",
+      sub: dueCount ? `${dueCount} cards due` : "Your mistakes, out loud",
+      icon: <Cards />,
+      color: "mint",
+      badge: dueCount || undefined,
+    },
+    {
+      href: "/session/drill/shadow",
+      name: "Shadow",
+      sub: conversations ? "Speak along" : "After your first talk",
+      icon: <Repeat />,
+      color: "violet",
+      locked: conversations === 0,
+    },
+    {
+      href: "/session/drill/decode",
+      name: "Decode",
+      sub: conversations ? "Real-speed listening" : "After your first talk",
+      icon: <Wave />,
+      color: "tangerine",
+      locked: conversations === 0,
+    },
+    {
+      href: "/progress",
+      name: "Progress",
+      sub: `${(spokenS / 3600).toFixed(1)} of ~${hoursHi}h spoken`,
+      icon: <Trophy />,
+      color: "sun",
+    },
+  ];
+  const current = steps.findIndex((s) => !s.done && !s.locked);
+
+  const goalPct = Math.min(100, (xp.today / xp.goal) * 100);
+  const todayKey = xp.week.at(-1)?.day;
 
   return (
     <>
-      <div className="masthead">
-        <h1>
-          <LanguagePicker onChange={() => rerender((n) => n + 1)} />
-        </h1>
-        <div className="row" style={{ gap: 14 }}>
-          <Link href="/progress" className="level">
-            {profile.cefr_level} · {spokenHours.toFixed(1)}h
-          </Link>
-          <Link href="/settings" className="level">
-            Settings
-          </Link>
-        </div>
-      </div>
+      <header className="topbar">
+        <LanguagePicker onChange={refresh} />
+        <div className="spacer" />
+        <span className={`pill streak${xp.streak ? "" : " cold"}`} aria-label={`${xp.streak}-day streak`}>
+          <Flame /> {xp.streak}
+        </span>
+        <span className="pill xp" aria-label={`${xp.today} XP today`}>
+          <Bolt /> {xp.today}
+        </span>
+        <Link href="/settings" className="icon-link" aria-label="Settings">
+          <Gear />
+        </Link>
+      </header>
 
       {!getApiKey() && (
         <div className="banner warn">
-          You&apos;re looking around without a Claude API key. Anything that
-          talks to the tutor needs one:{" "}
-          <Link href="/settings">add it in Settings</Link>.
+          You&apos;re exploring without a Claude API key. Sound pairs works now; Talk and the rest need one.{" "}
+          <Link href="/settings">Add your key</Link>.
         </div>
       )}
-
       {backupDue && (
         <div className="banner warn">
-          Your progress is saved only in this browser.{" "}
-          <Link href="/settings">Export a backup</Link>{" "}
-          {lastExport
-            ? "(last one was over two weeks ago)"
-            : "so it can\u2019t be lost"}
-          .
+          Your progress is saved only in this browser. <Link href="/settings">Export a backup</Link>.
         </div>
       )}
 
-      {!profile.placed_at && (
-        <>
-          <div className="banner warn">
-            You haven&apos;t been placed yet. Placement measures what you
-            already understand. Take it even if you&apos;re starting from zero:
-            it&apos;s also what can unlock Talk early.
-          </div>
-          <Link href="/session/placement" style={{ display: "block" }}>
-            <button className="primary" style={{ marginBottom: 18 }}>
-              Take the placement
-            </button>
-          </Link>
-        </>
-      )}
+      <section className="hero">
+        <Echo mood="idle" />
+        <div className="bubble">
+          <span className="said" lang={pack.bcp47}>
+            {hello}
+          </span>
+          {gloss}
+        </div>
+      </section>
 
       {gate.unlocked ? (
         <Link href="/session/conversation" style={{ display: "block" }}>
-          <button className="primary" style={{ marginBottom: 18 }}>
-            Start talking
-          </button>
+          <button className="primary">Start talking</button>
+        </Link>
+      ) : !profile.placed_at ? (
+        <Link href="/session/placement" style={{ display: "block" }}>
+          <button className="primary">Find my level</button>
         </Link>
       ) : (
-        <div className="card" style={{ marginBottom: 18 }}>
-          <Link href="/session/immersion">
-            <h2>Talk is locked</h2>
-            <p>
-              Core vocab {gate.coreMastered}/{gate.coreTotal} mastered ·{" "}
-              {(gate.immersionMinutes / 60).toFixed(1)}h immersion logged.
-              Comprehension comes first: build the deck and log hours in
-              Immersion.
-            </p>
-          </Link>
-          <button
-            className="ghost"
-            style={{ marginTop: 12, minHeight: 40, padding: "0 14px" }}
-            onClick={() => {
-              unlockDemo();
-              rerender((n) => n + 1);
-            }}
-          >
-            Unlock Talk for a demo
-          </button>
-        </div>
+        <Link href="/session/pairs" style={{ display: "block" }}>
+          <button className="primary">Warm up with sound pairs</button>
+        </Link>
+      )}
+      {!gate.unlocked && (
+        <button
+          className="quiet"
+          style={{ marginTop: 6 }}
+          onClick={() => {
+            unlockDemo();
+            refresh();
+          }}
+        >
+          Skip ahead: unlock Talk for a demo
+        </button>
       )}
 
-      <nav className="modes" aria-label="Practice">
-        <Link href="/session/immersion">
-          <div className="card">
-            <h2>Immersion</h2>
-            <p>Log watched/listened hours and build the frequency-core deck.</p>
+      <div className="goalbar">
+        <div style={{ flex: 1 }}>
+          <div className="row" style={{ justifyContent: "space-between", marginBottom: 6 }}>
+            <strong>Daily goal</strong>
+            <span className="label">
+              {xp.today} / {xp.goal} XP
+            </span>
           </div>
-        </Link>
+          <div className="meter" role="progressbar" aria-label="Daily goal" aria-valuenow={xp.today} aria-valuemax={xp.goal}>
+            <i style={{ width: `${Math.max(goalPct, 4)}%` }} />
+          </div>
+          <div className="week" style={{ marginTop: 10, justifyContent: "space-between" }}>
+            {xp.week.map((d) => (
+              <span key={d.day} className={`${d.active ? "on" : ""} ${d.day === todayKey ? "today" : ""}`}>
+                {d.label}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
 
-        <Link href="/session/review">
-          <div className="card">
-            <h2 style={dueCount > 0 ? { color: "var(--learner)" } : undefined}>
-              Review{dueCount > 0 ? ` · ${dueCount} due` : ""}
-            </h2>
-            <p>
-              {dueCount > 0
-                ? "Say them out loud. Recognition isn't recall."
-                : "Cards land here after a conversation gets analysed."}
-            </p>
-          </div>
-        </Link>
-
-        <Link href="/session/drill/shadow">
-          <div className="card">
-            <h2>Shadow</h2>
-            <p>
-              {hasConversations > 0
-                ? "Speak along with sentences from your own conversations. Trains rhythm and intonation."
-                : "Unlocks after your first conversation."}
-            </p>
-          </div>
-        </Link>
-
-        <Link href="/session/drill/decode">
-          <div className="card">
-            <h2>Decode</h2>
-            <p>
-              {hasConversations > 0
-                ? "The same sentences at real native speed, the way people actually say them."
-                : "Unlocks after your first conversation."}
-            </p>
-          </div>
-        </Link>
-
-        <Link href="/session/pairs">
-          <div className="card">
-            <h2>Sound pairs</h2>
-            <p>
-              {pair ? `${pair.a.word} or ${pair.b.word}? ` : ""}Hear the
-              difference, then say it. No API key needed.
-            </p>
-          </div>
-        </Link>
-
-        <Link href="/progress">
-          <div className="card">
-            <h2>Progress</h2>
-            <p>
-              {stats.sessions === 0
-                ? `No sessions yet. Conversational ${pack.name} takes roughly ${lo}–${hi} hours of practice.`
-                : `${spokenHours.toFixed(1)} hours of actual speaking across ${stats.sessions} ${
-                    stats.sessions === 1 ? "session" : "sessions"
-                  }.`}
-            </p>
-          </div>
-        </Link>
+      <nav className="path" aria-label="Your path">
+        {steps.map((s, i) => {
+          const cls = `node ${s.locked ? "locked" : s.done ? "done" : s.color}${i === current ? " current" : ""}`;
+          const style = { "--x": WIND[i % WIND.length] } as React.CSSProperties;
+          const body = (
+            <>
+              {i === current && <span className="here">Start here</span>}
+              <span className="disc">{s.locked ? <Lock /> : s.done ? <Check /> : s.icon}</span>
+              {s.badge ? <span className="badge">{s.badge}</span> : null}
+              <span className="name">{s.name}</span>
+              <span className="sub">{s.sub}</span>
+            </>
+          );
+          return s.locked ? (
+            <div key={s.href} className={cls} style={style} aria-disabled="true">
+              {body}
+            </div>
+          ) : (
+            <Link key={s.href} href={s.href} className={cls} style={style}>
+              {body}
+            </Link>
+          );
+        })}
       </nav>
     </>
   );

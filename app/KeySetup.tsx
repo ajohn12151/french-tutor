@@ -72,21 +72,16 @@ export default function KeySetup({ onDone }: { onDone: () => void }) {
         <div>
           <h2>Your key stays in this browser</h2>
           <p>
-            It&apos;s saved in this browser&apos;s local storage, and requests
-            go straight from this page to api.anthropic.com. This site has no
-            server code: nothing logs, stores or forwards your key, and your
-            learning data stays on this device too. You can remove the key in
-            Settings at any time.
+            It&apos;s kept in this browser and sent only to api.anthropic.com. There&apos;s no server behind
+            this site, so nothing logs or stores it. Your progress stays on this device too.
           </p>
         </div>
 
         <div>
           <h2>Use Chrome, Edge or Safari</h2>
           <p>
-            Speaking uses the browser&apos;s Web Speech API. It works in Chrome,
-            Edge and Safari 14.5+ (desktop and mobile), but not in Firefox.
-            Recognition runs on the browser vendor&apos;s servers, so you need
-            to be online and allow the microphone.
+            Speaking uses the browser&apos;s Web Speech API: Chrome, Edge and Safari 14.5+, on desktop or
+            phone. Not Firefox. You need to be online and allow the microphone.
           </p>
         </div>
       </div>

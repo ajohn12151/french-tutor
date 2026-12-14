@@ -1,41 +1,52 @@
 /*
-  "Two voices at dusk."
-  - Used on a phone, often while walking, often in the evening. Glanced at, not read.
-  - Colour means voice: amber is always the tutor, sage is always you. Nothing else
-    uses those two hues, so the screen says whose turn it is at a glance.
-  - What is said (target-language text) is set in Literata; the interface around it
-    is Atkinson Hyperlegible. Speech looks like speech, chrome looks like chrome.
-  - The one bold element is the voice orb. Everything else stays quiet.
+  "Echo": a speaking game, played at night on a phone.
+  - The mascot IS the microphone. Echo is tangerine when the tutor talks and turns mint
+    when it listens to you; those two hues mean "tutor" and "you" everywhere.
+  - Sunflower is for the one thing to do next (the big 3D button) and for rewards.
+  - Everything you press is chunky and physical: a solid edge under it that you push down.
+  - Spoken text (the language you're learning) is set in Literata; the game around it in Baloo 2.
 */
 
 :root {
-  --night: #161b33;
-  --night-2: #1e2442;
-  --night-3: #272e52;
-  --line: #343c66;
-  --parchment: #ede7da;
-  --mist: #a9adc6;
-  --amber: #f2c57c; /* the tutor's voice */
-  --sage: #9bd7b8; /* your voice */
-  --rose: #f0a3a3;
+  --ink: #120e26;
+  --grape: #191433;
+  --grape-2: #241d47;
+  --grape-3: #30285d;
+  --line: #3d3470;
+  --cream: #fff7ec;
+  --haze: #b9b2dd;
 
-  /* older names, kept so page-level inline styles keep working */
-  --bg: var(--night);
-  --surface: var(--night-2);
-  --surface-2: var(--night-3);
+  --tangerine: #ff8a3d; /* the tutor */
+  --tangerine-edge: #c9581a;
+  --mint: #2ee6a6; /* you */
+  --mint-edge: #13a574;
+  --sun: #ffc93c; /* next step, rewards */
+  --sun-edge: #d29700;
+  --violet: #9b7bff;
+  --violet-edge: #6a49d6;
+  --coral: #ff5c7a;
+  --coral-edge: #c4304f;
+  --locked: #3a3263;
+  --locked-edge: #282150;
+
+  /* older names, kept for page-level inline styles */
+  --bg: var(--grape);
+  --surface: var(--grape-2);
+  --surface-2: var(--grape-3);
   --border: var(--line);
-  --text: var(--parchment);
-  --muted: var(--mist);
-  --accent: var(--parchment);
-  --learner: var(--sage);
-  --warn: var(--amber);
-  --danger: var(--rose);
+  --text: var(--cream);
+  --muted: var(--haze);
+  --accent: var(--sun);
+  --learner: var(--mint);
+  --warn: var(--sun);
+  --danger: var(--coral);
 
-  --serif: var(--font-serif), Georgia, "Times New Roman", serif;
-  --ui: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --serif: var(--font-serif), Georgia, serif;
+  --ui: var(--font-ui), ui-rounded, system-ui, sans-serif;
 
-  --radius: 16px;
-  --tap: 56px; /* minimum comfortable touch target */
+  --radius: 20px;
+  --tap: 56px;
+  --press: 5px;
 }
 
 * {
@@ -46,188 +57,741 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--night);
-  color: var(--parchment);
+  background: var(--grape);
+  color: var(--cream);
   font-family: var(--ui);
   font-size: 17px;
-  line-height: 1.5;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
 
 body {
   min-height: 100dvh;
-  /* a low horizon of light, the last of the evening */
-  background: radial-gradient(120% 60% at 50% 115%, #2a2f55 0%, var(--night) 60%) fixed;
+  background:
+    radial-gradient(60% 40% at 85% -5%, rgba(155, 123, 255, 0.22), transparent 70%),
+    radial-gradient(70% 45% at 0% 105%, rgba(255, 138, 61, 0.14), transparent 70%),
+    var(--grape);
+  background-attachment: fixed;
 }
 
 a {
-  color: var(--parchment);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
-
-a:has(.card),
-a:has(button),
-.masthead a {
+  color: inherit;
   text-decoration: none;
 }
 
+p a,
+.banner a,
+.notes a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 :focus-visible {
-  outline: 2px solid var(--parchment);
+  outline: 3px solid var(--sun);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 .shell {
-  max-width: 600px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+  padding: 18px 18px calc(28px + env(safe-area-inset-bottom));
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-/* ---- masthead ---- */
+h1,
+h2,
+h3 {
+  font-family: var(--ui);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* ---- masthead (inner pages) ---- */
 
 .masthead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
 }
 
-.masthead h1,
-.masthead select.language {
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 500;
+.masthead h1 {
+  font-size: 26px;
   margin: 0;
-  letter-spacing: -0.01em;
-  color: var(--parchment);
-}
-
-.masthead select.language {
-  background: transparent;
-  border: 0;
-  padding: 0 26px 0 0;
-  appearance: none;
-  field-sizing: content;
-  cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, var(--mist) 50%),
-    linear-gradient(135deg, var(--mist) 50%, transparent 50%);
-  background-position: right 8px top 60%, right 2px top 60%;
-  background-size: 6px 6px;
-  background-repeat: no-repeat;
-}
-
-.masthead select.language option {
-  font-size: 17px;
-  background: var(--night-2);
 }
 
 .masthead .level {
-  font-size: 14px;
-  color: var(--mist);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--haze);
   font-variant-numeric: tabular-nums;
 }
 
 .lede {
-  font-family: var(--serif);
-  font-size: 21px;
-  line-height: 1.5;
-  margin: -8px 0 26px;
-  max-width: 32em;
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 22px;
+  color: var(--cream);
 }
 
 /* ---- surfaces ---- */
 
 .card {
-  background: var(--night-2);
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
   border-radius: var(--radius);
-  padding: 18px 20px;
-  margin-bottom: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
 
 .card h2 {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 19px;
   margin: 0 0 4px;
 }
 
 .card p {
   margin: 0;
-  color: var(--mist);
-  font-size: 15px;
+  color: var(--haze);
+  font-size: 15.5px;
 }
 
 a .card {
-  transition: background 140ms ease;
+  transition: transform 120ms ease, border-color 120ms ease;
 }
 
 a:hover .card {
-  background: var(--night-3);
+  border-color: var(--violet);
 }
 
-/* ---- buttons ---- */
+a:active .card {
+  transform: translateY(2px);
+}
+
+/* ---- buttons: physical, with an edge you press down ---- */
 
 button {
+  --face: var(--grape-2);
+  --edge: var(--line);
+  --ink-on: var(--cream);
   font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--night-2);
-  color: var(--parchment);
+  border-radius: 18px;
+  border: 2px solid var(--edge);
+  background: var(--face);
+  color: var(--ink-on);
   min-height: var(--tap);
   padding: 0 22px;
-  transition: background 120ms ease, transform 80ms ease;
+  box-shadow: 0 var(--press) 0 var(--edge);
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+  margin-bottom: var(--press);
 }
 
 button:hover:not(:disabled) {
-  background: var(--night-3);
+  filter: brightness(1.08);
 }
 
 button:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: translateY(var(--press));
+  box-shadow: 0 0 0 var(--edge);
 }
 
 button:disabled {
-  opacity: 0.45;
   cursor: not-allowed;
+  --face: var(--locked);
+  --edge: var(--locked-edge);
+  --ink-on: #8d86b6;
 }
 
-/* primary actions are parchment: colour is kept for the two voices */
 button.primary {
-  background: var(--parchment);
-  border-color: var(--parchment);
-  color: var(--night);
-  font-weight: 700;
+  --face: var(--sun);
+  --edge: var(--sun-edge);
+  --ink-on: var(--ink);
   width: 100%;
+  font-size: 18px;
 }
 
-button.primary:hover:not(:disabled) {
-  background: #fff8ea;
+button.primary:disabled {
+  --face: var(--locked);
+  --edge: var(--locked-edge);
+  --ink-on: #8d86b6;
+}
+
+button.go {
+  --face: var(--mint);
+  --edge: var(--mint-edge);
+  --ink-on: var(--ink);
+}
+
+button.wrong {
+  --face: var(--coral);
+  --edge: var(--coral-edge);
+  --ink-on: var(--ink);
 }
 
 button.ghost {
-  background: transparent;
+  --face: transparent;
+  --edge: var(--line);
+}
+
+/* a secondary action that shouldn't compete with the big button */
+button.quiet {
+  --face: transparent;
+  --edge: transparent;
+  --ink-on: var(--haze);
+  min-height: 44px;
+  font-size: 15px;
+  width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 button.danger {
-  color: var(--rose);
-  border-color: #5a3a4e;
-  background: transparent;
+  --face: transparent;
+  --edge: var(--coral-edge);
+  --ink-on: var(--coral);
 }
 
-/* ---- conversation: a script, not chat bubbles ---- */
+/* ---- top bar on the home screen ---- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.pill.streak {
+  color: var(--sun);
+}
+
+.pill.streak.cold {
+  color: var(--haze);
+}
+
+.pill.xp {
+  color: var(--violet);
+}
+
+select.language {
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--cream);
+  height: 40px;
+  padding: 0 32px 0 14px;
+  border-radius: 999px;
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  appearance: none;
+  cursor: pointer;
+  field-sizing: content;
+  background-image: linear-gradient(45deg, transparent 50%, var(--haze) 50%),
+    linear-gradient(135deg, var(--haze) 50%, transparent 50%);
+  background-position: right 16px top 52%, right 11px top 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+select.language option {
+  background: var(--grape-2);
+}
+
+.icon-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--haze);
+}
+
+.icon-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---- hero: Echo says hello ---- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+
+.hero .echo {
+  width: 112px;
+  height: 112px;
+}
+
+.bubble {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  margin-top: -9px;
+  border: 9px solid transparent;
+  border-left: 0;
+  border-right-color: var(--cream);
+}
+
+.bubble .said {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+/* ---- daily goal ---- */
+
+.goalbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 18px 0 6px;
+}
+
+.week {
+  display: flex;
+  gap: 6px;
+}
+
+.week span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--grape-3);
+  color: var(--haze);
+}
+
+.week span.on {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.week span.today {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.goalbar .label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--haze);
+}
+
+.meter {
+  height: 16px;
+  border-radius: 999px;
+  background: var(--grape-3);
+  overflow: hidden;
+  position: relative;
+}
+
+.meter > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fill, var(--sun));
+  transition: width 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  position: relative;
+}
+
+/* the little highlight that makes the bar look like a tube */
+.meter > i::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 3px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---- the path ---- */
+
+.path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 0 10px;
+}
+
+.node {
+  --face: var(--tangerine);
+  --edge: var(--tangerine-edge);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(var(--x, 0));
+}
+
+.node .disc {
+  width: 76px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--face);
+  color: var(--ink);
+  box-shadow: 0 7px 0 var(--edge);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.node:active .disc {
+  transform: translateY(6px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+.node .disc svg {
+  width: 34px;
+  height: 34px;
+}
+
+.node .name {
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.node .sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--haze);
+  margin-top: -6px;
+  text-align: center;
+  max-width: 150px;
+}
+
+.node.mint {
+  --face: var(--mint);
+  --edge: var(--mint-edge);
+}
+
+.node.violet {
+  --face: var(--violet);
+  --edge: var(--violet-edge);
+}
+
+.node.sun,
+.node.done {
+  --face: var(--sun);
+  --edge: var(--sun-edge);
+}
+
+.node.locked {
+  --face: var(--locked);
+  --edge: var(--locked-edge);
+}
+
+.node.locked .disc {
+  color: #8d86b6;
+}
+
+.node .badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--grape);
+}
+
+/* "start here" flag above the current node */
+.node .here {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  white-space: nowrap;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  animation: hop 1.4s ease-in-out infinite;
+}
+
+.node .here::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  margin-left: -7px;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: var(--cream);
+}
+
+.node.current .disc {
+  outline: 4px solid rgba(255, 247, 236, 0.18);
+  outline-offset: 6px;
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ---- Echo, the mascot ---- */
+
+.echo {
+  --body: var(--tangerine);
+  --body-edge: var(--tangerine-edge);
+  display: block;
+  overflow: visible;
+}
+
+.echo .body {
+  fill: var(--body);
+  stroke: var(--body-edge);
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+
+.echo.listening,
+.echo.hearing,
+.echo.happy {
+  --body: var(--mint);
+  --body-edge: var(--mint-edge);
+}
+
+.echo.thinking {
+  --body: var(--violet);
+  --body-edge: var(--violet-edge);
+}
+
+.echo.sad {
+  --body: var(--coral);
+  --body-edge: var(--coral-edge);
+}
+
+.echo .whole {
+  transform-origin: 60px 110px;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.echo .lids {
+  transform-origin: 60px 48px;
+  animation: blink 4.5s infinite;
+}
+
+.echo .pupils {
+  transition: transform 300ms ease;
+}
+
+.echo.thinking .pupils {
+  transform: translate(3px, -5px);
+}
+
+.echo.listening .pupils,
+.echo.hearing .pupils {
+  transform: translate(4px, 1px);
+}
+
+.echo .mouth {
+  transform-origin: 60px 72px;
+}
+
+.echo.speaking .mouth {
+  animation: talk 0.28s ease-in-out infinite alternate;
+}
+
+.echo.speaking .whole {
+  animation: bob 0.9s ease-in-out infinite;
+}
+
+.echo.hearing .whole {
+  animation: lean 0.6s ease-in-out infinite alternate;
+}
+
+.echo.happy .whole {
+  animation: jump 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 2;
+}
+
+.echo .waves path {
+  opacity: 0;
+  stroke: var(--mint);
+}
+
+.echo.hearing .waves path {
+  animation: wave 0.9s ease-out infinite;
+}
+
+.echo.hearing .waves path:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.echo.hearing .waves path:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.echo .dots circle {
+  opacity: 0;
+  fill: var(--cream);
+}
+
+.echo.thinking .dots circle {
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.echo.thinking .dots circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.echo.thinking .dots circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.02, 0.98);
+  }
+}
+
+@keyframes lean {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(3deg) translateX(2px);
+  }
+}
+
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.05, 0.95);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes talk {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes wave {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+@keyframes dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---- conversation ---- */
 
 .convo {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-height: 0;
 }
 
@@ -236,266 +800,430 @@ button.danger {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-bottom: 8px;
+  gap: 12px;
+  padding: 4px 0 8px;
   -webkit-overflow-scrolling: touch;
 }
 
+/* chat bubbles in the two voice colours; the words themselves in Literata */
 .turn {
+  position: relative;
+  max-width: 86%;
   font-family: var(--serif);
-  font-size: 21px;
-  line-height: 1.45;
+  font-size: 20px;
+  line-height: 1.4;
   white-space: pre-wrap;
   word-break: break-word;
-  padding-left: 14px;
-  border-left: 2px solid;
-}
-
-.turn::before {
-  display: block;
-  font-family: var(--ui);
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 2px;
-  white-space: normal;
+  padding: 12px 16px;
+  border-radius: 22px;
+  border: 2px solid;
+  border-bottom-width: 5px;
+  animation: pop-in 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 .turn.tutor {
-  margin-right: 8%;
-  border-color: var(--amber);
+  align-self: flex-start;
+  background: #2f2147;
+  border-color: var(--tangerine-edge);
+  border-bottom-left-radius: 6px;
 }
 
-.turn.tutor::before {
-  content: "Tutor";
-  color: var(--amber);
-}
-
-/* your lines sit indented, like the second voice in a script */
 .turn.learner {
-  margin-left: 12%;
-  border-color: var(--sage);
-  color: #dcefe4;
-}
-
-.turn.learner::before {
-  content: "You";
-  color: var(--sage);
+  align-self: flex-end;
+  background: #173a3c;
+  border-color: var(--mint-edge);
+  border-bottom-right-radius: 6px;
 }
 
 .turn.interim {
-  opacity: 0.65;
+  opacity: 0.7;
   font-style: italic;
+  border-style: dashed;
+  animation: none;
 }
 
-/* ---- the voice orb ---- */
+@keyframes pop-in {
+  from {
+    transform: scale(0.85) translateY(8px);
+    opacity: 0;
+  }
+}
 
 .mic-dock {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding-top: 12px;
+  gap: 6px;
+  padding-top: 6px;
 }
 
+/* the mic is Echo: tap it to pause or carry on */
 .mic {
-  --voice: var(--parchment);
-  position: relative;
-  width: 116px;
-  height: 116px;
-  border-radius: 50%;
+  --face: transparent;
+  --edge: transparent;
+  width: 150px;
+  height: 150px;
   padding: 0;
-  border: 2px solid var(--voice);
-  background: radial-gradient(circle at 50% 40%, var(--night-3), var(--night-2) 70%);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
   display: grid;
   place-items: center;
-  transition: border-color 240ms ease, box-shadow 240ms ease;
+  margin: 0;
 }
 
-.mic:hover:not(:disabled) {
-  background: radial-gradient(circle at 50% 40%, #323a66, var(--night-2) 70%);
+.mic:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: none;
 }
 
-/* the core takes the colour of whoever holds the floor */
-.mic .core {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--voice);
-  transition: background 240ms ease, transform 240ms ease;
+.mic:disabled {
+  --face: transparent;
+  --edge: transparent;
 }
 
-/* idle or paused: a play triangle in place of the dot */
-.mic:not(.listening):not(.speaking):not(.thinking) .core {
-  width: 0;
-  height: 0;
-  border-radius: 0;
-  background: none;
-  border-style: solid;
-  border-width: 14px 0 14px 24px;
-  border-color: transparent transparent transparent var(--parchment);
-  margin-left: 6px;
-}
-
-.mic::before,
-.mic::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 2px solid var(--voice);
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* listening: your turn; the orb breathes slowly in your colour */
-.mic.listening {
-  --voice: var(--sage);
-  box-shadow: 0 0 0 10px rgba(155, 215, 184, 0.08);
-}
-
-.mic.listening .core {
-  animation: breathe 2.6s ease-in-out infinite;
-}
-
-/* hearing: words are arriving, and ripples answer them */
-.mic.listening.hearing::before {
-  animation: ripple 1.1s ease-out infinite;
-}
-
-.mic.listening.hearing::after {
-  animation: ripple 1.1s ease-out 0.55s infinite;
-}
-
-/* speaking: the tutor talks; amber rings travel outward */
-.mic.speaking {
-  --voice: var(--amber);
-  box-shadow: 0 0 0 10px rgba(242, 197, 124, 0.08);
-}
-
-.mic.speaking::before {
-  animation: ripple 1.6s ease-out infinite;
-}
-
-.mic.speaking::after {
-  animation: ripple 1.6s ease-out 0.8s infinite;
-}
-
-/* thinking: an arc goes round while the reply is written */
-.mic.thinking {
-  --voice: var(--line);
-}
-
-.mic.thinking .core {
-  background: var(--mist);
-  transform: scale(0.6);
-}
-
-.mic.thinking::before {
-  inset: -8px;
-  opacity: 1;
-  border: 2px solid transparent;
-  border-top-color: var(--amber);
-  animation: spin 1.2s linear infinite;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-}
-
-@keyframes ripple {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.55);
-    opacity: 0;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mic .core,
-  .mic::before,
-  .mic::after {
-    animation: none !important;
-  }
-  /* without motion, hearing shows as a thicker ring */
-  .mic.listening.hearing {
-    border-width: 6px;
-  }
+.mic .echo {
+  width: 136px;
+  height: 136px;
 }
 
 .status {
-  font-size: 15px;
-  color: var(--mist);
-  min-height: 22px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--haze);
+  min-height: 24px;
   text-align: center;
 }
 
-.mic.listening ~ .status {
-  color: var(--sage);
+.status.you {
+  color: var(--mint);
 }
 
-.mic.speaking ~ .status {
-  color: var(--amber);
+.status.tutor {
+  color: var(--tangerine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .echo .lids {
+    transform: scaleY(0);
+  }
+  .echo.hearing .waves path {
+    opacity: 1;
+  }
+}
+
+/* ---- lessons: progress bar, feedback sheet, celebration ---- */
+
+.lessonbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lessonbar .close {
+  color: var(--haze);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.lessonbar .meter {
+  flex: 1;
+}
+
+.lessonbar .count {
+  font-weight: 800;
+  color: var(--haze);
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.prompt .echo {
+  width: 96px;
+  height: 96px;
+}
+
+.prompt h2 {
+  font-size: 22px;
+  margin: 0 0 2px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 8px 0 14px;
+}
+
+.choices button {
+  min-height: 112px;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  --face: var(--grape-2);
+  --edge: var(--line);
+}
+
+.choices button small {
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--haze);
+}
+
+.choices button.right {
+  --face: #173a3c;
+  --edge: var(--mint);
+  color: var(--mint);
+}
+
+.choices button.missed {
+  --face: #3a1a33;
+  --edge: var(--coral);
+  color: var(--coral);
+}
+
+.choices button:disabled {
+  cursor: default;
+  --ink-on: var(--cream);
+}
+
+.choices button.right small,
+.choices button.missed small {
+  color: inherit;
+}
+
+.listen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.listen svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* the feedback sheet slides up from the bottom, like a verdict */
+.sheet {
+  position: sticky;
+  bottom: 0;
+  margin: auto -18px calc(-28px - env(safe-area-inset-bottom));
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+  animation: slide-up 280ms cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.sheet.good {
+  background: #173a3c;
+  color: var(--mint);
+}
+
+.sheet.bad {
+  background: #3a1a33;
+  color: var(--coral);
+}
+
+.sheet h3 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet h3 svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sheet p {
+  margin: 0 0 14px;
+  color: var(--cream);
+  font-size: 16px;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.xp-pop {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--sun);
+  text-shadow: 0 4px 0 var(--sun-edge);
+  pointer-events: none;
+  animation: float-up 1.1s ease-out forwards;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -60px) scale(1);
+  }
+}
+
+.celebrate {
+  position: relative;
+  text-align: center;
+  padding-top: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.celebrate .echo {
+  width: 150px;
+  height: 150px;
+  margin: 10px auto 6px;
+}
+
+.celebrate h2 {
+  font-size: 32px;
+  color: var(--sun);
+  margin: 6px 0 4px;
+}
+
+.celebrate > p {
+  color: var(--haze);
+  margin: 0 0 22px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tile {
+  border-radius: 18px;
+  border: 3px solid var(--c, var(--sun));
+  overflow: hidden;
+  background: var(--grape-2);
+}
+
+.tile b {
+  display: block;
+  background: var(--c, var(--sun));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 0;
+}
+
+.tile span {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 10px 0;
+  color: var(--c, var(--sun));
+  font-variant-numeric: tabular-nums;
+}
+
+.confetti {
+  z-index: 3;
+  position: absolute;
+  inset: 0 -18px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  animation: fall var(--t, 2.4s) cubic-bezier(0.3, 0.6, 0.6, 1) var(--d, 0s) forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--dx, 0), 110vh) rotate(var(--r, 540deg));
+  }
 }
 
 /* ---- messages ---- */
 
 .banner {
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 12px 16px;
-  font-size: 15px;
+  font-size: 15.5px;
+  font-weight: 600;
   margin-bottom: 14px;
-  border: 1px solid;
+  border: 2px solid;
 }
 
 .banner.error {
-  background: #2c2238;
-  border-color: #5a3a4e;
-  color: var(--rose);
+  background: #3a1a33;
+  border-color: var(--coral-edge);
+  color: #ffc2cd;
 }
 
-/* notices are neutral: amber belongs to the tutor's voice */
 .banner.warn {
-  background: transparent;
-  border: 0;
-  border-left: 2px solid var(--mist);
-  border-radius: 0;
-  padding: 2px 0 2px 14px;
-  color: var(--mist);
+  background: var(--grape-2);
+  border-color: var(--line);
+  color: var(--haze);
 }
 
-.banner a {
-  color: inherit;
+.banner.ok {
+  background: #173a3c;
+  border-color: var(--mint-edge);
+  color: var(--mint);
 }
 
 .goal {
-  background: var(--night-2);
-  border-radius: 12px;
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  border-radius: 18px;
   padding: 12px 16px;
   font-size: 15px;
-  color: var(--mist);
+  color: var(--haze);
 }
 
 .goal strong {
   display: block;
-  font-family: var(--serif);
   font-size: 18px;
-  font-weight: 500;
-  color: var(--parchment);
+  font-weight: 800;
+  color: var(--cream);
   margin-bottom: 2px;
 }
 
@@ -510,12 +1238,67 @@ button.danger {
 }
 
 .meta {
-  font-size: 13px;
-  color: var(--mist);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--haze);
   font-variant-numeric: tabular-nums;
 }
 
 /* ---- setup / settings ---- */
+
+.notes {
+  margin-bottom: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.notes > div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  background: var(--grape-2);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.notes > div::before {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.notes > div:nth-child(1)::before {
+  content: "1";
+  background: var(--sun);
+}
+
+.notes > div:nth-child(2)::before {
+  content: "2";
+  background: var(--mint);
+}
+
+.notes > div:nth-child(3)::before {
+  content: "3";
+  background: var(--violet);
+}
+
+.notes h2 {
+  font-size: 17px;
+  margin: 0 0 2px;
+}
+
+.notes p {
+  margin: 0;
+  color: var(--haze);
+  font-size: 15px;
+}
 
 .field {
   display: block;
@@ -524,8 +1307,8 @@ button.danger {
 
 .field span {
   display: block;
-  font-size: 14px;
-  color: var(--mist);
+  font-size: 15px;
+  font-weight: 800;
   margin-bottom: 6px;
 }
 
@@ -535,65 +1318,41 @@ button.danger {
   min-height: var(--tap);
   padding: 0 18px;
   font: inherit;
-  color: var(--parchment);
-  background: var(--night);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  font-weight: 600;
+  color: var(--cream);
+  background: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 16px;
 }
 
-/* first-run notes and the home mode list: hairlines, not a stack of tiles */
-.modes {
-  border-top: 1px solid var(--line);
-  margin-top: 10px;
+.field input:focus,
+.field select:focus {
+  border-color: var(--violet);
+  outline: none;
 }
 
-.modes .card {
-  background: transparent;
-  border-radius: 0;
-  border-bottom: 1px solid var(--line);
-  margin: 0;
-  padding: 16px 2px;
-}
-
-.modes a:hover .card {
-  background: transparent;
-}
-
-.modes a:hover .card h2 {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.notes {
-  border-top: 1px solid var(--line);
+.welcome {
+  text-align: center;
   margin-bottom: 18px;
 }
 
-.notes > div {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+.welcome .echo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
 }
 
-.notes h2 {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 0 0 4px;
+.welcome h1 {
+  font-size: 34px;
+  margin: 8px 0 6px;
 }
 
-.notes p {
-  margin: 0;
-  color: var(--mist);
-  font-size: 15px;
+.welcome .lede {
+  font-size: 18px;
+  color: var(--haze);
+  margin-bottom: 0;
 }
 
-.modes .card h2 {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.banner.ok {
-  background: #1d3036;
-  border-color: #3b5d55;
-  color: var(--sage);
+.welcome .language {
+  margin-top: 12px;
 }

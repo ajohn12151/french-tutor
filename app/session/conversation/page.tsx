@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { useVoiceLoop, type ScenarioFraming } from "@/lib/useVoiceLoop";
+import Echo, { type Mood } from "@/app/Echo";
+import { Close } from "@/app/icons";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
 const lang = () => activePack().bcp47;
@@ -99,27 +101,28 @@ export default function ConversationPage() {
   const error = bootError ?? loop.error;
   const phase = booting ? "boot" : loop.phase;
 
-  const micClass =
+  const mood: Mood =
     phase === "listening"
-      ? "mic listening"
+      ? loop.interim
+        ? "hearing"
+        : "listening"
       : phase === "tutor"
-        ? "mic speaking"
+        ? "speaking"
         : phase === "thinking"
-          ? "mic thinking"
-          : "mic";
-  const hearing = phase === "listening" && loop.interim ? " hearing" : "";
+          ? "thinking"
+          : phase === "error" || error
+            ? "sad"
+            : "idle";
+  const statusClass = phase === "listening" ? "status you" : phase === "tutor" ? "status tutor" : "status";
 
   return (
     <>
-      <div className="masthead">
-        <h1>
-          <Link href="/" style={{ color: "var(--text)" }}>
-            ← {activePack().name}
-          </Link>
-        </h1>
-        <span className="level">
-          {Math.round(loop.speakingMs / 1000)}s spoken{sessionId ? ` · #${sessionId}` : ""}
-        </span>
+      <div className="lessonbar">
+        <Link href="/" className="close" aria-label="Leave the conversation">
+          <Close />
+        </Link>
+        <strong style={{ flex: 1 }}>Talk · {activePack().name}</strong>
+        <span className="count">{Math.round(loop.speakingMs / 1000)}s spoken</span>
       </div>
 
       {error && <div className="banner error">{error}</div>}
@@ -143,15 +146,15 @@ export default function ConversationPage() {
 
         <div className="mic-dock">
           <button
-            className={micClass + hearing}
+            className="mic"
             onClick={phase === "listening" || phase === "tutor" ? loop.stop : loop.resume}
             disabled={phase === "boot" || phase === "thinking"}
             aria-label={phase === "listening" || phase === "tutor" ? "Pause" : "Resume conversation"}
           >
-            <span className="core" aria-hidden="true" />
+            <Echo mood={mood} />
           </button>
 
-          <div className="status" aria-live="polite">{statusText(phase)}</div>
+          <div className={statusClass} aria-live="polite">{statusText(phase)}</div>
 
           <div className="row" style={{ width: "100%", marginTop: 4 }}>
             <button className="ghost" onClick={loop.stop} disabled={phase === "boot" || phase === "paused"}>
@@ -173,13 +176,13 @@ function statusText(phase: string): string {
     case "boot":
       return "Starting…";
     case "tutor":
-      return "Listen…";
+      return "Echo is talking. Listen…";
     case "listening":
       return "Your turn. Just talk.";
     case "thinking":
       return "Thinking…";
     case "paused":
-      return "Paused. Tap play to keep going.";
+      return "Paused. Tap Echo to keep going.";
     default:
       return "";
   }

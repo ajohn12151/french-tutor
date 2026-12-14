@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Boot from "./Boot";
-import { Atkinson_Hyperlegible, Literata } from "next/font/google";
+import { Baloo_2, Literata } from "next/font/google";
 
 // Literata for what is said (latin-ext covers French, Spanish and pinyin tone marks);
-// Atkinson Hyperlegible for the interface around it.
+// Baloo 2 for the game around it (it also has Devanagari, for Hindi later).
 const serif = Literata({ subsets: ["latin", "latin-ext"], variable: "--font-serif", display: "swap" });
-const ui = Atkinson_Hyperlegible({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
+const ui = Baloo_2({
+  subsets: ["latin", "latin-ext", "devanagari"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-ui",
   display: "swap",
 });
@@ -29,7 +29,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#161b33",
+  themeColor: "#191433",
   // The mic button sits at the bottom of the screen; without this it ends up
   // under the home indicator on iOS.
   viewportFit: "cover",

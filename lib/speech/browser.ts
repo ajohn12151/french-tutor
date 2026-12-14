@@ -8,7 +8,27 @@ import {
   type Transcript,
 } from "./types";
 import { recordedUrls } from "./audio";
-import { cancelWhisper, listenWhisper } from "./whisper";
+import { cancelWhisper, listenWhisper, setAudioSession, unlockWhisperAudio } from "./whisper";
+
+let speechUnlocked = false;
+/**
+ * Call from inside a tap. iPhone Safari only allows audio that a tap started:
+ * this resumes the mic's AudioContext, primes the clip player and speech
+ * synthesis with a silent first use, and asks for "playback" audio so the
+ * silent switch doesn't mute the tutor. Later audio started by the app itself
+ * (Talk reopening the mic, a reply arriving) then works too.
+ */
+export function unlockAudio(): void {
+  if (typeof window === "undefined") return;
+  setAudioSession("playback");
+  unlockWhisperAudio();
+  if (!speechUnlocked && "speechSynthesis" in window) {
+    speechUnlocked = true;
+    const u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0;
+    window.speechSynthesis.speak(u);
+  }
+}
 
 /** Which recognizer the mic uses: Whisper in the browser (accurate) or the phone's own. */
 export const MIC_ENGINE_KEY = "tutor.micEngine";
@@ -186,6 +206,7 @@ export class BrowserSpeechProvider implements SpeechProvider {
 
   speak(text: string, opts: SpeakOptions): Promise<void> {
     if (!text.trim()) return Promise.resolve();
+    setAudioSession("playback");
     // Anything bundled plays from a pre-recorded file: works even when the
     // phone has no voice for the language.
     const urls = recordedUrls(opts.lang, text);

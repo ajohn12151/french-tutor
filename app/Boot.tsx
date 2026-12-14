@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { initDb } from "@/lib/db";
 import { pull, startSync } from "@/lib/sync";
+import { unlockAudio } from "@/lib/speech";
 import { getApiKey } from "@/lib/anthropic";
 import KeySetup from "./KeySetup";
 import LanguagePicker from "./LanguagePicker";
@@ -22,6 +23,17 @@ export default function Boot({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [, rerender] = useState(0);
+
+  // Any tap unlocks audio for later automatic playback and listening (iPhone needs this).
+  useEffect(() => {
+    const unlock = () => unlockAudio();
+    document.addEventListener("touchend", unlock, true);
+    document.addEventListener("click", unlock, true);
+    return () => {
+      document.removeEventListener("touchend", unlock, true);
+      document.removeEventListener("click", unlock, true);
+    };
+  }, []);
 
   useEffect(() => {
     const onProblem = (e: Event) => setProblem((e as CustomEvent<string>).detail);

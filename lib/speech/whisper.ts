@@ -133,6 +133,38 @@ function transcribe(audio: Float32Array, language: string): Promise<string> {
 
 // ---- recording --------------------------------------------------------------
 
+/**
+ * Safari's Audio Session API (iOS 17+). "playback" keeps the tutor audible when
+ * the iPhone's silent switch is on; "play-and-record" while the mic is open.
+ * A no-op elsewhere.
+ */
+export function setAudioSession(type: "playback" | "play-and-record"): void {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (session && session.type !== type) {
+    try {
+      session.type = type;
+    } catch {
+      /* unsupported value on this browser */
+    }
+  }
+}
+
+/**
+ * One AudioContext for the whole page. iPhone Safari only starts an
+ * AudioContext from inside a tap; a new one per turn worked for the first
+ * answer but stayed suspended when Talk reopened the mic by itself, so the
+ * mic heard nothing. unlockAudio() (called on taps) creates and resumes it.
+ */
+let sharedCtx: AudioContext | null = null;
+function audioCtx(): AudioContext {
+  if (!sharedCtx || sharedCtx.state === "closed") sharedCtx = new AudioContext();
+  return sharedCtx;
+}
+export function unlockWhisperAudio(): void {
+  if (typeof window === "undefined" || !("AudioContext" in window)) return;
+  void audioCtx().resume().catch(() => {});
+}
+
 let active: { cancel: () => void } | null = null;
 
 /** Abort an in-progress listen; it resolves with empty text. */
@@ -150,8 +182,8 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
   const modelReady = preloadWhisper();
   modelReady.catch(() => {}); // surfaced below, not as an unhandled rejection
 
-  // Created before the first await so iOS treats it as part of the tap gesture.
-  const ctx = new AudioContext();
+  // Resumed before the first await so iOS treats it as part of the tap gesture, when there is one.
+  const ctx = audioCtx();
   let cancelled = false;
   let stopRecording: () => void = () => {};
   const empty: Transcript = { text: "", confidence: 0, durationMs: 0 };
@@ -170,7 +202,6 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
       audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
   } catch (err) {
-    void ctx.close();
     if (active === me) active = null;
     const name = err instanceof DOMException ? err.name : "";
     if (name === "NotAllowedError" || name === "SecurityError") {
@@ -183,11 +214,13 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
   }
   if (cancelled) {
     stream.getTracks().forEach((t) => t.stop());
-    void ctx.close();
     return empty;
   }
 
   const rate = ctx.sampleRate;
+  setAudioSession("play-and-record");
+  let frames = 0; // audio callbacks seen: zero means the browser kept the AudioContext paused
+  let stalled = false;
   const { samples, speechMs } = await new Promise<{ samples: Float32Array | null; speechMs: number }>((resolve) => {
     const src = ctx.createMediaStreamSource(stream);
     // ponytail: ScriptProcessorNode is deprecated but works everywhere with no extra file; move to an AudioWorklet if it glitches.
@@ -208,8 +241,9 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
       clearTimeout(hardStop);
       proc.disconnect();
       src.disconnect();
+      clearTimeout(stallCheck);
       stream.getTracks().forEach((t) => t.stop());
-      void ctx.close();
+      setAudioSession("playback");
       if (active === me) active = null;
       if (!startedAt || cancelled) return resolve({ samples: null, speechMs: 0 });
       const total = chunks.reduce((n, c) => n + c.length, 0);
@@ -223,8 +257,16 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
     };
     stopRecording = finish;
     const hardStop = setTimeout(finish, MAX_TURN_MS);
+    // Without a tap, iPhone may keep audio paused and no callbacks ever arrive: say so instead of waiting.
+    const stallCheck = setTimeout(() => {
+      if (frames === 0) {
+        stalled = true;
+        finish();
+      }
+    }, 3000);
 
     proc.onaudioprocess = (ev) => {
+      frames++;
       if (done) return;
       const buf = new Float32Array(ev.inputBuffer.getChannelData(0));
       const now = performance.now() - t0;
@@ -261,6 +303,7 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
     proc.connect(ctx.destination); // Chrome only fires onaudioprocess when connected; output is silent
   });
 
+  if (stalled && !cancelled) throw new Error("The browser paused the mic. Tap the mic to keep going.");
   if (!samples || cancelled) return empty;
   await modelReady;
   if (cancelled) return empty;

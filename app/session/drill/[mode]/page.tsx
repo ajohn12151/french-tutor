@@ -4,6 +4,7 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
+import { VoiceCheck } from "@/app/Lesson";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
@@ -245,6 +246,7 @@ function Shell({
         </h1>
         {meta && <span className="level">{meta}</span>}
       </div>
+      <VoiceCheck />
       {children}
     </>
   );

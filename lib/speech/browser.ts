@@ -154,32 +154,66 @@ export class BrowserSpeechProvider implements SpeechProvider {
     if (!this.canSpeak) throw new SpeechUnsupportedError("Speech synthesis");
     if (!text.trim()) return Promise.resolve();
 
+    const synth = window.speechSynthesis;
     return new Promise<void>((resolve) => {
-      // Cancel anything mid-flight, or Chrome queues rather than replaces.
-      window.speechSynthesis.cancel();
+      // Cancel anything mid-flight, or Chrome queues rather than replaces. Only
+      // when something is actually playing: cancel() immediately followed by
+      // speak() silently drops the new line on Chrome for Android and Safari.
+      if (synth.speaking || synth.pending) synth.cancel();
+      // Safari can be left paused (after a backgrounded tab), which mutes everything.
+      synth.resume();
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = opts.lang;
-      utterance.rate = opts.rate ?? 1;
-      this.currentUtterance = utterance;
-
-      const voice = this.pickVoice(opts.lang);
-      if (voice) utterance.voice = voice;
+      let started = false;
+      let settled = false;
+      const say = (withVoice: boolean) => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = opts.lang;
+        utterance.rate = opts.rate ?? 1;
+        const voice = withVoice ? this.pickVoice(opts.lang) : undefined;
+        if (voice) utterance.voice = voice;
+        // Held on the instance: an utterance that gets garbage-collected stops mid-word.
+        this.currentUtterance = utterance;
+        utterance.onstart = () => {
+          started = true;
+          opts.onStart?.();
+        };
+        // Only the current attempt may finish the line: cancelling the first
+        // attempt fires its onerror, which must not end the retry.
+        const finish = () => this.currentUtterance === utterance && done();
+        utterance.onend = finish;
+        // Resolve on error too — a failed line should never wedge the conversation loop.
+        utterance.onerror = finish;
+        synth.speak(utterance);
+      };
 
       const done = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
         this.stopKeepAlive();
-        if (this.currentUtterance === utterance) this.currentUtterance = null;
+        this.currentUtterance = null;
         resolve();
       };
 
-      utterance.onstart = () => opts.onStart?.();
-      utterance.onend = done;
-      // Resolve on error too — a failed line should never wedge the conversation loop.
-      utterance.onerror = done;
-
-      window.speechSynthesis.speak(utterance);
+      say(true);
+      // Some phones list a voice they then can't play: nothing starts and no error
+      // fires. Retry once with the system's own voice for the language, then give up.
+      const watchdog = setTimeout(() => {
+        if (started || settled) return;
+        synth.cancel();
+        say(false);
+        setTimeout(() => !started && done(), 4000);
+      }, 1500);
       this.startKeepAlive();
     });
+  }
+
+  /** Whether this device has any voice for the language (true while voices are still loading). */
+  hasVoiceFor(lang: string): boolean {
+    if (!this.canSpeak) return false;
+    const voices = window.speechSynthesis.getVoices();
+    const base = lang.split("-")[0];
+    return voices.length === 0 || voices.some((v) => v.lang.replace("_", "-").startsWith(base));
   }
 
   cancel(): void {
@@ -204,6 +238,9 @@ export class BrowserSpeechProvider implements SpeechProvider {
    */
   private startKeepAlive(): void {
     this.stopKeepAlive();
+    // On Android, pause() ends the utterance instead of pausing it, so the
+    // workaround would cut long lines short there. The bug is desktop-only anyway.
+    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) return;
     this.keepAlive = setInterval(() => {
       if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
         window.speechSynthesis.pause();

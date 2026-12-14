@@ -4,6 +4,7 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { VoiceCheck } from "@/app/Lesson";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 interface Card {
@@ -260,6 +261,7 @@ function Shell({
         </h1>
         {meta && <span className="level">{meta}</span>}
       </div>
+      <VoiceCheck />
       {children}
     </>
   );

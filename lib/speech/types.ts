@@ -34,6 +34,8 @@ export interface SpeechProvider {
   /** False when the browser/platform can't do it, so the UI can explain why. */
   readonly canListen: boolean;
   readonly canSpeak: boolean;
+  /** Whether the device has a voice for this language (true until voices have loaded). */
+  hasVoiceFor(lang: string): boolean;
 
   listen(opts: ListenOptions): Promise<Transcript>;
   /** Resolves when playback finishes, so turn-taking can be sequenced. */

@@ -4,7 +4,7 @@ A speaking-first language tutor. You talk, it talks back, and afterwards it turn
 spoken flashcards. French and Spanish (Mexico) so far; pick the language from the title on the home
 screen. Each language keeps its own level, deck and history.
 
-**Live demo:** LIVE_URL. Bring your own Claude API key; it stays in your browser.
+**Live demo:** https://french-tutor-peach.vercel.app. Bring your own Claude API key; it stays in your browser.
 
 The premise: conversational ability comes from **hours of intelligible speaking practice with
 targeted correction**. Everything here exists to make those hours denser, not to pretend you need

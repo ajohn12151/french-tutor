@@ -161,14 +161,14 @@ export default function CoreLesson() {
       </div>
 
       <div className="row">
-        <button className="go listen" style={{ flex: 1 }} onClick={() => play(w.word)} disabled={busy !== null || !speech.canSpeak}>
+        <button className="go listen" style={{ flex: 1 }} onClick={() => play(w.word)} disabled={busy !== null}>
           <Speaker /> Word
         </button>
         <button
           className="ghost listen"
           style={{ flex: 1 }}
           onClick={() => play(w.example, 0.9)}
-          disabled={busy !== null || !speech.canSpeak}
+          disabled={busy !== null}
         >
           <Speaker /> Sentence
         </button>

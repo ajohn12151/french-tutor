@@ -2,7 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { activePack } from "@/lib/store";
-import { getSpeech, waitForVoices } from "@/lib/speech";
+import {
+  getSpeech,
+  MIC_ENGINE_KEY,
+  micEngine,
+  preloadWhisper,
+  waitForVoices,
+  whisperReady,
+  type MicEngine,
+} from "@/lib/speech";
 
 /**
  * Settings card that shows what this phone can actually do: plain audio,
@@ -13,6 +21,25 @@ export default function SoundCheck() {
   const [info, setInfo] = useState<Record<string, string>>({});
   const [result, setResult] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [engine, setEngine] = useState<MicEngine>("whisper");
+  const [modelPct, setModelPct] = useState<number | null>(null);
+
+  useEffect(() => {
+    setEngine(micEngine());
+    if (whisperReady()) setModelPct(100);
+  }, []);
+
+  function chooseEngine(e: MicEngine) {
+    localStorage.setItem(MIC_ENGINE_KEY, e);
+    setEngine(micEngine());
+  }
+
+  const download = () =>
+    run("Downloading the speech model", async () => {
+      await preloadWhisper((pct) => setModelPct(Math.round(pct)));
+      setModelPct(100);
+      return "Speech model ready. It stays on this device.";
+    });
   const pack = activePack();
 
   useEffect(() => {
@@ -24,8 +51,8 @@ export default function SoundCheck() {
         Browser: browserName(),
         "Can speak": getSpeech().canSpeak ? "yes" : "no",
         "Voices on this phone": String(voices.length),
-        [`${pack.name} voices`]: mine.length ? mine.map((v) => v.name).join(", ") : "none",
-        "Can listen": getSpeech().canListen ? "yes" : "no",
+        [`Phone ${pack.name} voice (Talk only)`]: mine.length ? mine.map((v) => v.name).join(", ") : "none",
+        "Phone recognizer": window.SpeechRecognition || window.webkitSpeechRecognition ? "yes" : "no",
         "Secure page": window.isSecureContext ? "yes" : "no",
       });
     });
@@ -58,8 +85,8 @@ export default function SoundCheck() {
         onStart: () => (started = true),
       });
       return started
-        ? "The voice played. If you heard the beep but not this, the phone is on silent (iPhone switch)."
-        : "The voice did not start: this browser has no working voice for this language.";
+        ? "The recorded voice played. Lessons, sound pairs, review and drills use these recordings."
+        : "The recorded voice did not play. Tell me what the info lines above say.";
     });
 
   const listen = () =>
@@ -91,6 +118,28 @@ export default function SoundCheck() {
         </button>
       </div>
       {result && <p style={{ marginTop: 10 }}>{result}</p>}
+
+      <label style={{ display: "block", marginTop: 16 }}>
+        Mic understands you with
+        <select value={engine} onChange={(e) => chooseEngine(e.target.value as MicEngine)} style={{ display: "block", marginTop: 6 }}>
+          <option value="whisper">Whisper on this device (accurate, free)</option>
+          <option value="phone">The browser&apos;s own recognizer (faster)</option>
+        </select>
+      </label>
+      {engine === "whisper" && (
+        <p style={{ marginTop: 8 }}>
+          {modelPct === 100 ? (
+            "Speech model downloaded."
+          ) : (
+            <>
+              Whisper needs a one-time 77 MB download (use Wi-Fi).{" "}
+              <button className="ghost" onClick={download} disabled={busy}>
+                {modelPct === null ? "Download now" : `Downloading ${modelPct}%`}
+              </button>
+            </>
+          )}
+        </p>
+      )}
     </div>
   );
 }

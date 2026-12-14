@@ -7,6 +7,18 @@ import {
   type SpeechProvider,
   type Transcript,
 } from "./types";
+import { recordedUrls } from "./audio";
+import { cancelWhisper, listenWhisper } from "./whisper";
+
+/** Which recognizer the mic uses: Whisper in the browser (accurate) or the phone's own. */
+export const MIC_ENGINE_KEY = "tutor.micEngine";
+export type MicEngine = "whisper" | "phone";
+export function micEngine(): MicEngine {
+  if (typeof window === "undefined") return "whisper";
+  const saved = localStorage.getItem(MIC_ENGINE_KEY);
+  if (saved === "phone" && (window.SpeechRecognition || window.webkitSpeechRecognition)) return "phone";
+  return typeof navigator.mediaDevices?.getUserMedia === "function" ? "whisper" : "phone";
+}
 
 /**
  * Free speech using what the browser already ships.
@@ -23,10 +35,15 @@ export class BrowserSpeechProvider implements SpeechProvider {
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private voiceCache = new Map<string, SpeechSynthesisVoice>();
   private keepAlive: ReturnType<typeof setInterval> | null = null;
+  /** One element, reused: iOS lets an element play again once a tap has started it. */
+  private player: HTMLAudioElement | null = null;
+  private stopClips: (() => void) | null = null;
 
   get canListen(): boolean {
     if (typeof window === "undefined") return false;
-    return Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    return Boolean(
+      typeof navigator.mediaDevices?.getUserMedia === "function" || window.SpeechRecognition || window.webkitSpeechRecognition,
+    );
   }
 
   get canSpeak(): boolean {
@@ -34,6 +51,7 @@ export class BrowserSpeechProvider implements SpeechProvider {
   }
 
   listen(opts: ListenOptions): Promise<Transcript> {
+    if (micEngine() === "whisper") return listenWhisper(opts);
     const Ctor = window.SpeechRecognition ?? window.webkitSpeechRecognition;
     if (!Ctor) throw new SpeechUnsupportedError("Speech recognition");
 
@@ -151,8 +169,12 @@ export class BrowserSpeechProvider implements SpeechProvider {
   }
 
   speak(text: string, opts: SpeakOptions): Promise<void> {
-    if (!this.canSpeak) throw new SpeechUnsupportedError("Speech synthesis");
     if (!text.trim()) return Promise.resolve();
+    // Anything bundled plays from a pre-recorded file: works even when the
+    // phone has no voice for the language.
+    const urls = recordedUrls(opts.lang, text);
+    if (urls) return this.playClips(urls, opts);
+    if (!this.canSpeak) throw new SpeechUnsupportedError("Speech synthesis");
 
     const synth = window.speechSynthesis;
     return new Promise<void>((resolve) => {
@@ -216,7 +238,45 @@ export class BrowserSpeechProvider implements SpeechProvider {
     return voices.length === 0 || voices.some((v) => v.lang.replace("_", "-").startsWith(base));
   }
 
+  private playClips(urls: string[], opts: SpeakOptions): Promise<void> {
+    this.stopClips?.();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    const player = (this.player ??= new Audio());
+    return new Promise<void>((resolve) => {
+      let i = 0;
+      let started = false;
+      const finish = () => {
+        player.onended = player.onerror = null;
+        this.stopClips = null;
+        resolve();
+      };
+      this.stopClips = () => {
+        player.pause();
+        finish();
+      };
+      const next = () => {
+        if (i >= urls.length) return finish();
+        player.src = urls[i++];
+        player.playbackRate = opts.rate ?? 1;
+        player.play().then(
+          () => {
+            if (!started) {
+              started = true;
+              opts.onStart?.();
+            }
+          },
+          finish, // blocked or failed: never wedge the caller
+        );
+      };
+      player.onended = next;
+      player.onerror = finish;
+      next();
+    });
+  }
+
   cancel(): void {
+    this.stopClips?.();
+    cancelWhisper();
     this.stopKeepAlive();
     if (this.recognition) {
       try {

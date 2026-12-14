@@ -187,7 +187,7 @@ export default function PairsDrill() {
         className="go listen"
         style={{ width: "100%" }}
         onClick={() => play(target.word)}
-        disabled={busy !== null || !speech.canSpeak}
+        disabled={busy !== null}
       >
         <Speaker /> {busy === "playing" ? "Playing…" : picked ? "Play it again" : "Play the word"}
       </button>

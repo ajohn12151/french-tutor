@@ -12,11 +12,14 @@ import { cancelWhisper, listenWhisper } from "./whisper";
 
 /** Which recognizer the mic uses: Whisper in the browser (accurate) or the phone's own. */
 export const MIC_ENGINE_KEY = "tutor.micEngine";
+/** Set when Whisper couldn't load on this device: the mic falls back to the browser's recognizer. */
+export const WHISPER_FAILED_KEY = "tutor.whisperFailed";
 export type MicEngine = "whisper" | "phone";
 export function micEngine(): MicEngine {
   if (typeof window === "undefined") return "whisper";
   const saved = localStorage.getItem(MIC_ENGINE_KEY);
-  if (saved === "phone" && (window.SpeechRecognition || window.webkitSpeechRecognition)) return "phone";
+  const hasPhone = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+  if (hasPhone && (saved === "phone" || localStorage.getItem(WHISPER_FAILED_KEY))) return "phone";
   return typeof navigator.mediaDevices?.getUserMedia === "function" ? "whisper" : "phone";
 }
 
@@ -51,7 +54,20 @@ export class BrowserSpeechProvider implements SpeechProvider {
   }
 
   listen(opts: ListenOptions): Promise<Transcript> {
-    if (micEngine() === "whisper") return listenWhisper(opts);
+    if (micEngine() === "whisper") {
+      return listenWhisper(opts).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        // Only "this device can't run it" errors switch engines; a network drop mid-download just fails this try.
+        const cantRun = /out of memory|no available backend|webassembly|wasm/i.test(msg);
+        if (!cantRun) throw err; // covers load failures and running out of memory mid-transcription
+        localStorage.setItem(WHISPER_FAILED_KEY, msg);
+        throw new Error(
+          micEngine() === "phone"
+            ? "This phone can't run the Whisper speech model, so the mic now uses the browser's own recognizer. Tap the mic and say it again."
+            : `This browser can't run the Whisper speech model (${msg}).`,
+        );
+      });
+    }
     const Ctor = window.SpeechRecognition ?? window.webkitSpeechRecognition;
     if (!Ctor) throw new SpeechUnsupportedError("Speech recognition");
 

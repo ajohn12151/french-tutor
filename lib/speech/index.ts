@@ -26,6 +26,6 @@ export function setSpeechProvider(provider: SpeechProvider): void {
   instance = provider;
 }
 
-export { waitForVoices, micEngine, MIC_ENGINE_KEY, type MicEngine } from "./browser";
+export { waitForVoices, micEngine, MIC_ENGINE_KEY, WHISPER_FAILED_KEY, type MicEngine } from "./browser";
 export { preloadWhisper, whisperReady } from "./whisper";
 export * from "./types";

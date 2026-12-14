@@ -185,7 +185,7 @@ export default function CoreLesson() {
       {heard || error ? (
         <div className={`sheet ${heard?.ok ? "good" : "bad"}`} role="status">
           <h3>
-            {heard?.ok ? <Check /> : <Close />} {heard?.ok ? "Nailed it!" : "Not quite"}
+            {heard?.ok ? <Check /> : <Close />} {heard?.ok ? "Nailed it!" : error ? "Mic problem" : "Not quite"}
           </h3>
           <p>
             {error ??

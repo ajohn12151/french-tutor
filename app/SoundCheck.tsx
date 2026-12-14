@@ -6,6 +6,7 @@ import {
   getSpeech,
   MIC_ENGINE_KEY,
   micEngine,
+  WHISPER_FAILED_KEY,
   preloadWhisper,
   waitForVoices,
   whisperReady,
@@ -23,14 +24,19 @@ export default function SoundCheck() {
   const [busy, setBusy] = useState(false);
   const [engine, setEngine] = useState<MicEngine>("whisper");
   const [modelPct, setModelPct] = useState<number | null>(null);
+  const [whisperFailed, setWhisperFailed] = useState<string | null>(null);
 
   useEffect(() => {
     setEngine(micEngine());
+    setWhisperFailed(localStorage.getItem(WHISPER_FAILED_KEY));
     if (whisperReady()) setModelPct(100);
   }, []);
 
   function chooseEngine(e: MicEngine) {
     localStorage.setItem(MIC_ENGINE_KEY, e);
+    // Picking Whisper again is also how you retry it after it failed to load.
+    if (e === "whisper") localStorage.removeItem(WHISPER_FAILED_KEY);
+    setWhisperFailed(localStorage.getItem(WHISPER_FAILED_KEY));
     setEngine(micEngine());
   }
 
@@ -126,13 +132,21 @@ export default function SoundCheck() {
           <option value="phone">The browser&apos;s own recognizer (faster)</option>
         </select>
       </label>
+      {whisperFailed && engine === "phone" && (
+        <p style={{ marginTop: 8 }}>
+          Whisper couldn&apos;t run on this device ({whisperFailed}), so the browser&apos;s recognizer is in use.{" "}
+          <button className="ghost" onClick={() => chooseEngine("whisper")} disabled={busy}>
+            Try Whisper again
+          </button>
+        </p>
+      )}
       {engine === "whisper" && (
         <p style={{ marginTop: 8 }}>
           {modelPct === 100 ? (
             "Speech model downloaded."
           ) : (
             <>
-              Whisper needs a one-time 77 MB download (use Wi-Fi).{" "}
+              Whisper needs a one-time download of 40 to 77 MB (use Wi-Fi).{" "}
               <button className="ghost" onClick={download} disabled={busy}>
                 {modelPct === null ? "Download now" : `Downloading ${modelPct}%`}
               </button>

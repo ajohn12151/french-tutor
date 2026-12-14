@@ -33,6 +33,18 @@ const pending = new Map<number, { resolve: (t: string) => void; reject: (e: Erro
 let nextId = 1;
 let loadFailed: ((err: Error) => void) | null = null;
 
+/**
+ * iPhone Safari often can't give WebAssembly enough memory for the base model
+ * ("RangeError: Out of memory"), so phones there start on tiny. Elsewhere a
+ * failed base load retries once on tiny in a fresh worker (a failed WASM
+ * backend stays failed inside the old one).
+ */
+const isIOS = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+let model: "base" | "tiny" = isIOS() ? "tiny" : "base";
+
+/** Errors that mean "Whisper can't run here", as opposed to the mic or a single bad transcription. */
+export class WhisperUnavailableError extends Error {}
+
 function getWorker(): Worker {
   if (worker) return worker;
   worker = new Worker(new URL("./whisper.worker.ts", import.meta.url), { type: "module" });
@@ -60,6 +72,18 @@ function getWorker(): Worker {
 
 /** Download (or load from cache) and initialise the model. Safe to call repeatedly. */
 export function preloadWhisper(onProgress?: (pct: number) => void): Promise<void> {
+  return loadOnce(onProgress).catch((err) => {
+    if (model === "tiny") throw new WhisperUnavailableError(err instanceof Error ? err.message : String(err));
+    model = "tiny";
+    worker?.terminate();
+    worker = null;
+    return loadOnce(onProgress).catch((err2) => {
+      throw new WhisperUnavailableError(err2 instanceof Error ? err2.message : String(err2));
+    });
+  });
+}
+
+function loadOnce(onProgress?: (pct: number) => void): Promise<void> {
   if (ready) {
     onProgress?.(100);
     return Promise.resolve();
@@ -78,7 +102,11 @@ export function preloadWhisper(onProgress?: (pct: number) => void): Promise<void
         ready = true;
         progressListeners.forEach((fn) => fn(100));
       } else if (m.type === "error" && m.id === undefined) {
+        w.removeEventListener("message", onMsg);
+        progressListeners.clear();
+        loading = loadFailed = null;
         reject(new Error(`Couldn't load the speech model: ${m.message}`));
+        return;
       } else return;
       w.removeEventListener("message", onMsg);
       progressListeners.clear();
@@ -86,7 +114,7 @@ export function preloadWhisper(onProgress?: (pct: number) => void): Promise<void
       resolve();
     };
     w.addEventListener("message", onMsg);
-    w.postMessage({ type: "load" });
+    w.postMessage({ type: "load", model });
   });
   return loading;
 }

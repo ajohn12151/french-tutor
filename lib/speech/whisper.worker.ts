@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 /**
  * Runs Whisper off the main thread. Messages in:
- *   { type: "load" }
+ *   { type: "load", model }   model: "base" | "tiny"
  *   { type: "transcribe", id, audio: Float32Array (16 kHz mono), language }
  * Messages out:
  *   { type: "progress", pct } | { type: "ready" } | { type: "error", id?, message }
@@ -9,7 +9,11 @@
  */
 import { pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers";
 
-const WHISPER_MODEL = "onnx-community/whisper-base";
+const MODELS: Record<string, string> = {
+  base: "onnx-community/whisper-base", // ~77 MB q8
+  tiny: "onnx-community/whisper-tiny", // ~40 MB q8: for phones that can't spare the memory (iPhone)
+};
+let model = "base";
 
 let asr: Promise<AutomaticSpeechRecognitionPipeline> | null = null;
 let lastPct = -1;
@@ -17,7 +21,7 @@ let lastPct = -1;
 function load(): Promise<AutomaticSpeechRecognitionPipeline> {
   if (asr) return asr;
   lastPct = -1;
-  asr = pipeline("automatic-speech-recognition", WHISPER_MODEL, {
+  asr = pipeline("automatic-speech-recognition", MODELS[model] ?? MODELS.base, {
     // WASM + q8 (~77 MB). Measured on desktop Chrome for a 1.7 s French line:
     // WASM q8 ~4.0 s (2.3 s when crossOriginIsolated enables threads), WebGPU q8
     // ~4.5 s (int8 ops fall back off the GPU), WebGPU fp32-encoder/q4-decoder
@@ -41,6 +45,7 @@ self.onmessage = async (e: MessageEvent) => {
   const msg = e.data;
   try {
     if (msg.type === "load") {
+      if (msg.model && msg.model !== model && !asr) model = msg.model;
       await load();
     } else if (msg.type === "transcribe") {
       const p = await load();

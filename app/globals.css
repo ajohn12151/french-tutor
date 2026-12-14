@@ -1363,3 +1363,8 @@ select.language option {
 .wordcard .gloss { display: block; font-weight: 700; color: var(--sun, #ffc93c); margin-top: 4px; }
 .wordcard .example { font-family: var(--font-serif), serif; font-size: 19px; margin: 14px 0 2px; }
 .actions { display: grid; gap: 8px; margin-top: 18px; }
+
+/* Room for the "Start here" flag when it isn't on the first step */
+.node.current:not(:first-child) {
+  margin-top: 46px;
+}

@@ -1,11 +1,13 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
-const LANG = "fr-FR";
+/** BCP-47 tag of the active language, read at call time (the DB loads after import). */
+const lang = () => activePack().bcp47;
 
 interface Line {
   careful: string;
@@ -76,7 +78,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     async (text: string) => {
       setPlaying(true);
       try {
-        await getSpeech().speak(text, { lang: LANG, rate });
+        await getSpeech().speak(text, { lang: lang(), rate });
       } finally {
         setPlaying(false);
       }
@@ -122,7 +124,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
           <p>
             {isShadow
               ? "Rhythm and intonation are the slowest things to shift. This one rewards showing up daily more than doing it long."
-              : "This is the gap between the French you can read and the French people actually speak."}
+              : `This is the gap between the ${activePack().name} you can read and the ${activePack().name} people actually speak.`}
           </p>
         </div>
         <Link href="/">

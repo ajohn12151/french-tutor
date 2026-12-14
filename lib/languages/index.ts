@@ -1,5 +1,6 @@
 import type { LanguagePack } from "./types";
 import french from "./fr";
+import spanish from "./es";
 
 /**
  * Registry. Adding a language is: write the pack, add one line here.
@@ -7,7 +8,7 @@ import french from "./fr";
  */
 const PACKS: Record<string, LanguagePack> = {
   fr: french,
-  // es: spanish,   // Phase 6
+  es: spanish,
   // zh: chinese,   // Phase 6 — needs scriptSupport { transliteration, toneMarks }
   // hi: hindi,     // Phase 6 — needs scriptSupport { transliteration }
 };

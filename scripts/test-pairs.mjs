@@ -24,3 +24,12 @@ test("matching is accent- and case-insensitive and picks the right side", () => 
   assert.equal(whichWordHeard("un", find("un")), "a");
   assert.equal(whichWordHeard("peut-être", find("tu")), null);
 });
+
+test("Spanish stress pairs keep accents, since the accent is the difference", () => {
+  const es = minimalPairs(getPack("es"));
+  const papa = es.find((p) => p.a.word === "papá");
+  assert.equal(whichWordHeard("Papá", papa), "a");
+  assert.equal(whichWordHeard("papa", papa), "b");
+  const perro = es.find((p) => p.a.word === "pero");
+  assert.equal(whichWordHeard("perro", perro), "b");
+});

@@ -75,8 +75,8 @@ function pickScenario(scenarios: Scenario[], cefr: string): Scenario | null {
 
   // Rotate through them rather than repeating a favourite.
   const counts = db()
-    .prepare("SELECT title, times_run FROM scenarios WHERE lang = 'fr'")
-    .all() as { title: string; times_run: number }[];
+    .prepare("SELECT title, times_run FROM scenarios WHERE lang = ?")
+    .all(getProfile().lang) as { title: string; times_run: number }[];
   const runCount = new Map(counts.map((c) => [c.title, c.times_run]));
 
   pool.sort((a, b) => (runCount.get(a.title) ?? 0) - (runCount.get(b.title) ?? 0));

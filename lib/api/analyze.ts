@@ -57,7 +57,7 @@ const ANALYSIS_SCHEMA = {
             type: "string",
             description: "What they actually said. Empty string if this is a gap, not an error.",
           },
-          target: { type: "string", description: "The correct French." },
+          target: { type: "string", description: "The correct form in the language being learned." },
           explanation: {
             type: "string",
             description: "One sentence in English. Explain the rule, not just the fix.",
@@ -68,9 +68,9 @@ const ANALYSIS_SCHEMA = {
           },
           cardFront: {
             type: "string",
-            description: "English prompt or situation that should elicit the target French.",
+            description: "English prompt or situation that should elicit the target phrase.",
           },
-          cardBack: { type: "string", description: "The French to produce. Same as target." },
+          cardBack: { type: "string", description: "The phrase to produce, in the language being learned. Same as target." },
           cardType: { type: "string", enum: CARD_TYPES as unknown as string[] },
         },
         required: [
@@ -159,7 +159,7 @@ export async function POST(req: Request) {
     `Known trouble spot ids, for the troubleSpot field: ${troubleSpotIds}. Use an empty string if`,
     "none applies.",
     "",
-    "cardFront must be an English prompt or situation specific enough that the target French is the",
+    "cardFront must be an English prompt or situation specific enough that the target phrase is the",
     "natural answer. 'the word for bread' is bad; 'ask the baker for a baguette' is good.",
     "",
     "Score each skill 0-100 against CEFR expectations for a general learner, not against this",

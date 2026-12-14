@@ -1,5 +1,6 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -22,7 +23,8 @@ interface Graded {
 
 type Phase = "loading" | "prompting" | "listening" | "grading" | "revealed" | "done" | "error";
 
-const LANG = "fr-FR";
+/** BCP-47 tag of the active language, read at call time (the DB loads after import). */
+const lang = () => activePack().bcp47;
 
 const RATING_COLOR: Record<number, string> = {
   1: "var(--danger)",
@@ -77,7 +79,7 @@ export default function ReviewPage() {
     const s = getSpeech();
     try {
       const result = await s.listen({
-        lang: LANG,
+        lang: lang(),
         onPartial: setInterim,
         silenceTimeoutMs: 2500, // recall is slower than conversation; give it room
       });
@@ -116,7 +118,7 @@ export default function ReviewPage() {
         setPhase("revealed");
         // Hear the correct form immediately after your attempt — that adjacency
         // is what makes the correction stick.
-        void getSpeech().speak(card.back, { lang: LANG });
+        void getSpeech().speak(card.back, { lang: lang() });
       } catch (err) {
         setError(err instanceof Error ? err.message : "Grading failed.");
         setPhase("error");
@@ -176,7 +178,7 @@ export default function ReviewPage() {
       {card && (
         <>
           <div className="card">
-            <h2>Say this in French</h2>
+            <h2>Say this in {activePack().name}</h2>
             <p style={{ color: "var(--text)", fontSize: 20, marginTop: 6 }}>{card.front}</p>
           </div>
 
@@ -189,7 +191,7 @@ export default function ReviewPage() {
           {phase === "listening" && (
             <div className="card">
               <h2 style={{ color: "var(--learner)" }}>Listening…</h2>
-              <p style={{ fontStyle: "italic" }}>{interim || "Say it in French."}</p>
+              <p style={{ fontStyle: "italic" }}>{interim || `Say it in ${activePack().name}.`}</p>
             </div>
           )}
 

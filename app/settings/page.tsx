@@ -17,6 +17,7 @@ export default function Settings() {
     a.download = `tutor-${new Date().toISOString().slice(0, 10)}.db`;
     a.click();
     URL.revokeObjectURL(a.href);
+    localStorage.setItem("tutor.lastExport", String(Date.now()));
   }
 
   async function upload(file: File) {

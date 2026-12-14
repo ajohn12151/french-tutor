@@ -1,5 +1,6 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
@@ -64,7 +65,7 @@ export default function SessionReview({ params }: { params: Promise<{ sessionId:
       <div className="masthead">
         <h1>
           <Link href="/" style={{ color: "var(--text)" }}>
-            ← French
+            ← {activePack().name}
           </Link>
         </h1>
         <span className="level">Session #{sessionId}</span>

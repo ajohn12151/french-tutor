@@ -1,0 +1,6010 @@
+{
+  "source": "hermitdave/FrequencyWords — OpenSubtitles 2018 Spanish (es/es_50k.txt)",
+  "sourceUrl": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt",
+  "license": "MIT",
+  "note": "Film/TV dialogue frequency, chosen as a spoken-language proxy. Glosses are NOT included — they're generated on demand (see lib/core-vocab.ts), because a single out-of-context English gloss per word is actively misleading.",
+  "fetchedAt": "2026-12-14T00:06:35.514Z",
+  "count": 1000,
+  "words": [
+    {
+      "rank": 1,
+      "word": "de",
+      "count": 14459520,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 2,
+      "word": "que",
+      "count": 14421005,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 3,
+      "word": "no",
+      "count": 12379505,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 4,
+      "word": "a",
+      "count": 9549646,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 5,
+      "word": "la",
+      "count": 9125471,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 6,
+      "word": "el",
+      "count": 7531226,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 7,
+      "word": "y",
+      "count": 7128745,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 8,
+      "word": "es",
+      "count": 6993497,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 9,
+      "word": "en",
+      "count": 6817324,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 10,
+      "word": "lo",
+      "count": 6041793,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 11,
+      "word": "un",
+      "count": 5605577,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 12,
+      "word": "por",
+      "count": 4454673,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 13,
+      "word": "qué",
+      "count": 4166708,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 14,
+      "word": "me",
+      "count": 3927712,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 15,
+      "word": "una",
+      "count": 3846322,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 16,
+      "word": "los",
+      "count": 3069193,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 17,
+      "word": "se",
+      "count": 3058120,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 18,
+      "word": "te",
+      "count": 3034375,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 19,
+      "word": "con",
+      "count": 3028045,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 20,
+      "word": "para",
+      "count": 2832100,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 21,
+      "word": "está",
+      "count": 2433246,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 22,
+      "word": "mi",
+      "count": 2403204,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 23,
+      "word": "pero",
+      "count": 2369484,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 24,
+      "word": "sí",
+      "count": 2350514,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 25,
+      "word": "si",
+      "count": 2348665,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 26,
+      "word": "bien",
+      "count": 2045290,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 27,
+      "word": "eso",
+      "count": 2029720,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 28,
+      "word": "su",
+      "count": 2005512,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 29,
+      "word": "las",
+      "count": 2001203,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 30,
+      "word": "yo",
+      "count": 1915934,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 31,
+      "word": "del",
+      "count": 1647872,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 32,
+      "word": "como",
+      "count": 1630651,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 33,
+      "word": "aquí",
+      "count": 1625090,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 34,
+      "word": "tu",
+      "count": 1618746,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 35,
+      "word": "al",
+      "count": 1549489,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 36,
+      "word": "más",
+      "count": 1503527,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 37,
+      "word": "le",
+      "count": 1432173,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 38,
+      "word": "esto",
+      "count": 1297847,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 39,
+      "word": "todo",
+      "count": 1296897,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 40,
+      "word": "ya",
+      "count": 1115265,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 41,
+      "word": "estoy",
+      "count": 1092574,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 42,
+      "word": "ahora",
+      "count": 1088174,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 43,
+      "word": "muy",
+      "count": 1086248,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 44,
+      "word": "ha",
+      "count": 1071928,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 45,
+      "word": "esta",
+      "count": 1051900,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 46,
+      "word": "así",
+      "count": 1050332,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 47,
+      "word": "vamos",
+      "count": 1049315,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 48,
+      "word": "algo",
+      "count": 1039192,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 49,
+      "word": "hay",
+      "count": 1014288,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 50,
+      "word": "bueno",
+      "count": 1012700,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 51,
+      "word": "tengo",
+      "count": 954371,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 52,
+      "word": "él",
+      "count": 931487,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 53,
+      "word": "cuando",
+      "count": 931329,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 54,
+      "word": "estás",
+      "count": 917354,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 55,
+      "word": "sé",
+      "count": 911639,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 56,
+      "word": "tú",
+      "count": 906053,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 57,
+      "word": "nos",
+      "count": 866968,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 58,
+      "word": "nada",
+      "count": 863844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 59,
+      "word": "cómo",
+      "count": 862349,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 60,
+      "word": "este",
+      "count": 858931,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 61,
+      "word": "o",
+      "count": 843972,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 62,
+      "word": "he",
+      "count": 820376,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 63,
+      "word": "ser",
+      "count": 819688,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 64,
+      "word": "tiene",
+      "count": 807065,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 65,
+      "word": "puedo",
+      "count": 806048,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 66,
+      "word": "ella",
+      "count": 800671,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 67,
+      "word": "quiero",
+      "count": 798831,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 68,
+      "word": "hacer",
+      "count": 794408,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 69,
+      "word": "fue",
+      "count": 781449,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 70,
+      "word": "gracias",
+      "count": 779503,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 71,
+      "word": "vez",
+      "count": 767227,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 72,
+      "word": "era",
+      "count": 765725,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 73,
+      "word": "soy",
+      "count": 745166,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 74,
+      "word": "sólo",
+      "count": 741588,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 75,
+      "word": "todos",
+      "count": 686692,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 76,
+      "word": "porque",
+      "count": 685059,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 77,
+      "word": "son",
+      "count": 671394,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 78,
+      "word": "tienes",
+      "count": 670767,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 79,
+      "word": "creo",
+      "count": 651433,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 80,
+      "word": "voy",
+      "count": 639418,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 81,
+      "word": "sabes",
+      "count": 636739,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 82,
+      "word": "estaba",
+      "count": 636659,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 83,
+      "word": "puede",
+      "count": 631326,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 84,
+      "word": "eres",
+      "count": 630024,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 85,
+      "word": "ese",
+      "count": 624205,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 86,
+      "word": "usted",
+      "count": 618844,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 87,
+      "word": "entonces",
+      "count": 609938,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 88,
+      "word": "hola",
+      "count": 601523,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 89,
+      "word": "solo",
+      "count": 590343,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 90,
+      "word": "verdad",
+      "count": 589565,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 91,
+      "word": "casa",
+      "count": 587832,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 92,
+      "word": "tan",
+      "count": 573916,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 93,
+      "word": "quién",
+      "count": 566465,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 94,
+      "word": "sus",
+      "count": 562087,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 95,
+      "word": "tiempo",
+      "count": 556996,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 96,
+      "word": "dos",
+      "count": 556427,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 97,
+      "word": "esa",
+      "count": 553442,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 98,
+      "word": "nunca",
+      "count": 549997,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 99,
+      "word": "dónde",
+      "count": 539643,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 100,
+      "word": "va",
+      "count": 535397,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 101,
+      "word": "oh",
+      "count": 532776,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 102,
+      "word": "favor",
+      "count": 527629,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 103,
+      "word": "mucho",
+      "count": 516361,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 104,
+      "word": "mí",
+      "count": 515655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 105,
+      "word": "quieres",
+      "count": 515465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 106,
+      "word": "siento",
+      "count": 512907,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 107,
+      "word": "señor",
+      "count": 507728,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 108,
+      "word": "mejor",
+      "count": 500478,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 109,
+      "word": "hace",
+      "count": 495352,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 110,
+      "word": "has",
+      "count": 492533,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 111,
+      "word": "decir",
+      "count": 492098,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 112,
+      "word": "también",
+      "count": 488057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 113,
+      "word": "sobre",
+      "count": 478020,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 114,
+      "word": "dios",
+      "count": 476939,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 115,
+      "word": "sin",
+      "count": 474770,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 116,
+      "word": "tenemos",
+      "count": 473895,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 117,
+      "word": "están",
+      "count": 471887,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 118,
+      "word": "ti",
+      "count": 470358,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 119,
+      "word": "puedes",
+      "count": 463318,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 120,
+      "word": "ver",
+      "count": 462775,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 121,
+      "word": "hombre",
+      "count": 460084,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 122,
+      "word": "vida",
+      "count": 453649,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 123,
+      "word": "alguien",
+      "count": 447141,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 124,
+      "word": "cosas",
+      "count": 424801,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 125,
+      "word": "siempre",
+      "count": 424363,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 126,
+      "word": "hasta",
+      "count": 423321,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 127,
+      "word": "ahí",
+      "count": 422871,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 128,
+      "word": "ir",
+      "count": 411198,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 129,
+      "word": "años",
+      "count": 408547,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 130,
+      "word": "antes",
+      "count": 405555,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 131,
+      "word": "estar",
+      "count": 402369,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 132,
+      "word": "ni",
+      "count": 401980,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 133,
+      "word": "poco",
+      "count": 397739,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 134,
+      "word": "día",
+      "count": 395131,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 135,
+      "word": "uno",
+      "count": 393047,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 136,
+      "word": "noche",
+      "count": 391078,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 137,
+      "word": "hecho",
+      "count": 391011,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 138,
+      "word": "mis",
+      "count": 385798,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 139,
+      "word": "estamos",
+      "count": 376563,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 140,
+      "word": "otra",
+      "count": 368984,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 141,
+      "word": "acuerdo",
+      "count": 367329,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 142,
+      "word": "trabajo",
+      "count": 363747,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 143,
+      "word": "nosotros",
+      "count": 357836,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 144,
+      "word": "parece",
+      "count": 355615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 145,
+      "word": "gente",
+      "count": 354586,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 146,
+      "word": "sea",
+      "count": 352790,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 147,
+      "word": "padre",
+      "count": 351051,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 148,
+      "word": "mira",
+      "count": 349779,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 149,
+      "word": "mismo",
+      "count": 347834,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 150,
+      "word": "dijo",
+      "count": 342900,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 151,
+      "word": "nadie",
+      "count": 339772,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 152,
+      "word": "quiere",
+      "count": 332148,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 153,
+      "word": "podría",
+      "count": 329332,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 154,
+      "word": "hablar",
+      "count": 327201,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 155,
+      "word": "vas",
+      "count": 327127,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 156,
+      "word": "ellos",
+      "count": 323892,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 157,
+      "word": "tal",
+      "count": 317926,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 158,
+      "word": "pasa",
+      "count": 315529,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 159,
+      "word": "fuera",
+      "count": 311571,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 160,
+      "word": "después",
+      "count": 311500,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 161,
+      "word": "han",
+      "count": 308501,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 162,
+      "word": "desde",
+      "count": 303620,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 163,
+      "word": "dinero",
+      "count": 300518,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 164,
+      "word": "mundo",
+      "count": 298208,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 165,
+      "word": "claro",
+      "count": 296584,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 166,
+      "word": "momento",
+      "count": 294559,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 167,
+      "word": "les",
+      "count": 294439,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 168,
+      "word": "tener",
+      "count": 292932,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 169,
+      "word": "estado",
+      "count": 292015,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 170,
+      "word": "otro",
+      "count": 290565,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 171,
+      "word": "había",
+      "count": 289157,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 172,
+      "word": "mañana",
+      "count": 283391,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 173,
+      "word": "tenía",
+      "count": 282966,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 174,
+      "word": "madre",
+      "count": 281646,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 175,
+      "word": "vale",
+      "count": 280447,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 176,
+      "word": "lugar",
+      "count": 280315,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 177,
+      "word": "haciendo",
+      "count": 278317,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 178,
+      "word": "donde",
+      "count": 277524,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 179,
+      "word": "seguro",
+      "count": 277231,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 180,
+      "word": "sabe",
+      "count": 273895,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 181,
+      "word": "podemos",
+      "count": 272425,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 182,
+      "word": "tus",
+      "count": 271677,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 183,
+      "word": "espera",
+      "count": 270741,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 184,
+      "word": "nuevo",
+      "count": 269895,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 185,
+      "word": "sido",
+      "count": 269505,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 186,
+      "word": "cosa",
+      "count": 269054,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 187,
+      "word": "hijo",
+      "count": 267856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 188,
+      "word": "allí",
+      "count": 267215,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 189,
+      "word": "menos",
+      "count": 263837,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 190,
+      "word": "tipo",
+      "count": 262340,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 191,
+      "word": "amigo",
+      "count": 258356,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 192,
+      "word": "gran",
+      "count": 257648,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 193,
+      "word": "nuestro",
+      "count": 254046,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 194,
+      "word": "mujer",
+      "count": 249627,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 195,
+      "word": "mamá",
+      "count": 247700,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 196,
+      "word": "luego",
+      "count": 245811,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 197,
+      "word": "papá",
+      "count": 243251,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 198,
+      "word": "días",
+      "count": 243003,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 199,
+      "word": "dice",
+      "count": 240795,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 200,
+      "word": "hoy",
+      "count": 240395,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 201,
+      "word": "tres",
+      "count": 239782,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 202,
+      "word": "buena",
+      "count": 238330,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 203,
+      "word": "necesito",
+      "count": 237654,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 204,
+      "word": "dije",
+      "count": 235936,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 205,
+      "word": "oye",
+      "count": 234324,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 206,
+      "word": "gusta",
+      "count": 233367,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 207,
+      "word": "quería",
+      "count": 230602,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 208,
+      "word": "será",
+      "count": 230159,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 209,
+      "word": "haber",
+      "count": 229602,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 210,
+      "word": "parte",
+      "count": 229038,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 211,
+      "word": "todas",
+      "count": 227146,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 212,
+      "word": "crees",
+      "count": 225748,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 213,
+      "word": "buen",
+      "count": 224802,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 214,
+      "word": "conmigo",
+      "count": 224527,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 215,
+      "word": "nombre",
+      "count": 222406,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 216,
+      "word": "mierda",
+      "count": 221567,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 217,
+      "word": "nuestra",
+      "count": 221503,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 218,
+      "word": "mal",
+      "count": 220024,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 219,
+      "word": "debe",
+      "count": 218223,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 220,
+      "word": "realmente",
+      "count": 217847,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 221,
+      "word": "estas",
+      "count": 216844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 222,
+      "word": "aún",
+      "count": 215129,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 223,
+      "word": "mío",
+      "count": 212096,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 224,
+      "word": "toda",
+      "count": 211746,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 225,
+      "word": "hacerlo",
+      "count": 209901,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 226,
+      "word": "cada",
+      "count": 209674,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 227,
+      "word": "visto",
+      "count": 206949,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 228,
+      "word": "importa",
+      "count": 203118,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 229,
+      "word": "contigo",
+      "count": 202208,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 230,
+      "word": "tienen",
+      "count": 200708,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 231,
+      "word": "hemos",
+      "count": 200028,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 232,
+      "word": "razón",
+      "count": 198832,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 233,
+      "word": "alguna",
+      "count": 198263,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 234,
+      "word": "tanto",
+      "count": 197519,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 235,
+      "word": "saber",
+      "count": 196610,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 236,
+      "word": "hizo",
+      "count": 196192,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 237,
+      "word": "veces",
+      "count": 195756,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 238,
+      "word": "serio",
+      "count": 194846,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 239,
+      "word": "ven",
+      "count": 193452,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 240,
+      "word": "idea",
+      "count": 193369,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 241,
+      "word": "eh",
+      "count": 193299,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 242,
+      "word": "tarde",
+      "count": 191883,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 243,
+      "word": "problema",
+      "count": 189963,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 244,
+      "word": "hora",
+      "count": 189851,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 245,
+      "word": "cierto",
+      "count": 189653,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 246,
+      "word": "dicho",
+      "count": 187895,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 247,
+      "word": "quien",
+      "count": 187133,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 248,
+      "word": "demasiado",
+      "count": 182668,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 249,
+      "word": "amor",
+      "count": 182326,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 250,
+      "word": "entre",
+      "count": 181114,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 251,
+      "word": "ve",
+      "count": 179427,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 252,
+      "word": "pasado",
+      "count": 178763,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 253,
+      "word": "familia",
+      "count": 177748,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 254,
+      "word": "estos",
+      "count": 176532,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 255,
+      "word": "policía",
+      "count": 175471,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 256,
+      "word": "debería",
+      "count": 175394,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 257,
+      "word": "ustedes",
+      "count": 174241,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 258,
+      "word": "chica",
+      "count": 173210,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 259,
+      "word": "esos",
+      "count": 171237,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 260,
+      "word": "chicos",
+      "count": 170008,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 261,
+      "word": "cuenta",
+      "count": 169714,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 262,
+      "word": "haces",
+      "count": 166985,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 263,
+      "word": "todavía",
+      "count": 166624,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 264,
+      "word": "salir",
+      "count": 165591,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 265,
+      "word": "algún",
+      "count": 163790,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 266,
+      "word": "vaya",
+      "count": 162833,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 267,
+      "word": "unos",
+      "count": 162525,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 268,
+      "word": "veo",
+      "count": 162326,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 269,
+      "word": "amigos",
+      "count": 160684,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 270,
+      "word": "hermano",
+      "count": 159678,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 271,
+      "word": "pensé",
+      "count": 159438,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 272,
+      "word": "sabía",
+      "count": 156439,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 273,
+      "word": "cabeza",
+      "count": 156069,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 274,
+      "word": "ah",
+      "count": 156002,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 275,
+      "word": "cariño",
+      "count": 153353,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 276,
+      "word": "digo",
+      "count": 153149,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 277,
+      "word": "van",
+      "count": 153024,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 278,
+      "word": "hombres",
+      "count": 151647,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 279,
+      "word": "buenas",
+      "count": 151571,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 280,
+      "word": "somos",
+      "count": 151256,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 281,
+      "word": "cualquier",
+      "count": 150946,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 282,
+      "word": "forma",
+      "count": 150750,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 283,
+      "word": "mientras",
+      "count": 150383,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 284,
+      "word": "lado",
+      "count": 149162,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 285,
+      "word": "debo",
+      "count": 148975,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 286,
+      "word": "sería",
+      "count": 148309,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 287,
+      "word": "caso",
+      "count": 148273,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 288,
+      "word": "pueden",
+      "count": 148183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 289,
+      "word": "pasó",
+      "count": 145810,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 290,
+      "word": "primera",
+      "count": 145110,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 291,
+      "word": "genial",
+      "count": 145028,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 292,
+      "word": "chico",
+      "count": 145009,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 293,
+      "word": "supuesto",
+      "count": 144428,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 294,
+      "word": "hice",
+      "count": 144174,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 295,
+      "word": "pues",
+      "count": 143870,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 296,
+      "word": "adiós",
+      "count": 143677,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 297,
+      "word": "muchas",
+      "count": 143007,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 298,
+      "word": "personas",
+      "count": 141945,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 299,
+      "word": "señora",
+      "count": 141893,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 300,
+      "word": "volver",
+      "count": 141009,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 301,
+      "word": "esas",
+      "count": 140885,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 302,
+      "word": "quizá",
+      "count": 140794,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 303,
+      "word": "contra",
+      "count": 140485,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 304,
+      "word": "camino",
+      "count": 140092,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 305,
+      "word": "durante",
+      "count": 139987,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 306,
+      "word": "hablando",
+      "count": 139007,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 307,
+      "word": "manera",
+      "count": 137722,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 308,
+      "word": "muerto",
+      "count": 137301,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 309,
+      "word": "persona",
+      "count": 136985,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 310,
+      "word": "rápido",
+      "count": 136953,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 311,
+      "word": "cuál",
+      "count": 136406,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 312,
+      "word": "ayuda",
+      "count": 136155,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 313,
+      "word": "historia",
+      "count": 135924,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 314,
+      "word": "iba",
+      "count": 135256,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 315,
+      "word": "supongo",
+      "count": 134885,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 316,
+      "word": "nueva",
+      "count": 134490,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 317,
+      "word": "entiendo",
+      "count": 134138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 318,
+      "word": "dentro",
+      "count": 133954,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 319,
+      "word": "casi",
+      "count": 133614,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 320,
+      "word": "puerta",
+      "count": 133533,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 321,
+      "word": "ves",
+      "count": 133094,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 322,
+      "word": "pasar",
+      "count": 131693,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 323,
+      "word": "primero",
+      "count": 131298,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 324,
+      "word": "significa",
+      "count": 130774,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 325,
+      "word": "semana",
+      "count": 130555,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 326,
+      "word": "hacia",
+      "count": 130000,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 327,
+      "word": "quizás",
+      "count": 129544,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 328,
+      "word": "espero",
+      "count": 129454,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 329,
+      "word": "juntos",
+      "count": 129353,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 330,
+      "word": "año",
+      "count": 128910,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 331,
+      "word": "niños",
+      "count": 128856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 332,
+      "word": "pronto",
+      "count": 128135,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 333,
+      "word": "tío",
+      "count": 127895,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 334,
+      "word": "suerte",
+      "count": 127246,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 335,
+      "word": "ciudad",
+      "count": 126710,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 336,
+      "word": "siquiera",
+      "count": 126506,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 337,
+      "word": "feliz",
+      "count": 125692,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 338,
+      "word": "venir",
+      "count": 124376,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 339,
+      "word": "hija",
+      "count": 124289,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 340,
+      "word": "gustaría",
+      "count": 124196,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 341,
+      "word": "minutos",
+      "count": 123912,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 342,
+      "word": "cuánto",
+      "count": 123138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 343,
+      "word": "os",
+      "count": 122754,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 344,
+      "word": "hey",
+      "count": 122432,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 345,
+      "word": "muerte",
+      "count": 122057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 346,
+      "word": "dejar",
+      "count": 121779,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 347,
+      "word": "realidad",
+      "count": 121027,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 348,
+      "word": "deja",
+      "count": 120259,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 349,
+      "word": "problemas",
+      "count": 120138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 350,
+      "word": "vi",
+      "count": 119856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 351,
+      "word": "da",
+      "count": 119199,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 352,
+      "word": "importante",
+      "count": 119177,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 353,
+      "word": "dijiste",
+      "count": 119038,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 354,
+      "word": "corazón",
+      "count": 118685,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 355,
+      "word": "miedo",
+      "count": 118624,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 356,
+      "word": "jefe",
+      "count": 118458,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 357,
+      "word": "agua",
+      "count": 117654,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 358,
+      "word": "haré",
+      "count": 117579,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 359,
+      "word": "justo",
+      "count": 117044,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 360,
+      "word": "horas",
+      "count": 116873,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 361,
+      "word": "poder",
+      "count": 115246,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 362,
+      "word": "buenos",
+      "count": 115064,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 363,
+      "word": "esposa",
+      "count": 114925,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 364,
+      "word": "manos",
+      "count": 114921,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 365,
+      "word": "debes",
+      "count": 114812,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 366,
+      "word": "viene",
+      "count": 114395,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 367,
+      "word": "venga",
+      "count": 114109,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 368,
+      "word": "nuestros",
+      "count": 114018,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 369,
+      "word": "ojos",
+      "count": 113772,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 370,
+      "word": "adelante",
+      "count": 113192,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 371,
+      "word": "encontrar",
+      "count": 113028,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 372,
+      "word": "mano",
+      "count": 112665,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 373,
+      "word": "cinco",
+      "count": 112532,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 374,
+      "word": "niño",
+      "count": 112512,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 375,
+      "word": "ninguna",
+      "count": 112227,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 376,
+      "word": "otros",
+      "count": 112169,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 377,
+      "word": "cara",
+      "count": 111953,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 378,
+      "word": "cuidado",
+      "count": 111524,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 379,
+      "word": "bajo",
+      "count": 111241,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 380,
+      "word": "cerca",
+      "count": 110690,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 381,
+      "word": "viejo",
+      "count": 110403,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 382,
+      "word": "déjame",
+      "count": 109679,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 383,
+      "word": "noches",
+      "count": 109592,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 384,
+      "word": "bastante",
+      "count": 109431,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 385,
+      "word": "fin",
+      "count": 109402,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 386,
+      "word": "tomar",
+      "count": 109183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 387,
+      "word": "único",
+      "count": 108435,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 388,
+      "word": "misma",
+      "count": 108033,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 389,
+      "word": "escucha",
+      "count": 107286,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 390,
+      "word": "ningún",
+      "count": 107193,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 391,
+      "word": "suficiente",
+      "count": 107106,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 392,
+      "word": "punto",
+      "count": 106940,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 393,
+      "word": "cuándo",
+      "count": 106920,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 394,
+      "word": "sigue",
+      "count": 106764,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 395,
+      "word": "haya",
+      "count": 106729,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 396,
+      "word": "equipo",
+      "count": 106584,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 397,
+      "word": "grande",
+      "count": 106057,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 398,
+      "word": "necesita",
+      "count": 105889,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 399,
+      "word": "llegar",
+      "count": 105719,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 400,
+      "word": "incluso",
+      "count": 105304,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 401,
+      "word": "algunos",
+      "count": 105052,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 402,
+      "word": "doctor",
+      "count": 104991,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 403,
+      "word": "difícil",
+      "count": 104985,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 404,
+      "word": "aunque",
+      "count": 104655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 405,
+      "word": "hubiera",
+      "count": 104473,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 406,
+      "word": "primer",
+      "count": 104138,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 407,
+      "word": "coche",
+      "count": 103946,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 408,
+      "word": "hago",
+      "count": 103901,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 409,
+      "word": "clase",
+      "count": 103827,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 410,
+      "word": "cuatro",
+      "count": 103805,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 411,
+      "word": "mas",
+      "count": 103445,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 412,
+      "word": "dices",
+      "count": 103279,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 413,
+      "word": "pequeño",
+      "count": 103016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 414,
+      "word": "llama",
+      "count": 102848,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 415,
+      "word": "toma",
+      "count": 102733,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 416,
+      "word": "hiciste",
+      "count": 102722,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 417,
+      "word": "allá",
+      "count": 102642,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 418,
+      "word": "última",
+      "count": 102333,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 419,
+      "word": "arriba",
+      "count": 102254,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 420,
+      "word": "tierra",
+      "count": 102197,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 421,
+      "word": "guerra",
+      "count": 101887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 422,
+      "word": "pensar",
+      "count": 101695,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 423,
+      "word": "pueda",
+      "count": 101487,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 424,
+      "word": "igual",
+      "count": 101272,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 425,
+      "word": "loco",
+      "count": 100021,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 426,
+      "word": "sangre",
+      "count": 99844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 427,
+      "word": "mujeres",
+      "count": 99536,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 428,
+      "word": "vuelta",
+      "count": 99529,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 429,
+      "word": "fui",
+      "count": 99366,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 430,
+      "word": "trabajar",
+      "count": 99262,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 431,
+      "word": "tenido",
+      "count": 99237,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 432,
+      "word": "juego",
+      "count": 99041,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 433,
+      "word": "deberías",
+      "count": 98960,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 434,
+      "word": "cuerpo",
+      "count": 98410,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 435,
+      "word": "e",
+      "count": 96622,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 436,
+      "word": "algunas",
+      "count": 96075,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 437,
+      "word": "entrar",
+      "count": 95899,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 438,
+      "word": "cree",
+      "count": 95859,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 439,
+      "word": "podía",
+      "count": 95527,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 440,
+      "word": "debemos",
+      "count": 95445,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 441,
+      "word": "oportunidad",
+      "count": 95375,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 442,
+      "word": "teléfono",
+      "count": 95015,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 443,
+      "word": "necesitamos",
+      "count": 94964,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 444,
+      "word": "final",
+      "count": 94883,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 445,
+      "word": "listo",
+      "count": 94769,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 446,
+      "word": "fiesta",
+      "count": 94739,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 447,
+      "word": "muchos",
+      "count": 94250,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 448,
+      "word": "estabas",
+      "count": 94097,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 449,
+      "word": "quieren",
+      "count": 94018,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 450,
+      "word": "vete",
+      "count": 93782,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 451,
+      "word": "auto",
+      "count": 93654,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 452,
+      "word": "dar",
+      "count": 92706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 453,
+      "word": "vivir",
+      "count": 92629,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 454,
+      "word": "posible",
+      "count": 92449,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 455,
+      "word": "ok",
+      "count": 92398,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 456,
+      "word": "hermana",
+      "count": 92291,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 457,
+      "word": "número",
+      "count": 92183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 458,
+      "word": "meses",
+      "count": 92062,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 459,
+      "word": "exactamente",
+      "count": 91598,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 460,
+      "word": "culpa",
+      "count": 91506,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 461,
+      "word": "abajo",
+      "count": 91298,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 462,
+      "word": "escuela",
+      "count": 90725,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 463,
+      "word": "ido",
+      "count": 90670,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 464,
+      "word": "fuerte",
+      "count": 90226,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 465,
+      "word": "diciendo",
+      "count": 90048,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 466,
+      "word": "habla",
+      "count": 90023,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 467,
+      "word": "esté",
+      "count": 89826,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 468,
+      "word": "ello",
+      "count": 89741,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 469,
+      "word": "pregunta",
+      "count": 89617,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 470,
+      "word": "chicas",
+      "count": 89467,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 471,
+      "word": "eran",
+      "count": 89418,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 472,
+      "word": "unas",
+      "count": 89043,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 473,
+      "word": "pasando",
+      "count": 88887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 474,
+      "word": "atrás",
+      "count": 88877,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 475,
+      "word": "malo",
+      "count": 88555,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 476,
+      "word": "capitán",
+      "count": 88550,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 477,
+      "word": "bebé",
+      "count": 88307,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 478,
+      "word": "segundo",
+      "count": 88232,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 479,
+      "word": "sabemos",
+      "count": 87714,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 480,
+      "word": "mayor",
+      "count": 87707,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 481,
+      "word": "comida",
+      "count": 87661,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 482,
+      "word": "morir",
+      "count": 87614,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 483,
+      "word": "conozco",
+      "count": 87429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 484,
+      "word": "dame",
+      "count": 87200,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 485,
+      "word": "fácil",
+      "count": 87099,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 486,
+      "word": "comer",
+      "count": 86671,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 487,
+      "word": "vino",
+      "count": 86406,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 488,
+      "word": "lista",
+      "count": 86033,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 489,
+      "word": "haga",
+      "count": 85884,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 490,
+      "word": "necesitas",
+      "count": 85706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 491,
+      "word": "hijos",
+      "count": 85020,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 492,
+      "word": "probablemente",
+      "count": 84911,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 493,
+      "word": "padres",
+      "count": 84855,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 494,
+      "word": "habitación",
+      "count": 84704,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 495,
+      "word": "creer",
+      "count": 84624,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 496,
+      "word": "pensando",
+      "count": 84438,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 497,
+      "word": "fueron",
+      "count": 84181,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 498,
+      "word": "dime",
+      "count": 84079,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 499,
+      "word": "trata",
+      "count": 83906,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 500,
+      "word": "buscando",
+      "count": 83655,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 501,
+      "word": "tuve",
+      "count": 83608,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 502,
+      "word": "tampoco",
+      "count": 83595,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 503,
+      "word": "amo",
+      "count": 83156,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 504,
+      "word": "joven",
+      "count": 82919,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 505,
+      "word": "podrías",
+      "count": 82328,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 506,
+      "word": "sola",
+      "count": 82229,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 507,
+      "word": "par",
+      "count": 81901,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 508,
+      "word": "única",
+      "count": 81808,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 509,
+      "word": "hacen",
+      "count": 81807,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 510,
+      "word": "seguir",
+      "count": 81723,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 511,
+      "word": "simplemente",
+      "count": 80350,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 512,
+      "word": "dicen",
+      "count": 80310,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 513,
+      "word": "medio",
+      "count": 80278,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 514,
+      "word": "puta",
+      "count": 80176,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 515,
+      "word": "saben",
+      "count": 79988,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 516,
+      "word": "sentido",
+      "count": 79686,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 517,
+      "word": "hagas",
+      "count": 79398,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 518,
+      "word": "segura",
+      "count": 79393,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 519,
+      "word": "esperar",
+      "count": 79115,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 520,
+      "word": "lejos",
+      "count": 79091,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 521,
+      "word": "arma",
+      "count": 78974,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 522,
+      "word": "alto",
+      "count": 78496,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 523,
+      "word": "pequeña",
+      "count": 78191,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 524,
+      "word": "dólares",
+      "count": 77319,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 525,
+      "word": "seis",
+      "count": 77064,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 526,
+      "word": "estaban",
+      "count": 76916,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 527,
+      "word": "seguridad",
+      "count": 76807,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 528,
+      "word": "maldita",
+      "count": 76765,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 529,
+      "word": "estuvo",
+      "count": 76639,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 530,
+      "word": "preocupes",
+      "count": 76606,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 531,
+      "word": "palabra",
+      "count": 76589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 532,
+      "word": "esperando",
+      "count": 76353,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 533,
+      "word": "queda",
+      "count": 76150,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 534,
+      "word": "oficina",
+      "count": 75697,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 535,
+      "word": "matar",
+      "count": 75652,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 536,
+      "word": "iré",
+      "count": 75521,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 537,
+      "word": "cama",
+      "count": 75441,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 538,
+      "word": "además",
+      "count": 75259,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 539,
+      "word": "último",
+      "count": 75205,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 540,
+      "word": "oído",
+      "count": 75123,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 541,
+      "word": "habría",
+      "count": 74848,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 542,
+      "word": "estará",
+      "count": 74836,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 543,
+      "word": "dio",
+      "count": 74745,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 544,
+      "word": "recuerdo",
+      "count": 74344,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 545,
+      "word": "siendo",
+      "count": 74265,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 546,
+      "word": "acerca",
+      "count": 74051,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 547,
+      "word": "tenga",
+      "count": 73994,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 548,
+      "word": "luz",
+      "count": 73886,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 549,
+      "word": "correcto",
+      "count": 73881,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 550,
+      "word": "demonios",
+      "count": 73485,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 551,
+      "word": "nuestras",
+      "count": 73354,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 552,
+      "word": "verte",
+      "count": 73227,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 553,
+      "word": "dormir",
+      "count": 73064,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 554,
+      "word": "sitio",
+      "count": 73036,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 555,
+      "word": "ayudar",
+      "count": 72837,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 556,
+      "word": "conseguir",
+      "count": 72697,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 557,
+      "word": "di",
+      "count": 72555,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 558,
+      "word": "marido",
+      "count": 72210,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 559,
+      "word": "paz",
+      "count": 72000,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 560,
+      "word": "idiota",
+      "count": 71856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 561,
+      "word": "plan",
+      "count": 71640,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 562,
+      "word": "dado",
+      "count": 71249,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 563,
+      "word": "cuanto",
+      "count": 71197,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 564,
+      "word": "peor",
+      "count": 70692,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 565,
+      "word": "murió",
+      "count": 70466,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 566,
+      "word": "pueblo",
+      "count": 70465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 567,
+      "word": "vivo",
+      "count": 70329,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 568,
+      "word": "venido",
+      "count": 70151,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 569,
+      "word": "john",
+      "count": 69978,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 570,
+      "word": "basta",
+      "count": 69973,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 571,
+      "word": "paso",
+      "count": 69865,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 572,
+      "word": "deberíamos",
+      "count": 69574,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 573,
+      "word": "música",
+      "count": 69241,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 574,
+      "word": "diga",
+      "count": 68941,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 575,
+      "word": "minuto",
+      "count": 68878,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 576,
+      "word": "anoche",
+      "count": 68870,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 577,
+      "word": "llamar",
+      "count": 68861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 578,
+      "word": "piensa",
+      "count": 68552,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 579,
+      "word": "país",
+      "count": 68539,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 580,
+      "word": "digas",
+      "count": 68227,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 581,
+      "word": "rey",
+      "count": 67803,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 582,
+      "word": "perdón",
+      "count": 67516,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 583,
+      "word": "mucha",
+      "count": 67426,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 584,
+      "word": "falta",
+      "count": 67152,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 585,
+      "word": "pienso",
+      "count": 67140,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 586,
+      "word": "diablos",
+      "count": 67119,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 587,
+      "word": "perdido",
+      "count": 66882,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 588,
+      "word": "niña",
+      "count": 66672,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 589,
+      "word": "señorita",
+      "count": 66491,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 590,
+      "word": "diez",
+      "count": 66429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 591,
+      "word": "lleva",
+      "count": 66407,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 592,
+      "word": "hospital",
+      "count": 66316,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 593,
+      "word": "grandes",
+      "count": 66186,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 594,
+      "word": "maldito",
+      "count": 66025,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 595,
+      "word": "otras",
+      "count": 65924,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 596,
+      "word": "llamado",
+      "count": 65650,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 597,
+      "word": "hacemos",
+      "count": 65535,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 598,
+      "word": "llevar",
+      "count": 65446,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 599,
+      "word": "fuego",
+      "count": 65442,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 600,
+      "word": "aqui",
+      "count": 65202,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 601,
+      "word": "tuvo",
+      "count": 65130,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 602,
+      "word": "poner",
+      "count": 64740,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 603,
+      "word": "calle",
+      "count": 64675,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 604,
+      "word": "acaba",
+      "count": 64600,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 605,
+      "word": "prueba",
+      "count": 64593,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 606,
+      "word": "increíble",
+      "count": 64527,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 607,
+      "word": "real",
+      "count": 64511,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 608,
+      "word": "libro",
+      "count": 64445,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 609,
+      "word": "orden",
+      "count": 64437,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 610,
+      "word": "semanas",
+      "count": 64300,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 611,
+      "word": "especial",
+      "count": 64240,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 612,
+      "word": "mía",
+      "count": 64132,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 613,
+      "word": "café",
+      "count": 63914,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 614,
+      "word": "duro",
+      "count": 63800,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 615,
+      "word": "empezar",
+      "count": 63463,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 616,
+      "word": "afuera",
+      "count": 63387,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 617,
+      "word": "queremos",
+      "count": 63319,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 618,
+      "word": "perro",
+      "count": 63070,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 619,
+      "word": "cielo",
+      "count": 62981,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 620,
+      "word": "jack",
+      "count": 62965,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 621,
+      "word": "puesto",
+      "count": 62949,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 622,
+      "word": "viaje",
+      "count": 62667,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 623,
+      "word": "detrás",
+      "count": 62621,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 624,
+      "word": "cuarto",
+      "count": 62590,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 625,
+      "word": "querida",
+      "count": 62549,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 626,
+      "word": "haría",
+      "count": 62547,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 627,
+      "word": "preguntas",
+      "count": 62505,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 628,
+      "word": "piensas",
+      "count": 62433,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 629,
+      "word": "querido",
+      "count": 62425,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 630,
+      "word": "libre",
+      "count": 62421,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 631,
+      "word": "buscar",
+      "count": 62319,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 632,
+      "word": "cual",
+      "count": 62288,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 633,
+      "word": "diré",
+      "count": 62193,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 634,
+      "word": "suena",
+      "count": 62170,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 635,
+      "word": "jugar",
+      "count": 62132,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 636,
+      "word": "cambio",
+      "count": 62106,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 637,
+      "word": "película",
+      "count": 61985,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 638,
+      "word": "millones",
+      "count": 61876,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 639,
+      "word": "habrá",
+      "count": 61821,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 640,
+      "word": "llamada",
+      "count": 61791,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 641,
+      "word": "resto",
+      "count": 61752,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 642,
+      "word": "vemos",
+      "count": 61545,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 643,
+      "word": "extraño",
+      "count": 61249,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 644,
+      "word": "mala",
+      "count": 61177,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 645,
+      "word": "presidente",
+      "count": 61090,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 646,
+      "word": "irme",
+      "count": 60622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 647,
+      "word": "ropa",
+      "count": 60542,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 648,
+      "word": "perder",
+      "count": 60378,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 649,
+      "word": "vuelve",
+      "count": 60172,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 650,
+      "word": "agente",
+      "count": 60171,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 651,
+      "word": "palabras",
+      "count": 60090,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 652,
+      "word": "información",
+      "count": 60090,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 653,
+      "word": "raro",
+      "count": 60086,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 654,
+      "word": "hará",
+      "count": 59965,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 655,
+      "word": "entiendes",
+      "count": 59914,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 656,
+      "word": "éste",
+      "count": 59792,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 657,
+      "word": "trabajando",
+      "count": 59674,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 658,
+      "word": "tratando",
+      "count": 59643,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 659,
+      "word": "general",
+      "count": 59593,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 660,
+      "word": "trato",
+      "count": 59469,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 661,
+      "word": "usar",
+      "count": 59267,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 662,
+      "word": "perfecto",
+      "count": 59208,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 663,
+      "word": "derecho",
+      "count": 59164,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 664,
+      "word": "modo",
+      "count": 59041,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 665,
+      "word": "ayer",
+      "count": 59013,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 666,
+      "word": "conoces",
+      "count": 58941,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 667,
+      "word": "demás",
+      "count": 58811,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 668,
+      "word": "quieras",
+      "count": 58704,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 669,
+      "word": "podríamos",
+      "count": 58548,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 670,
+      "word": "noticias",
+      "count": 58530,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 671,
+      "word": "asesino",
+      "count": 58507,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 672,
+      "word": "encontrado",
+      "count": 57581,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 673,
+      "word": "control",
+      "count": 57479,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 674,
+      "word": "odio",
+      "count": 57427,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 675,
+      "word": "frente",
+      "count": 57371,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 676,
+      "word": "sexo",
+      "count": 57281,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 677,
+      "word": "decirle",
+      "count": 57135,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 678,
+      "word": "estaré",
+      "count": 57085,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 679,
+      "word": "divertido",
+      "count": 56908,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 680,
+      "word": "armas",
+      "count": 56785,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 681,
+      "word": "recuerdas",
+      "count": 56669,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 682,
+      "word": "amiga",
+      "count": 56665,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 683,
+      "word": "grupo",
+      "count": 56638,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 684,
+      "word": "asunto",
+      "count": 56622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 685,
+      "word": "acabo",
+      "count": 56586,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 686,
+      "word": "mensaje",
+      "count": 56126,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 687,
+      "word": "encima",
+      "count": 56110,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 688,
+      "word": "atención",
+      "count": 56092,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 689,
+      "word": "diferente",
+      "count": 56028,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 690,
+      "word": "uh",
+      "count": 55996,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 691,
+      "word": "cállate",
+      "count": 55856,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 692,
+      "word": "daño",
+      "count": 55599,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 693,
+      "word": "sucede",
+      "count": 55572,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 694,
+      "word": "cambiar",
+      "count": 55360,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 695,
+      "word": "siguiente",
+      "count": 55300,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 696,
+      "word": "sino",
+      "count": 55136,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 697,
+      "word": "the",
+      "count": 54966,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 698,
+      "word": "seas",
+      "count": 54799,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 699,
+      "word": "médico",
+      "count": 54547,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 700,
+      "word": "boca",
+      "count": 54512,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 701,
+      "word": "dejó",
+      "count": 54435,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 702,
+      "word": "error",
+      "count": 54414,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 703,
+      "word": "jamás",
+      "count": 54158,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 704,
+      "word": "largo",
+      "count": 53833,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 705,
+      "word": "pena",
+      "count": 53618,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 706,
+      "word": "voz",
+      "count": 53574,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 707,
+      "word": "futuro",
+      "count": 53557,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 708,
+      "word": "siente",
+      "count": 53518,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 709,
+      "word": "secreto",
+      "count": 53504,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 710,
+      "word": "baño",
+      "count": 53455,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 711,
+      "word": "mil",
+      "count": 53364,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 712,
+      "word": "decirte",
+      "count": 53207,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 713,
+      "word": "sam",
+      "count": 53082,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 714,
+      "word": "pensaba",
+      "count": 53018,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 715,
+      "word": "novia",
+      "count": 52984,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 716,
+      "word": "propia",
+      "count": 52973,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 717,
+      "word": "sueño",
+      "count": 52956,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 718,
+      "word": "haz",
+      "count": 52344,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 719,
+      "word": "fuerza",
+      "count": 52316,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 720,
+      "word": "deben",
+      "count": 52297,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 721,
+      "word": "supone",
+      "count": 52250,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 722,
+      "word": "estábamos",
+      "count": 52003,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 723,
+      "word": "ambos",
+      "count": 51916,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 724,
+      "word": "ay",
+      "count": 51890,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 725,
+      "word": "estuve",
+      "count": 51592,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 726,
+      "word": "encontré",
+      "count": 51507,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 727,
+      "word": "vuelto",
+      "count": 51505,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 728,
+      "word": "dolor",
+      "count": 51283,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 729,
+      "word": "dile",
+      "count": 51271,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 730,
+      "word": "encanta",
+      "count": 51240,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 731,
+      "word": "edad",
+      "count": 51163,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 732,
+      "word": "darle",
+      "count": 51120,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 733,
+      "word": "pie",
+      "count": 51066,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 734,
+      "word": "negro",
+      "count": 50987,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 735,
+      "word": "ganar",
+      "count": 50970,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 736,
+      "word": "york",
+      "count": 50964,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 737,
+      "word": "aire",
+      "count": 50788,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 738,
+      "word": "lamento",
+      "count": 50766,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 739,
+      "word": "verlo",
+      "count": 50765,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 740,
+      "word": "asesinato",
+      "count": 50759,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 741,
+      "word": "vio",
+      "count": 50756,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 742,
+      "word": "adónde",
+      "count": 50674,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 743,
+      "word": "llegado",
+      "count": 50534,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 744,
+      "word": "disculpe",
+      "count": 50520,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 745,
+      "word": "s",
+      "count": 50469,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 746,
+      "word": "cita",
+      "count": 50399,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 747,
+      "word": "estaría",
+      "count": 50270,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 748,
+      "word": "fuiste",
+      "count": 50201,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 749,
+      "word": "sistema",
+      "count": 50050,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 750,
+      "word": "gusto",
+      "count": 50039,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 751,
+      "word": "pobre",
+      "count": 50019,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 752,
+      "word": "negocio",
+      "count": 49896,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 753,
+      "word": "mente",
+      "count": 49842,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 754,
+      "word": "tuyo",
+      "count": 49799,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 755,
+      "word": "campo",
+      "count": 49614,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 756,
+      "word": "mire",
+      "count": 49575,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 757,
+      "word": "situación",
+      "count": 49426,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 758,
+      "word": "tras",
+      "count": 49345,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 759,
+      "word": "hotel",
+      "count": 49177,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 760,
+      "word": "vosotros",
+      "count": 49111,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 761,
+      "word": "funciona",
+      "count": 48956,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 762,
+      "word": "foto",
+      "count": 48915,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 763,
+      "word": "abogado",
+      "count": 48914,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 764,
+      "word": "loca",
+      "count": 48859,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 765,
+      "word": "propio",
+      "count": 48844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 766,
+      "word": "alrededor",
+      "count": 48767,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 767,
+      "word": "próxima",
+      "count": 48701,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 768,
+      "word": "terminado",
+      "count": 48673,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 769,
+      "word": "hablas",
+      "count": 48652,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 770,
+      "word": "pagar",
+      "count": 48636,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 771,
+      "word": "mató",
+      "count": 48583,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 772,
+      "word": "llamo",
+      "count": 48473,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 773,
+      "word": "personal",
+      "count": 48419,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 774,
+      "word": "sientes",
+      "count": 48410,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 775,
+      "word": "ocurre",
+      "count": 48364,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 776,
+      "word": "ésta",
+      "count": 48338,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 777,
+      "word": "recuerda",
+      "count": 48335,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 778,
+      "word": "mitad",
+      "count": 48317,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 779,
+      "word": "quiera",
+      "count": 48299,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 780,
+      "word": "pelo",
+      "count": 48293,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 781,
+      "word": "tenías",
+      "count": 48183,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 782,
+      "word": "viste",
+      "count": 47962,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 783,
+      "word": "oficial",
+      "count": 47960,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 784,
+      "word": "llegó",
+      "count": 47852,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 785,
+      "word": "compañía",
+      "count": 47842,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 786,
+      "word": "relación",
+      "count": 47824,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 787,
+      "word": "conoce",
+      "count": 47688,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 788,
+      "word": "pase",
+      "count": 47622,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 789,
+      "word": "montón",
+      "count": 47610,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 790,
+      "word": "mejores",
+      "count": 47509,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 791,
+      "word": "creí",
+      "count": 47494,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 792,
+      "word": "cena",
+      "count": 47357,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 793,
+      "word": "sentir",
+      "count": 47337,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 794,
+      "word": "través",
+      "count": 47295,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 795,
+      "word": "accidente",
+      "count": 47117,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 796,
+      "word": "i",
+      "count": 46981,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 797,
+      "word": "ellas",
+      "count": 46892,
+      "isFunctionWord": true
+    },
+    {
+      "rank": 798,
+      "word": "caja",
+      "count": 46635,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 799,
+      "word": "tranquilo",
+      "count": 46587,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 800,
+      "word": "bonito",
+      "count": 46554,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 801,
+      "word": "eras",
+      "count": 46544,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 802,
+      "word": "asi",
+      "count": 46535,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 803,
+      "word": "pudo",
+      "count": 46533,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 804,
+      "word": "vive",
+      "count": 46462,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 805,
+      "word": "vista",
+      "count": 46461,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 806,
+      "word": "estúpido",
+      "count": 46441,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 807,
+      "word": "línea",
+      "count": 46341,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 808,
+      "word": "caballeros",
+      "count": 46158,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 809,
+      "word": "haremos",
+      "count": 46119,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 810,
+      "word": "dan",
+      "count": 46063,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 811,
+      "word": "quédate",
+      "count": 46054,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 812,
+      "word": "tienda",
+      "count": 45913,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 813,
+      "word": "comprar",
+      "count": 45899,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 814,
+      "word": "entendido",
+      "count": 45877,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 815,
+      "word": "centro",
+      "count": 45864,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 816,
+      "word": "salvo",
+      "count": 45755,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 817,
+      "word": "mes",
+      "count": 45648,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 818,
+      "word": "joe",
+      "count": 45615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 819,
+      "word": "sol",
+      "count": 45567,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 820,
+      "word": "tonto",
+      "count": 45479,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 821,
+      "word": "hambre",
+      "count": 45455,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 822,
+      "word": "michael",
+      "count": 45411,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 823,
+      "word": "mesa",
+      "count": 45409,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 824,
+      "word": "respuesta",
+      "count": 45345,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 825,
+      "word": "completamente",
+      "count": 45342,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 826,
+      "word": "david",
+      "count": 45220,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 827,
+      "word": "carta",
+      "count": 45152,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 828,
+      "word": "totalmente",
+      "count": 45016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 829,
+      "word": "imposible",
+      "count": 44898,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 830,
+      "word": "pruebas",
+      "count": 44861,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 831,
+      "word": "novio",
+      "count": 44832,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 832,
+      "word": "normal",
+      "count": 44793,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 833,
+      "word": "gustan",
+      "count": 44761,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 834,
+      "word": "frank",
+      "count": 44615,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 835,
+      "word": "pude",
+      "count": 44614,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 836,
+      "word": "charlie",
+      "count": 44589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 837,
+      "word": "traje",
+      "count": 44234,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 838,
+      "word": "dirección",
+      "count": 44229,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 839,
+      "word": "siete",
+      "count": 44169,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 840,
+      "word": "dijeron",
+      "count": 44151,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 841,
+      "word": "placer",
+      "count": 44038,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 842,
+      "word": "sean",
+      "count": 43979,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 843,
+      "word": "tendrá",
+      "count": 43656,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 844,
+      "word": "barco",
+      "count": 43597,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 845,
+      "word": "blanco",
+      "count": 43530,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 846,
+      "word": "tom",
+      "count": 43467,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 847,
+      "word": "profesor",
+      "count": 43370,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 848,
+      "word": "servicio",
+      "count": 43358,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 849,
+      "word": "muchacho",
+      "count": 43295,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 850,
+      "word": "reunión",
+      "count": 43217,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 851,
+      "word": "dejado",
+      "count": 43162,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 852,
+      "word": "ley",
+      "count": 43043,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 853,
+      "word": "quisiera",
+      "count": 42974,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 854,
+      "word": "hubo",
+      "count": 42830,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 855,
+      "word": "george",
+      "count": 42765,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 856,
+      "word": "programa",
+      "count": 42763,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 857,
+      "word": "carrera",
+      "count": 42759,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 858,
+      "word": "cumpleaños",
+      "count": 42596,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 859,
+      "word": "muchachos",
+      "count": 42571,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 860,
+      "word": "culo",
+      "count": 42470,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 861,
+      "word": "canción",
+      "count": 42468,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 862,
+      "word": "hermosa",
+      "count": 42438,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 863,
+      "word": "universidad",
+      "count": 42412,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 864,
+      "word": "boda",
+      "count": 42403,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 865,
+      "word": "decirme",
+      "count": 42378,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 866,
+      "word": "cualquiera",
+      "count": 42369,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 867,
+      "word": "tengas",
+      "count": 42271,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 868,
+      "word": "hacía",
+      "count": 42256,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 869,
+      "word": "estés",
+      "count": 42240,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 870,
+      "word": "sala",
+      "count": 42122,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 871,
+      "word": "llevo",
+      "count": 42084,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 872,
+      "word": "decisión",
+      "count": 42011,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 873,
+      "word": "espere",
+      "count": 42008,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 874,
+      "word": "don",
+      "count": 41978,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 875,
+      "word": "necesario",
+      "count": 41752,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 876,
+      "word": "sal",
+      "count": 41725,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 877,
+      "word": "entra",
+      "count": 41706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 878,
+      "word": "prisa",
+      "count": 41706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 879,
+      "word": "carajo",
+      "count": 41656,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 880,
+      "word": "embargo",
+      "count": 41642,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 881,
+      "word": "interesante",
+      "count": 41640,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 882,
+      "word": "tendrás",
+      "count": 41583,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 883,
+      "word": "escuchar",
+      "count": 41472,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 884,
+      "word": "abuela",
+      "count": 41377,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 885,
+      "word": "hicieron",
+      "count": 41321,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 886,
+      "word": "detective",
+      "count": 41299,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 887,
+      "word": "horrible",
+      "count": 41259,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 888,
+      "word": "suelo",
+      "count": 41247,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 889,
+      "word": "fotos",
+      "count": 41245,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 890,
+      "word": "cárcel",
+      "count": 41152,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 891,
+      "word": "acá",
+      "count": 41151,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 892,
+      "word": "io",
+      "count": 41134,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 893,
+      "word": "mike",
+      "count": 41066,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 894,
+      "word": "siéntate",
+      "count": 40993,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 895,
+      "word": "decía",
+      "count": 40982,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 896,
+      "word": "intentando",
+      "count": 40706,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 897,
+      "word": "vámonos",
+      "count": 40700,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 898,
+      "word": "maldición",
+      "count": 40681,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 899,
+      "word": "silencio",
+      "count": 40675,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 900,
+      "word": "muerta",
+      "count": 40660,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 901,
+      "word": "capaz",
+      "count": 40541,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 902,
+      "word": "salió",
+      "count": 40377,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 903,
+      "word": "club",
+      "count": 40360,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 904,
+      "word": "terminar",
+      "count": 40338,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 905,
+      "word": "temo",
+      "count": 40288,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 906,
+      "word": "broma",
+      "count": 40281,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 907,
+      "word": "gobierno",
+      "count": 40236,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 908,
+      "word": "prometo",
+      "count": 40224,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 909,
+      "word": "cámara",
+      "count": 40045,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 910,
+      "word": "media",
+      "count": 39998,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 911,
+      "word": "terrible",
+      "count": 39993,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 912,
+      "word": "llamó",
+      "count": 39922,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 913,
+      "word": "regalo",
+      "count": 39903,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 914,
+      "word": "amable",
+      "count": 39841,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 915,
+      "word": "dulce",
+      "count": 39818,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 916,
+      "word": "muertos",
+      "count": 39809,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 917,
+      "word": "querías",
+      "count": 39797,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 918,
+      "word": "ataque",
+      "count": 39782,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 919,
+      "word": "das",
+      "count": 39589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 920,
+      "word": "navidad",
+      "count": 39589,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 921,
+      "word": "negocios",
+      "count": 39553,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 922,
+      "word": "pudiera",
+      "count": 39528,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 923,
+      "word": "ocho",
+      "count": 39524,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 924,
+      "word": "avión",
+      "count": 39484,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 925,
+      "word": "investigación",
+      "count": 39465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 926,
+      "word": "acabó",
+      "count": 39429,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 927,
+      "word": "juro",
+      "count": 39329,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 928,
+      "word": "mantener",
+      "count": 39327,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 929,
+      "word": "ejército",
+      "count": 39290,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 930,
+      "word": "papel",
+      "count": 39262,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 931,
+      "word": "partes",
+      "count": 39255,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 932,
+      "word": "ten",
+      "count": 39243,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 933,
+      "word": "gracioso",
+      "count": 39166,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 934,
+      "word": "diría",
+      "count": 39163,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 935,
+      "word": "principio",
+      "count": 39155,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 936,
+      "word": "delante",
+      "count": 38898,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 937,
+      "word": "teniente",
+      "count": 38628,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 938,
+      "word": "deseo",
+      "count": 38627,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 939,
+      "word": "vayas",
+      "count": 38593,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 940,
+      "word": "nave",
+      "count": 38459,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 941,
+      "word": "sale",
+      "count": 38407,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 942,
+      "word": "basura",
+      "count": 38280,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 943,
+      "word": "vine",
+      "count": 38168,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 944,
+      "word": "contacto",
+      "count": 38028,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 945,
+      "word": "esposo",
+      "count": 38011,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 946,
+      "word": "tren",
+      "count": 37976,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 947,
+      "word": "encontramos",
+      "count": 37952,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 948,
+      "word": "dale",
+      "count": 37876,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 949,
+      "word": "verdadero",
+      "count": 37844,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 950,
+      "word": "tuya",
+      "count": 37837,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 951,
+      "word": "alma",
+      "count": 37824,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 952,
+      "word": "hazlo",
+      "count": 37804,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 953,
+      "word": "disculpa",
+      "count": 37801,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 954,
+      "word": "junto",
+      "count": 37794,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 955,
+      "word": "anda",
+      "count": 37779,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 956,
+      "word": "tendré",
+      "count": 37662,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 957,
+      "word": "matrimonio",
+      "count": 37656,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 958,
+      "word": "saberlo",
+      "count": 37540,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 959,
+      "word": "locura",
+      "count": 37525,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 960,
+      "word": "oro",
+      "count": 37500,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 961,
+      "word": "permiso",
+      "count": 37465,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 962,
+      "word": "director",
+      "count": 37428,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 963,
+      "word": "peligro",
+      "count": 37415,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 964,
+      "word": "libertad",
+      "count": 37412,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 965,
+      "word": "alegro",
+      "count": 37403,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 966,
+      "word": "baja",
+      "count": 37298,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 967,
+      "word": "tendremos",
+      "count": 37262,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 968,
+      "word": "derecha",
+      "count": 37262,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 969,
+      "word": "encuentra",
+      "count": 37241,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 970,
+      "word": "pies",
+      "count": 37222,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 971,
+      "word": "segunda",
+      "count": 37192,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 972,
+      "word": "maravilloso",
+      "count": 37115,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 973,
+      "word": "espacio",
+      "count": 37114,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 974,
+      "word": "rato",
+      "count": 37101,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 975,
+      "word": "abuelo",
+      "count": 37062,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 976,
+      "word": "esperaba",
+      "count": 37031,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 977,
+      "word": "mirando",
+      "count": 37030,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 978,
+      "word": "salud",
+      "count": 37016,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 979,
+      "word": "sorpresa",
+      "count": 37012,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 980,
+      "word": "ninguno",
+      "count": 37007,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 981,
+      "word": "miren",
+      "count": 37000,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 982,
+      "word": "triste",
+      "count": 36968,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 983,
+      "word": "aun",
+      "count": 36908,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 984,
+      "word": "pensado",
+      "count": 36904,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 985,
+      "word": "maestro",
+      "count": 36887,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 986,
+      "word": "según",
+      "count": 36882,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 987,
+      "word": "infierno",
+      "count": 36835,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 988,
+      "word": "podrían",
+      "count": 36824,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 989,
+      "word": "tipos",
+      "count": 36703,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 990,
+      "word": "tía",
+      "count": 36607,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 991,
+      "word": "crimen",
+      "count": 36579,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 992,
+      "word": "conocido",
+      "count": 36564,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 993,
+      "word": "consejo",
+      "count": 36446,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 994,
+      "word": "ante",
+      "count": 36426,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 995,
+      "word": "iglesia",
+      "count": 36300,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 996,
+      "word": "intento",
+      "count": 36197,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 997,
+      "word": "mayoría",
+      "count": 36167,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 998,
+      "word": "doy",
+      "count": 36153,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 999,
+      "word": "peter",
+      "count": 36107,
+      "isFunctionWord": false
+    },
+    {
+      "rank": 1000,
+      "word": "hicimos",
+      "count": 36096,
+      "isFunctionWord": false
+    }
+  ]
+}

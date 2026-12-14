@@ -1,6 +1,7 @@
 import { db } from "./db";
 import type { SkillScores } from "./languages/types";
 import { SKILL_NAMES } from "./languages/types";
+import { DEFAULT_LANG, getPack, type LanguagePack } from "./languages";
 import type { Usage } from "./anthropic";
 
 /** Typed access to the SQLite rows, so route handlers never write SQL. */
@@ -29,19 +30,20 @@ const DEFAULT_SKILLS: SkillScores = {
   pronunciation: 0,
 };
 
+/**
+ * The learner's profile for the ACTIVE language. learner_profile (one row)
+ * holds which language is active; language_profiles holds level and skills per
+ * language, so switching to Spanish doesn't inherit your French level.
+ */
 export function getProfile(): Profile {
+  const lang = activeLang();
+  db().prepare("INSERT OR IGNORE INTO language_profiles (lang) VALUES (?)").run(lang);
   const row = db()
-    .prepare("SELECT lang, cefr_level, skill_scores, goals, placed_at, demo_unlocked FROM learner_profile WHERE id = 1")
-    .get() as Record<string, unknown> | undefined;
-
-  if (!row) {
-    // migrate() guarantees the row, so this only fires if someone deleted it.
-    db().exec("INSERT OR IGNORE INTO learner_profile (id) VALUES (1)");
-    return { lang: "fr", cefr_level: "A0", skill_scores: DEFAULT_SKILLS, goals: "", placed_at: null, demo_unlocked: false };
-  }
+    .prepare("SELECT cefr_level, skill_scores, goals, placed_at, demo_unlocked FROM language_profiles WHERE lang = ?")
+    .get(lang)!;
 
   return {
-    lang: String(row.lang),
+    lang,
     cefr_level: String(row.cefr_level),
     skill_scores: parseSkills(row.skill_scores),
     goals: String(row.goals ?? ""),
@@ -50,36 +52,43 @@ export function getProfile(): Profile {
   };
 }
 
-export function updateProfile(patch: Partial<Omit<Profile, "skill_scores" | "demo_unlocked">> & { skill_scores?: Partial<SkillScores> }): void {
-  const current = getProfile();
-  const merged: Profile = {
-    lang: patch.lang ?? current.lang,
-    cefr_level: patch.cefr_level ?? current.cefr_level,
-    goals: patch.goals ?? current.goals,
-    placed_at: patch.placed_at !== undefined ? patch.placed_at : current.placed_at,
-    skill_scores: { ...current.skill_scores, ...(patch.skill_scores ?? {}) },
-    demo_unlocked: current.demo_unlocked,
-  };
+function activeLang(): string {
+  const row = db().prepare("SELECT lang FROM learner_profile WHERE id = 1").get();
+  return row ? String(row.lang) : DEFAULT_LANG;
+}
 
+/** Switch the active language. Its own profile row is created on first use. */
+export function setActiveLanguage(code: string): void {
+  getPack(code); // throws on an unknown code
+  db().prepare("UPDATE learner_profile SET lang = ?, updated_at = datetime('now') WHERE id = 1").run(code);
+}
+
+/** The language pack for the active language. */
+export function activePack(): LanguagePack {
+  return getPack(activeLang());
+}
+
+export function updateProfile(patch: Partial<Omit<Profile, "skill_scores" | "demo_unlocked" | "lang">> & { skill_scores?: Partial<SkillScores> }): void {
+  const current = getProfile();
   db()
     .prepare(
-      `UPDATE learner_profile
-         SET lang = ?, cefr_level = ?, skill_scores = ?, goals = ?, placed_at = ?,
-             updated_at = datetime('now')
-       WHERE id = 1`,
+      `UPDATE language_profiles
+         SET cefr_level = ?, skill_scores = ?, goals = ?, placed_at = ?, updated_at = datetime('now')
+       WHERE lang = ?`,
     )
     .run(
-      merged.lang,
-      merged.cefr_level,
-      JSON.stringify(merged.skill_scores),
-      merged.goals,
-      merged.placed_at,
+      patch.cefr_level ?? current.cefr_level,
+      JSON.stringify({ ...current.skill_scores, ...(patch.skill_scores ?? {}) }),
+      patch.goals ?? current.goals,
+      patch.placed_at !== undefined ? patch.placed_at : current.placed_at,
+      current.lang,
     );
 }
 
 /** Let a visitor try Talk without meeting the comprehension gate. */
 export function unlockDemo(): void {
-  db().prepare("UPDATE learner_profile SET demo_unlocked = 1 WHERE id = 1").run();
+  const { lang } = getProfile();
+  db().prepare("UPDATE language_profiles SET demo_unlocked = 1 WHERE lang = ?").run(lang);
 }
 
 function parseSkills(raw: unknown): SkillScores {

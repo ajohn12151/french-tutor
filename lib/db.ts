@@ -200,6 +200,17 @@ CREATE TABLE IF NOT EXISTS learner_profile (
   updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Level and skills per language (learner_profile.lang says which is active).
+CREATE TABLE IF NOT EXISTS language_profiles (
+  lang          TEXT    PRIMARY KEY,
+  cefr_level    TEXT    NOT NULL DEFAULT 'A0',
+  skill_scores  TEXT    NOT NULL DEFAULT '{}',
+  goals         TEXT    NOT NULL DEFAULT '',
+  placed_at     TEXT,
+  demo_unlocked INTEGER NOT NULL DEFAULT 0,
+  updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
 -- One row per practice session of any mode.
 CREATE TABLE IF NOT EXISTS sessions (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -313,4 +324,7 @@ function migrate(d: Db): void {
       /* column already exists */
     }
   }
+  // Older databases kept level/skills on learner_profile itself: carry them over once.
+  d.exec(`INSERT OR IGNORE INTO language_profiles (lang, cefr_level, skill_scores, goals, placed_at, demo_unlocked)
+          SELECT lang, cefr_level, skill_scores, goals, placed_at, demo_unlocked FROM learner_profile WHERE id = 1`);
 }

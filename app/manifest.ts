@@ -9,14 +9,14 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "French",
-    short_name: "French",
-    description: "Personal speaking-first French tutor",
+    name: "Speaking tutor",
+    short_name: "Tutor",
+    description: "Speaking-first AI language tutor",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#0f1115",
-    theme_color: "#0f1115",
+    background_color: "#161b33",
+    theme_color: "#161b33",
     icons: [
       {
         src: "/icon.svg",

@@ -38,6 +38,16 @@ and it costs me nothing to host.
    it yourself and check what the recognizer heard.
 7. Deploy to Vercel, then record a demo GIF and screenshots for the portfolio.
 
-## Out of scope (still in README "Not yet built")
+## Second round (agreed later the same day)
 
-Spanish/Chinese/Hindi packs, ElevenLabs voice, tuning the gate thresholds.
+| Question | Decision |
+|---|---|
+| Look | "Two voices at dusk": deep night-blue ground, parchment text. Amber is only ever the tutor and sage is only ever you, so the screen says whose turn it is. Literata for target-language text, Atkinson Hyperlegible for the interface. The one bold element is the voice orb: sage breathing while listening, ripples while it hears words, amber rings while the tutor speaks, an arc while it thinks. Respects reduced motion. |
+| Languages | Alan is learning these himself. **Spanish first** (done: Mexico-City pack, frequency list, minimal pairs incl. stress pairs like papa/papá), then Mandarin and Hindi with pinyin/romanization. The home title is the language picker; each language keeps its own level, deck and demo unlock. |
+| Personal setup | Use the deployed site with his own key, and export/import `tutor.db` between devices. A home-screen nudge asks for a backup every two weeks. Cross-device sync later. |
+| Deploy | Alan imports `ajohn12151/french-tutor` at vercel.com/new (no env vars: the key is BYO). Pushes to `main` redeploy. |
+
+## Still out of scope
+
+Mandarin and Hindi packs, cross-device sync, ElevenLabs voice, tuning the gate thresholds,
+server-side refusal fallbacks for Sonnet 5.5.

@@ -32,8 +32,12 @@ export function minimalPairs(pack: LanguagePack): MinimalPair[] {
 
 /** Which of the two words the recognizer heard, if either. */
 export function whichWordHeard(transcript: string, pair: MinimalPair): "a" | "b" | null {
-  const words = norm(transcript).split(/[^\p{L}]+/u);
-  // Check b first: when one word contains the other (un/une), the longer one wins.
+  // Accents are ignored (recognizers are inconsistent about them) unless the
+  // accent IS the difference, as in Spanish papa/papá or esta/está.
+  const keepAccents = fold(pair.a.word) === fold(pair.b.word);
+  const norm = (s: string) => (keepAccents ? s.toLowerCase().normalize("NFC") : fold(s));
+  const words = norm(transcript).split(/[^\p{L}\p{M}]+/u);
+  // Check the longer word first: when one contains the other (un/une), the longer one wins.
   const [first, second] = pair.b.word.length >= pair.a.word.length ? (["b", "a"] as const) : (["a", "b"] as const);
   for (const side of [first, second]) {
     if (words.includes(norm(pair[side].word))) return side;
@@ -41,6 +45,6 @@ export function whichWordHeard(transcript: string, pair: MinimalPair): "a" | "b"
   return null;
 }
 
-function norm(s: string): string {
+function fold(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
 }

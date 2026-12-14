@@ -11,9 +11,9 @@
  * This is deliberately a download rather than generated content: a model-invented
  * frequency ordering would look plausible and be wrong.
  *
- * French has a hand-curated function-word list so drills can weight toward
- * content words. The other languages don't yet (see README "Not yet built") —
- * every word is treated as a content word until someone does that work.
+ * French and Spanish have hand-curated function-word lists so drills can weight
+ * toward content words. Chinese and Hindi don't yet; every word is treated as a
+ * content word until someone does that work.
  */
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -28,6 +28,16 @@ const FR_FUNCTION_WORDS = new Set([
   "n","s","t","m","qu","y","être","avoir",
 ]);
 
+const ES_FUNCTION_WORDS = new Set([
+  "yo","tú","tu","él","el","ella","usted","nosotros","nosotras","vosotros","ellos","ellas","ustedes",
+  "me","te","se","nos","os","lo","la","los","las","le","les","un","una","unos","unas","de","del","a",
+  "al","y","e","o","u","pero","que","qué","quien","quién","cual","cuál","donde","dónde","cuando",
+  "cuándo","como","cómo","por","para","porque","con","sin","en","sobre","entre","hasta","desde",
+  "mi","mis","su","sus","tus","nuestro","nuestra","este","esta","esto","ese","esa","eso","aquel",
+  "no","sí","si","ya","muy","más","menos","es","son","soy","eres","somos","está","están","estoy",
+  "estás","he","has","ha","hemos","han","ser","estar","haber","hay",
+]);
+
 const LANGS = {
   fr: {
     name: "French",
@@ -39,7 +49,7 @@ const LANGS = {
     name: "Spanish",
     hermitdavePath: "es/es_50k.txt",
     wordPattern: /^[a-zñáéíóúü'-]+$/i,
-    functionWords: new Set(),
+    functionWords: ES_FUNCTION_WORDS,
   },
   zh: {
     name: "Chinese",

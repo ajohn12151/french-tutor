@@ -1,7 +1,8 @@
-# French
+# Speaking tutor (French, Spanish)
 
-A speaking-first French tutor. You talk, it talks back, and afterwards it turns your mistakes into
-spoken flashcards.
+A speaking-first language tutor. You talk, it talks back, and afterwards it turns your mistakes into
+spoken flashcards. French and Spanish (Mexico) so far; pick the language from the title on the home
+screen. Each language keeps its own level, deck and history.
 
 **Live demo:** LIVE_URL. Bring your own Claude API key; it stays in your browser.
 
@@ -187,7 +188,7 @@ lib/
   frequency.ts                 bundled frequency list + coverage
   useVoiceLoop.ts              shared turn-taking loop
   speech/                      SpeechProvider seam + browser implementation
-  languages/                   LanguagePack seam + French pack
+  languages/                   LanguagePack seam + French and Spanish packs
 data/                          downloaded frequency list (bundled)
 public/sql-wasm.wasm           SQLite WASM binary (copied from node_modules/sql.js/dist)
 scripts/                       setup and test scripts
@@ -201,9 +202,10 @@ ElevenLabs is a new file implementing that interface plus one line in `lib/speec
 logic changes. Worth doing once you're using this daily, because the app's voice *is* your listening
 input.
 
-**Language.** Everything French-specific is in `lib/languages/fr.ts`. Adding Spanish is writing
-`es.ts` and one line in the registry. Chinese and Hindi also need the pack's `scriptSupport` field
-(pinyin + tone drills; Devanagari + transliteration).
+**Language.** Everything language-specific is in `lib/languages/<code>.ts` (`fr.ts`, `es.ts`).
+Adding a language is writing a pack, running `npm run fetch-frequency -- <code>`, and adding one line
+to the registry. Chinese and Hindi also need the pack's `scriptSupport` field (pinyin + tone drills;
+Devanagari + transliteration).
 
 ---
 
@@ -231,9 +233,9 @@ input.
 
 ## Not yet built
 
-- Spanish, Chinese, Hindi packs (the seam is there; the content isn't). Chinese next, then Hindi,
-  then Spanish. `fetch-frequency.mjs` already takes a language code, but only French has a
-  hand-curated function-word list — the others treat every word as a content word for now.
+- Mandarin and Hindi packs (the seam is there; the content and the pinyin/romanization support
+  aren't).
+- Syncing progress across devices. For now it's export on one device, import on the other.
 - ElevenLabs voice (interface is there; the implementation isn't)
 - The Immersion gate's thresholds (`lib/gate.ts`'s `GATE_CONFIG`) are reasonable defaults, not tuned
   numbers — expect to adjust `coreFractionRequired` and `minImmersionMinutes` once it's clear where

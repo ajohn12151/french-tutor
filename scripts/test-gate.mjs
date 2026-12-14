@@ -59,3 +59,17 @@ process.on("exit", () => {
     /* windows sometimes holds the file handle; harmless in a temp dir */
   }
 });
+
+test("each language keeps its own level and demo unlock", async () => {
+  const { setActiveLanguage, getProfile, unlockDemo } = await import("../lib/store.ts");
+  setActiveLanguage("fr");
+  updateProfile({ cefr_level: "B1", placed_at: new Date().toISOString() });
+  setActiveLanguage("es");
+  assert.equal(getProfile().cefr_level, "A0");
+  assert.equal(talkGate("es").unlocked, false);
+  unlockDemo();
+  assert.equal(talkGate("es").reason, "demo");
+  setActiveLanguage("fr");
+  assert.equal(getProfile().cefr_level, "B1");
+  assert.throws(() => setActiveLanguage("xx"));
+});

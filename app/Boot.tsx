@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { initDb } from "@/lib/db";
 import { getApiKey } from "@/lib/anthropic";
 import KeySetup from "./KeySetup";
+import LanguagePicker from "./LanguagePicker";
+import { activePack } from "@/lib/store";
 
 const BROWSE_FLAG = "tutor.browseWithoutKey";
 
@@ -17,6 +19,7 @@ export default function Boot({ children }: { children: React.ReactNode }) {
   const [needsKey, setNeedsKey] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [, rerender] = useState(0);
 
   useEffect(() => {
     const onProblem = (e: Event) => setProblem((e as CustomEvent<string>).detail);
@@ -40,11 +43,13 @@ export default function Boot({ children }: { children: React.ReactNode }) {
     return (
       <>
         <div className="masthead">
-          <h1>French</h1>
+          <h1>
+            <LanguagePicker onChange={() => rerender((n) => n + 1)} />
+          </h1>
         </div>
         <p className="lede">
-          A speaking-first French tutor. You talk, it talks back, and afterwards it turns your mistakes into
-          spoken flashcards. It runs on your own Claude API key.
+          Learn {activePack().name} by speaking it. You talk, the tutor talks back, and afterwards your mistakes
+          become flashcards you answer out loud.
         </p>
         <KeySetup onDone={() => setNeedsKey(false)} />
         <button

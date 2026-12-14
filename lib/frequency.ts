@@ -1,4 +1,5 @@
 import frFrequency from "../data/fr-frequency-1000.json";
+import esFrequency from "../data/es-frequency-1000.json";
 import { db } from "./db";
 import type { FrequencyEntry, LanguagePack } from "./languages/types";
 
@@ -10,7 +11,10 @@ interface FrequencyFile {
   words: FrequencyEntry[];
 }
 
-const FILES: Record<string, unknown> = { "fr-frequency-1000.json": frFrequency };
+const FILES: Record<string, unknown> = {
+  "fr-frequency-1000.json": frFrequency,
+  "es-frequency-1000.json": esFrequency,
+};
 
 const cache = new Map<string, FrequencyEntry[]>();
 

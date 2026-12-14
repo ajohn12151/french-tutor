@@ -1,5 +1,6 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
@@ -8,7 +9,8 @@ import { getProfile } from "@/lib/store";
 import { addCard } from "@/lib/srs";
 import { minimalPairs, whichWordHeard, type MinimalPair } from "@/lib/pairs";
 
-const LANG = "fr-FR";
+/** BCP-47 tag of the active language, read at call time (the DB loads after import). */
+const lang = () => activePack().bcp47;
 const ROUND = 10;
 
 type Side = "a" | "b";
@@ -44,7 +46,7 @@ export default function PairsDrill() {
   async function play(word: string) {
     setBusy("playing");
     try {
-      await speech.speak(word, { lang: LANG, rate: 0.85 });
+      await speech.speak(word, { lang: lang(), rate: 0.85 });
     } finally {
       setBusy(null);
     }
@@ -60,7 +62,7 @@ export default function PairsDrill() {
     setError(null);
     setBusy("listening");
     try {
-      const t = await speech.listen({ lang: LANG, silenceTimeoutMs: 1500 });
+      const t = await speech.listen({ lang: lang(), silenceTimeoutMs: 1500 });
       const side = whichWordHeard(t.text, pair);
       setHeard({ text: t.text, side });
       const ok = side === played;
@@ -136,7 +138,8 @@ export default function PairsDrill() {
             key={side}
             style={{
               flex: 1,
-              fontSize: 22,
+              fontSize: 24,
+              fontFamily: "var(--serif)",
               opacity: 1,
               borderColor:
                 picked === null ? undefined : side === played ? "var(--learner)" : side === picked ? "var(--danger)" : undefined,
@@ -151,7 +154,7 @@ export default function PairsDrill() {
 
       {picked !== null && (
         <>
-          <div className={`banner ${picked === played ? "warn" : "error"}`} style={{ marginTop: 14 }}>
+          <div className={`banner ${picked === played ? "ok" : "error"}`} style={{ marginTop: 14 }}>
             {picked === played ? "Right: " : "Not quite. It was "}
             <strong>{target.word}</strong>
             {target.gloss && ` (${target.gloss})`}.{" "}
@@ -174,7 +177,7 @@ export default function PairsDrill() {
           )}
 
           {heard && (
-            <div className={`banner ${heard.side === played ? "warn" : "error"}`} style={{ marginTop: 14 }}>
+            <div className={`banner ${heard.side === played ? "ok" : "error"}`} style={{ marginTop: 14 }}>
               The recognizer heard &ldquo;{heard.text || "nothing"}&rdquo;.{" "}
               {heard.side === played
                 ? "That's the right word."

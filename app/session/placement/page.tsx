@@ -1,12 +1,14 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { useVoiceLoop, type Turn } from "@/lib/useVoiceLoop";
 
-const LANG = "fr-FR";
+/** BCP-47 tag of the active language, read at call time (the DB loads after import). */
+const lang = () => activePack().bcp47;
 
 /**
  * Stop after this many learner turns. Long enough to find a ceiling, short
@@ -47,7 +49,7 @@ export default function PlacementPage() {
   const countLearnerTurns = (turns: Turn[]) => turns.filter((t) => t.role === "learner").length;
 
   const loop = useVoiceLoop({
-    lang: LANG,
+    lang: lang(),
     silenceTimeoutMs: 2500, // beginners pause a lot; don't cut them off
     shouldContinue: (turns) => countLearnerTurns(turns) < MAX_LEARNER_TURNS,
   });
@@ -135,12 +137,12 @@ export default function PlacementPage() {
           <div className="card">
             <h2>Five minutes, spoken</h2>
             <p>
-              A short conversation in French that gets harder as it goes. It&apos;s supposed to
+              A short conversation in {activePack().name} that gets harder as it goes. It&apos;s supposed to
               become too hard — where it does is the measurement.
             </p>
             <p style={{ marginTop: 10 }}>
-              Say whatever you can, in French. If you genuinely don&apos;t know something, say so in
-              French if you can (<em>je ne sais pas</em>) — or just stay quiet and it&apos;ll move on.
+              Say whatever you can, in {activePack().name}. If you genuinely don&apos;t know something, say so in{" "}
+              {activePack().name} if you can — or just stay quiet and it&apos;ll move on.
             </p>
           </div>
           <button className="primary" onClick={begin}>

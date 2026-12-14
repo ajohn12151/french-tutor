@@ -1,15 +1,17 @@
 "use client";
 
+import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { useVoiceLoop, type ScenarioFraming } from "@/lib/useVoiceLoop";
 
-const LANG = "fr-FR";
+/** BCP-47 tag of the active language, read at call time (the DB loads after import). */
+const lang = () => activePack().bcp47;
 
 export default function ConversationPage() {
-  const loop = useVoiceLoop({ lang: LANG, silenceTimeoutMs: 2000 });
+  const loop = useVoiceLoop({ lang: lang(), silenceTimeoutMs: 2000 });
   const [scenario, setScenario] = useState<ScenarioFraming | null>(null);
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [booting, setBooting] = useState(true);
@@ -105,13 +107,14 @@ export default function ConversationPage() {
         : phase === "thinking"
           ? "mic thinking"
           : "mic";
+  const hearing = phase === "listening" && loop.interim ? " hearing" : "";
 
   return (
     <>
       <div className="masthead">
         <h1>
           <Link href="/" style={{ color: "var(--text)" }}>
-            ← French
+            ← {activePack().name}
           </Link>
         </h1>
         <span className="level">
@@ -140,21 +143,15 @@ export default function ConversationPage() {
 
         <div className="mic-dock">
           <button
-            className={micClass}
+            className={micClass + hearing}
             onClick={phase === "listening" || phase === "tutor" ? loop.stop : loop.resume}
             disabled={phase === "boot" || phase === "thinking"}
-            aria-label={phase === "listening" ? "Stop listening" : "Resume conversation"}
+            aria-label={phase === "listening" || phase === "tutor" ? "Pause" : "Resume conversation"}
           >
-            {phase === "listening"
-              ? "◉"
-              : phase === "tutor"
-                ? "🔊"
-                : phase === "thinking"
-                  ? "…"
-                  : "▶"}
+            <span className="core" aria-hidden="true" />
           </button>
 
-          <div className="status">{statusText(phase)}</div>
+          <div className="status" aria-live="polite">{statusText(phase)}</div>
 
           <div className="row" style={{ width: "100%", marginTop: 4 }}>
             <button className="ghost" onClick={loop.stop} disabled={phase === "boot" || phase === "paused"}>
@@ -178,7 +175,7 @@ function statusText(phase: string): string {
     case "tutor":
       return "Listen…";
     case "listening":
-      return "Your turn — just talk";
+      return "Your turn. Just talk.";
     case "thinking":
       return "Thinking…";
     case "paused":

@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BackButton, VoiceCheck } from "@/app/Lesson";
+import { Close } from "@/app/icons";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 interface Card {
@@ -199,7 +200,7 @@ export default function ReviewPage() {
     return (
       <Shell title="Review">
         <div className="card">
-          <h2>{reviewed > 0 ? `Done — ${reviewed} reviewed` : "Nothing due"}</h2>
+          <h2>{reviewed > 0 ? `Done: ${reviewed} reviewed` : "Nothing due"}</h2>
           <p>
             {reviewed > 0
               ? "These come back on an FSRS schedule, right before you'd otherwise forget them."
@@ -303,13 +304,12 @@ function Shell({
 }) {
   return (
     <>
-      <div className="masthead">
-        <h1>
-          <Link href="/" style={{ color: "var(--text)" }}>
-            ← {title}
-          </Link>
-        </h1>
-        {meta && <span className="level">{meta}</span>}
+      <div className="lessonbar">
+        <Link href="/" className="close" aria-label="Leave review">
+          <Close />
+        </Link>
+        <strong style={{ flex: 1 }}>{title}</strong>
+        {meta && <span className="count">{meta}</span>}
       </div>
       <VoiceCheck />
       {children}

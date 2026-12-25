@@ -4,7 +4,9 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState, use } from "react";
 import Link from "next/link";
-import { BackButton, VoiceCheck } from "@/app/Lesson";
+import { BackButton, Bar, VoiceCheck } from "@/app/Lesson";
+import Echo from "@/app/Echo";
+import { Speaker } from "@/app/icons";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
@@ -76,10 +78,10 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
   }, [isShadow]);
 
   const play = useCallback(
-    async (text: string) => {
+    async (text: string, at?: number) => {
       setPlaying(true);
       try {
-        await getSpeech().speak(text, { lang: lang(), rate });
+        await getSpeech().speak(text, { lang: lang(), rate: at ?? rate });
       } finally {
         setPlaying(false);
       }
@@ -99,7 +101,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     setIndex((i) => Math.max(0, i - 1));
   }, []);
 
-  if (loading) return <Shell mode={mode}>Loading…</Shell>;
+  if (loading) return <Shell mode={mode}><p className="status">Writing your lines…</p></Shell>;
 
   if (error) {
     return (
@@ -114,7 +116,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
       <Shell mode={mode}>
         <div className="card">
           <h2>Nothing to drill yet</h2>
-          <p>{note ?? "Have a conversation first — these drills use your own sessions."}</p>
+          <p>{note ?? "Have a conversation first. These drills use your own sessions."}</p>
         </div>
         <Link href="/session/conversation">
           <button className="primary">Go talk</button>
@@ -127,7 +129,7 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     return (
       <Shell mode={mode}>
         <div className="card">
-          <h2>Done — {lines.length} lines</h2>
+          <h2>Done: {lines.length} lines</h2>
           <p>
             {isShadow
               ? "Rhythm and intonation are the slowest things to shift. This one rewards showing up daily more than doing it long."
@@ -141,96 +143,82 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
     );
   }
 
+  const slower = () => setRate((r) => Math.max(0.6, +(r - 0.15).toFixed(2)));
+  const faster = () => setRate((r) => Math.min(1.6, +(r + 0.15).toFixed(2)));
+
   return (
-    <Shell mode={mode} meta={`${index + 1} / ${lines.length}`}>
+    <Shell mode={mode} progress={index / lines.length} count={`${index + 1}/${lines.length}`}>
+      <div className="prompt">
+        <Echo mood={playing ? "speaking" : "idle"} />
+        <div>
+          <h2>{isShadow ? "Speak along with it" : "What did they say?"}</h2>
+          <p className="meta">
+            {isShadow
+              ? "Talk over the audio, matching its rhythm and melody. Don't wait for it to finish."
+              : "Natural speed, the way people really talk. Listen twice before you look."}
+          </p>
+        </div>
+      </div>
+
       {isShadow ? (
         <>
-          <div className="card">
-            <h2>Speak along with it, not after it</h2>
-            <p>
-              Play it and talk over the top, matching the rhythm and the rises and falls. Don&apos;t
-              wait for it to finish. Getting the melody right matters more than getting every sound
-              right.
+          <div className="wordcard">
+            <p className="example" lang={lang()}>
+              {line!.careful}
             </p>
+            {line!.gloss && <p className="meta">{line!.gloss}</p>}
           </div>
-
-          <div className="card">
-            <p style={{ color: "var(--text)", fontSize: 21, lineHeight: 1.4 }}>{line!.careful}</p>
-          </div>
-
-          <button className="primary" onClick={() => play(line!.careful)} disabled={playing}>
-            {playing ? "Playing…" : "Play — speak along"}
+          <button className="go listen" style={{ width: "100%" }} onClick={() => play(line!.careful)} disabled={playing}>
+            <Speaker /> {playing ? "Playing…" : "Play and speak along"}
           </button>
         </>
       ) : (
         <>
-          <div className="card">
-            <h2>What did they just say?</h2>
-            <p>Play it at natural speed. Listen twice before you reveal it.</p>
+          <div className="wordcard">
+            {revealed ? (
+              <>
+                <p className="example fast" lang={lang()}>
+                  {line!.fast}
+                </p>
+                <p className="meta">Written out: <span lang={lang()}>{line!.careful}</span></p>
+                {line!.gloss && <p className="meta">{line!.gloss}</p>}
+                {line!.whatChanged && <p className="meta small">What changed: {line!.whatChanged}</p>}
+              </>
+            ) : (
+              <p className="hidden-line" aria-label="Hidden until you reveal it">
+                Listen first
+              </p>
+            )}
           </div>
-
-          <button
-            className="primary"
-            onClick={() => play(line!.fast)}
-            disabled={playing}
-            style={{ marginBottom: 12 }}
-          >
-            {playing ? "Playing…" : "Play fast"}
-          </button>
-
-          {!revealed ? (
-            <button className="ghost" style={{ width: "100%" }} onClick={() => setRevealed(true)}>
-              Reveal
+          <div className="row">
+            <button className="go listen" style={{ flex: 1 }} onClick={() => play(line!.fast)} disabled={playing}>
+              <Speaker /> {playing ? "Playing…" : "Play"}
             </button>
-          ) : (
-            <>
-              <div className="card">
-                <h2>Said like this</h2>
-                <p style={{ color: "var(--warn)", fontSize: 19 }}>{line!.fast}</p>
-                <h2 style={{ marginTop: 14 }}>Written like this</h2>
-                <p style={{ color: "var(--learner)", fontSize: 19 }}>{line!.careful}</p>
-                {line!.gloss && <p style={{ marginTop: 10 }}>{line!.gloss}</p>}
-                {line!.whatChanged && (
-                  <p style={{ marginTop: 6, fontSize: 13 }}>What changed: {line!.whatChanged}</p>
-                )}
-              </div>
-              <button
-                className="ghost"
-                style={{ width: "100%", marginBottom: 12 }}
-                onClick={() => play(line!.careful)}
-                disabled={playing}
-              >
-                Play the careful version
+            {revealed ? (
+              <button className="ghost listen" style={{ flex: 1 }} onClick={() => play(line!.careful, 0.9)} disabled={playing}>
+                <Speaker /> Slowly
               </button>
-              <button className="quiet" style={{ width: "100%", marginBottom: 12 }} onClick={() => setRevealed(false)}>
-                Hide it and try again
+            ) : (
+              <button className="ghost" style={{ flex: 1 }} onClick={() => setRevealed(true)}>
+                Show me
               </button>
-            </>
-          )}
+            )}
+          </div>
         </>
       )}
 
-      <div className="row" style={{ marginTop: 14 }}>
-        <span className="meta">Speed {rate.toFixed(2)}×</span>
-        <div className="spacer" />
-        <button
-          className="ghost"
-          style={{ minHeight: 40, padding: "0 14px" }}
-          onClick={() => setRate((r) => Math.max(0.6, +(r - 0.15).toFixed(2)))}
-        >
-          Slower
+      <div className="speed" role="group" aria-label="Playback speed">
+        <button className="quiet" onClick={slower} aria-label="Slower">
+          −
         </button>
-        <button
-          className="ghost"
-          style={{ minHeight: 40, padding: "0 14px" }}
-          onClick={() => setRate((r) => Math.min(1.6, +(r + 0.15).toFixed(2)))}
-        >
-          Faster
+        <span>{rate.toFixed(2)}×</span>
+        <button className="quiet" onClick={faster} aria-label="Faster">
+          +
         </button>
       </div>
 
-      <button className="ghost" style={{ width: "100%", marginTop: 12 }} onClick={next}>
-        Next
+      <button className="primary" style={{ marginTop: 8 }} onClick={next}>
+        Next line
       </button>
       {index > 0 && <BackButton onClick={back} label="Previous line" />}
     </Shell>
@@ -239,25 +227,20 @@ export default function DrillPage({ params }: { params: Promise<{ mode: string }
 
 function Shell({
   mode,
-  meta,
+  progress = 0,
+  count,
   children,
 }: {
   mode: string;
-  meta?: string;
+  progress?: number;
+  count?: string;
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <div className="masthead">
-        <h1>
-          <Link href="/" style={{ color: "var(--text)" }}>
-            ← {mode === "shadow" ? "Shadow" : "Decode"}
-          </Link>
-        </h1>
-        {meta && <span className="level">{meta}</span>}
-      </div>
+    <Bar progress={progress} count={count}>
+      <h1 className="sr-only">{mode === "shadow" ? "Shadow" : "Decode"}</h1>
       <VoiceCheck />
       {children}
-    </>
+    </Bar>
   );
 }

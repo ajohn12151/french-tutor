@@ -8,6 +8,7 @@ import { getSpeech, waitForVoices } from "@/lib/speech";
 import { SILENCE, useVoiceLoop, type Turn } from "@/lib/useVoiceLoop";
 import Echo, { type Mood } from "@/app/Echo";
 import { VoiceCheck } from "@/app/Lesson";
+import { Close } from "@/app/icons";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
 const lang = () => activePack().bcp47;
@@ -20,10 +21,10 @@ const MAX_LEARNER_TURNS = 8;
 
 const PLACEMENT_SCENARIO = {
   title: "Placement",
-  goal: "Just talk. It gets harder until you run out of road — that's the point.",
+  goal: "Just talk. It gets harder each turn, and where it gets too hard is your level.",
   seedPrompt:
     "You are running a placement conversation. Start extremely simple: greet them and ask their " +
-    "name. Then escalate deliberately, one step per turn — present tense small talk, then past " +
+    "name. Then escalate deliberately, one step per turn: present tense small talk, then past " +
     "tense narration, then an opinion question, then a hypothetical. Escalate faster if they " +
     "answer fluently; drop back one step if they visibly struggle, then try once more. Never " +
     "explain that this is a test, never comment on their level, never correct them, and never " +
@@ -124,17 +125,16 @@ export default function PlacementPage() {
 
   return (
     <>
-      <div className="masthead">
-        <h1>
-          <Link href="/" style={{ color: "var(--text)" }}>
-            ← Placement
-          </Link>
-        </h1>
-        {stage === "talking" && (
-          <span className="level">
-            {spoken} / {MAX_LEARNER_TURNS}
-          </span>
-        )}
+      <div className="lessonbar">
+        <Link href="/" className="close" aria-label="Leave placement">
+          <Close />
+        </Link>
+        <div className="meter" role="progressbar" aria-label="Placement progress" aria-valuenow={spoken} aria-valuemax={MAX_LEARNER_TURNS}>
+          <i style={{ width: `${Math.max((spoken / MAX_LEARNER_TURNS) * 100, 3)}%`, "--fill": "var(--sun)" } as React.CSSProperties} />
+        </div>
+        <span className="count">
+          {spoken}/{MAX_LEARNER_TURNS}
+        </span>
       </div>
 
       {error && <div className="banner error">{error}</div>}
@@ -142,16 +142,21 @@ export default function PlacementPage() {
 
       {stage === "intro" && (
         <>
+          <div className="prompt">
+            <Echo mood="happy" />
+            <div>
+              <h2>Find your level</h2>
+              <p className="meta">About five minutes, all spoken.</p>
+            </div>
+          </div>
           <div className="card">
-            <h2>Five minutes, spoken</h2>
             <p>
-              A short conversation in {activePack().name} that gets harder as it goes. It&apos;s supposed to
-              become too hard — where it does is the measurement.
+              Echo starts with something easy and asks a little more each turn. It&apos;s meant to get too
+              hard eventually: the point where it does is your level.
             </p>
             <p style={{ marginTop: 10 }}>
-              Say whatever you can, in {activePack().name}. If you genuinely don&apos;t know something, say so in{" "}
-              {activePack().name} if you can, or just stay quiet and it&apos;ll make the question easier. Tap Echo
-              when you&apos;ve finished an answer.
+              Answer in {activePack().name} as best you can, then tap Echo. If you don&apos;t know, stay quiet
+              and the next question gets easier.
             </p>
           </div>
           <button className="primary" onClick={begin}>
@@ -210,7 +215,7 @@ export default function PlacementPage() {
             <p style={{ color: "var(--text)", fontSize: 15 }}>{result.summary}</p>
             {result.confidence === "low" && (
               <p style={{ marginTop: 10, color: "var(--warn)" }}>
-                Low confidence — you didn&apos;t say much, so this is a rough guess. It&apos;ll
+                Low confidence: you didn&apos;t say much, so this is a rough guess. It&apos;ll
                 correct itself as you have real conversations.
               </p>
             )}

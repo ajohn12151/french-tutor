@@ -94,7 +94,7 @@ export default function Progress() {
           <div style={{ width: `${pct}%`, height: "100%", background: "var(--accent)" }} />
         </div>
         <p>
-          This counts only time your voice was detected — not time the app was open. It&apos;s the
+          This counts only time your voice was detected, not time the app was open. It&apos;s the
           number that predicts whether you&apos;ll get there.
         </p>
         <p style={{ marginTop: 8, fontSize: 13 }}>
@@ -194,7 +194,7 @@ export default function Progress() {
         {cacheTotal > 0 && (
           <p style={{ marginTop: 8, fontSize: 13 }}>
             Prompt cache hit rate {(cacheHitRate * 100).toFixed(0)}%. Cached tokens bill at a tenth
-            of the normal rate — if this drops near zero, something is changing the tutor&apos;s
+            of the normal rate. If this drops near zero, something is changing the tutor&apos;s
             system prompt between turns.
           </p>
         )}

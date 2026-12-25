@@ -1408,3 +1408,94 @@ button.link {
 .checks div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .checks dt { color: var(--haze, #b9b2dd); }
 .checks dd { margin: 0; text-align: right; font-weight: 700; }
+
+/* ---- drills ---- */
+
+.wordcard .example.fast {
+  font-size: 24px;
+  color: var(--tangerine);
+  margin-top: 4px;
+}
+
+.wordcard .meta.small {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.hidden-line {
+  margin: 8px 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--haze);
+  letter-spacing: 0.04em;
+  filter: blur(0.5px);
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 6px;
+  font-weight: 800;
+  color: var(--haze);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed button {
+  min-width: 48px;
+  min-height: 44px;
+  font-size: 22px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- form fields ---- */
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input:not([type]),
+select:not(.language),
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--grape-3);
+  color: var(--cream);
+  font: 600 16px var(--ui);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select:not(.language) {
+  background-image: linear-gradient(45deg, transparent 50%, var(--haze) 50%),
+    linear-gradient(135deg, var(--haze) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.banner:not(.error):not(.warn):not(.ok):not(.info) {
+  background: var(--grape-2);
+  border-color: var(--line);
+  color: var(--cream);
+}

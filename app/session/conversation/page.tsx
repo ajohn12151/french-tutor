@@ -8,12 +8,13 @@ import { getSpeech, waitForVoices } from "@/lib/speech";
 import { useVoiceLoop, type ScenarioFraming } from "@/lib/useVoiceLoop";
 import Echo, { type Mood } from "@/app/Echo";
 import { Close } from "@/app/icons";
+import { VoiceCheck } from "@/app/Lesson";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
 const lang = () => activePack().bcp47;
 
 export default function ConversationPage() {
-  const loop = useVoiceLoop({ lang: lang(), silenceTimeoutMs: 2000 });
+  const loop = useVoiceLoop({ lang: lang(), silenceTimeoutMs: 2500 });
   const [scenario, setScenario] = useState<ScenarioFraming | null>(null);
   const [sessionId, setSessionId] = useState<number | null>(null);
   const [booting, setBooting] = useState(true);
@@ -126,6 +127,7 @@ export default function ConversationPage() {
       </div>
 
       {error && <div className="banner error">{error}</div>}
+      <VoiceCheck />
 
       {scenario && (
         <div className="goal" style={{ marginBottom: 14 }}>
@@ -147,9 +149,9 @@ export default function ConversationPage() {
         <div className="mic-dock">
           <button
             className="mic"
-            onClick={phase === "listening" || phase === "tutor" ? loop.stop : loop.resume}
+            onClick={phase === "listening" ? loop.finishTurn : phase === "tutor" ? loop.stop : loop.resume}
             disabled={phase === "boot" || phase === "thinking"}
-            aria-label={phase === "listening" || phase === "tutor" ? "Pause" : "Resume conversation"}
+            aria-label={phase === "listening" ? "I'm done talking" : phase === "tutor" ? "Pause" : "Resume conversation"}
           >
             <Echo mood={mood} />
           </button>
@@ -178,7 +180,7 @@ function statusText(phase: string): string {
     case "tutor":
       return "Echo is talking. Listen…";
     case "listening":
-      return "Your turn. Just talk.";
+      return "Your turn. Talk, then tap Echo when you're done.";
     case "thinking":
       return "Thinking…";
     case "paused":

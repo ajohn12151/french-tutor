@@ -5,7 +5,7 @@ import { useState } from "react";
 import { db } from "@/lib/db";
 import { getPack } from "@/lib/languages";
 import { talkGate } from "@/lib/gate";
-import { getProfile, unlockDemo } from "@/lib/store";
+import { getProfile } from "@/lib/store";
 import { getApiKey } from "@/lib/anthropic";
 import { minimalPairs } from "@/lib/pairs";
 import { xpSummary } from "@/lib/xp";
@@ -101,10 +101,10 @@ export default function Home() {
     {
       href: "/session/conversation",
       name: "Talk",
-      sub: gate.unlocked ? "Real conversations" : "Unlocks after core words",
+      sub: hasKey ? "Real conversations" : "Needs your API key",
       icon: <Chat />,
       color: "tangerine",
-      locked: !gate.unlocked,
+      locked: !hasKey,
       done: conversations > 0,
     },
     {
@@ -180,34 +180,23 @@ export default function Home() {
         </div>
       </section>
 
-      {gate.unlocked ? (
-        <Link href="/session/conversation" style={{ display: "block" }}>
-          <button className="primary">Start talking</button>
-        </Link>
-      ) : !hasKey ? (
+      {!hasKey ? (
         <Link href="/session/core" style={{ display: "block" }}>
           <button className="primary">Learn today&apos;s words</button>
         </Link>
       ) : !profile.placed_at ? (
-        <Link href="/session/placement" style={{ display: "block" }}>
-          <button className="primary">Find my level</button>
-        </Link>
+        <>
+          <Link href="/session/placement" style={{ display: "block" }}>
+            <button className="primary">Find my level</button>
+          </Link>
+          <Link href="/session/conversation" style={{ display: "block", marginTop: 6 }}>
+            <button className="quiet">Or start talking now</button>
+          </Link>
+        </>
       ) : (
-        <Link href="/session/pairs" style={{ display: "block" }}>
-          <button className="primary">Warm up with sound pairs</button>
+        <Link href="/session/conversation" style={{ display: "block" }}>
+          <button className="primary">Start talking</button>
         </Link>
-      )}
-      {!gate.unlocked && (
-        <button
-          className="quiet"
-          style={{ marginTop: 6 }}
-          onClick={() => {
-            unlockDemo();
-            refresh();
-          }}
-        >
-          Skip ahead: unlock Talk for a demo
-        </button>
       )}
 
       <div className="goalbar">

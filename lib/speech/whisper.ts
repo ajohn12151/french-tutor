@@ -12,9 +12,10 @@ import type { ListenOptions, Transcript } from "./types";
 const LANGS: Record<string, string> = { fr: "french", es: "spanish", zh: "chinese", hi: "hindi" };
 
 const NO_SPEECH_MS = 6000; // give up if nothing is said at all
-const MAX_TURN_MS = 15000; // hard cap on one recording
+const MAX_TURN_MS = 45000; // hard cap on one recording (a placement answer can run long)
 const PRE_ROLL_MS = 300; // keep audio from just before the VAD fired, so first syllables aren't clipped
-const MIN_THRESHOLD = 0.012; // RMS floor for "speech" on a quiet line
+const MIN_THRESHOLD = 0.006; // RMS floor for "speech" on a quiet line (iPhone's voice processing is quiet)
+const KEEP_RATIO = 0.6; // once talking, quieter syllables still count as speech: 60% of the start threshold
 // ponytail: plain RMS-over-noise-floor VAD; swap for Silero VAD if noisy rooms trip it.
 
 // ---- worker / model ---------------------------------------------------------
@@ -165,7 +166,12 @@ export function unlockWhisperAudio(): void {
   void audioCtx().resume().catch(() => {});
 }
 
-let active: { cancel: () => void } | null = null;
+let active: { cancel: () => void; finish: () => void } | null = null;
+
+/** End the current recording now and transcribe what was said. */
+export function finishWhisper(): void {
+  active?.finish();
+}
 
 /** Abort an in-progress listen; it resolves with empty text. */
 export function cancelWhisper(): void {
@@ -176,7 +182,7 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
   active?.cancel();
   const language = LANGS[opts.lang.split("-")[0].toLowerCase()];
   if (!language) throw new Error(`Whisper has no language mapping for ${opts.lang}`);
-  const silenceMs = opts.silenceTimeoutMs ?? 1800;
+  const silenceMs = opts.silenceTimeoutMs ?? 2500;
 
   // Start the model loading in parallel with recording; awaited before transcribing.
   const modelReady = preloadWhisper();
@@ -192,6 +198,7 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
       cancelled = true;
       stopRecording();
     },
+    finish: () => stopRecording(),
   };
   active = me;
 
@@ -296,7 +303,7 @@ export async function listenWhisper(opts: ListenOptions): Promise<Transcript> {
       }
 
       chunks.push(buf);
-      if (voiced) lastVoiceAt = now;
+      if (rms > threshold * KEEP_RATIO) lastVoiceAt = now;
       else if (now - lastVoiceAt > silenceMs) finish();
     };
     src.connect(proc);

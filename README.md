@@ -25,15 +25,20 @@ Everything runs in the browser. There is no backend:
 - **Optional sync**: sign in by email link and that progress database is also saved to your own
   Supabase project, so it follows you between phone and laptop. See
   [Sync across devices](#sync-across-devices-optional). Without it, nothing leaves the browser.
-- **Model**: by default Haiku 5.5 for conversation, placement and drills, and Sonnet 5.5 only for
-  the post-session feedback (the part that has to catch subtle grammar errors). Single-model
-  choices are in Settings.
+- **Model**: by default Haiku 5.5 for conversation turns and drills, and Sonnet 5.5 only where one
+  call decides a lot: scoring your placement and the post-session feedback. Single-model choices are
+  in Settings.
 - **Audio**: every built-in word, example sentence, sound pair and drill line is a pre-recorded mp3
   in `public/audio/` (made offline with [Piper](https://github.com/rhasspy/piper)), so playback
   doesn't depend on the phone having a voice for the language.
-- **Mic**: [Whisper](https://huggingface.co/onnx-community/whisper-base) runs in the browser
-  (transformers.js, Web Worker). One-time ~77 MB download, then free and offline; Settings can
-  switch to the browser's own recognizer.
+- **Echo's voice**: anything not recorded in advance (Talk replies, placement, Decode and Shadow
+  lines) is spoken by the same Piper voice, run in the browser (`lib/speech/piper.worker.ts`, ONNX
+  Runtime). One-time download from Hugging Face (63 MB for French, 114 MB for Spanish), kept in the
+  browser's cache. Long replies start playing after the first sentence.
+- **Mic**: on iPhone, Apple's own recognizer (Siri dictation), which is accurate and free. Elsewhere
+  [Whisper](https://huggingface.co/onnx-community/whisper-base) runs in the browser (transformers.js,
+  Web Worker; one-time ~77 MB download). Settings can switch either way. Tap Echo to end your turn,
+  or pause for a few seconds.
 
 So it deploys as a static site (Vercel free tier) and costs the host nothing.
 
@@ -60,8 +65,7 @@ Paste the key on the first-run screen. Open it in **Chrome, Edge, or Safari 14.5
 speech recognition disabled by default and won't work.
 
 First run: take the placement. Five spoken minutes, and it stops the tutor guessing at your level.
-Just looking? **Unlock Talk for a demo** on the home screen skips the comprehension gate, and
-**Sound pairs** works with no key at all.
+Or skip it and start talking: Talk is open from day one. **Sound pairs** works with no key at all.
 
 ---
 
@@ -96,17 +100,17 @@ Once it loads over HTTPS, use your browser's **Add to Home Screen** to get an ap
 
 **Placement** — a spoken conversation that escalates one step at a time until you run out of road.
 It's *supposed* to get too hard; where it does is the measurement. Sets your CEFR level and per-skill
-scores, and if it shows real comprehension (not starting from zero), it credits you straight past the
-Immersion gate below. Re-take it whenever you think it's stale.
+scores. Staying quiet is fine: the tutor makes the question easier and moves on. Re-take it whenever
+you think it's stale.
 
 **Immersion** — comprehension before production. Watch or listen to native-level content *outside*
 the app, then log the minutes and how much you understood. Build the frequency-core deck (the first
-~1,000 words, highest frequency first) and drill it in Review. Talk stays locked until the core deck
-is mostly mastered and enough immersion is logged — the app never asks you to speak above what you
-can actually understand yet, because doing so is how mistakes get rehearsed into habits.
+~1,000 words, highest frequency first) and drill it in Review. Both are shown as progress; neither
+locks Talk.
 
-**Talk** — the core, once unlocked. A task-based scenario at roughly your level, with a goal you have
-to actually accomplish. Mic stays open: you speak, it replies, no button-tapping. Works while walking.
+**Talk** — the core. A task-based scenario at roughly your level, with a goal you have to actually
+accomplish. You speak, it replies; tap Echo when you've finished a turn. With beginners the tutor
+offers two choices to pick from and model answers to repeat, instead of open questions.
 The tutor corrects almost nothing in the moment — it recasts naturally and saves the real corrections
 for the review pass, because interrupting flow to fix agreement teaches you to be afraid of speaking.
 
@@ -135,8 +139,8 @@ teach; the correction-and-retention loop is what makes practice compound.
 
 | Decision | Reason |
 |---|---|
-| Talk is **gated on comprehension**, not open from day one | You never speak above what you understand — speaking before the model exists fossilizes mistakes into habits. The gate is the frequency-core deck plus logged immersion hours, or a placement that already shows real comprehension. |
-| Once unlocked, every Talk session forces you to **speak** | Comprehension alone still leaves a production gap; the skill of producing under time pressure has to be trained directly, not just recognized. |
+| Talk is **open from day one**, and scales down to beginners | Comprehension still matters, so core words and immersion are tracked, but a tutor that offers choices and model answers lets a beginner speak without rehearsing mistakes. |
+| Every Talk session forces you to **speak** | Comprehension alone still leaves a production gap; the skill of producing under time pressure has to be trained directly, not just recognized. |
 | Corrections are **saved for after**, not made mid-conversation | Interrupting flow to fix agreement teaches you to fear speaking. The tutor recasts naturally in the moment and the real correction happens in the review pass. |
 | Reviews are **spoken**, never multiple choice | Recognition is not recall. Choosing the right option from four is a different skill from producing it under time pressure. |
 | **FSRS-6** for scheduling | Roughly 20–30% fewer reviews than SM-2 at the same 90% retention target. |
@@ -186,8 +190,8 @@ lib/
     placement.ts               placement scoring
     review.ts                  due queue + grading
     drill.ts                   shadow + fast-speech material
-    session.ts                 session lifecycle + scenario choice + Talk gate check
-    immersion.ts               log/read immersion minutes + gate status
+    session.ts                 session lifecycle + scenario choice
+    immersion.ts               log/read immersion minutes + progress
     core-vocab.ts              build/top up the frequency-core deck
   anthropic.ts                 BYO-key browser client, model choice, cached prompt prefix, effort presets
   db.ts                        schema + sql.js connection, persisted to IndexedDB
@@ -195,7 +199,7 @@ lib/
   store.ts                     typed row access
   srs.ts                       ts-fsrs wrapper + spoken-answer grading + core-deck mastery
   core-vocab.ts                  frequency-core flashcards (gloss + example), generated via Claude
-  gate.ts                        whether Talk is unlocked yet
+  gate.ts                        core-deck and immersion progress (Talk is always open)
   frequency.ts                 bundled frequency list + coverage
   useVoiceLoop.ts              shared turn-taking loop
   speech/                      SpeechProvider seam + browser implementation
@@ -208,7 +212,8 @@ scripts/                       setup and test scripts
 ### The two seams
 
 **Speech.** Everything audio goes through `SpeechProvider` (`lib/speech/types.ts`). The browser
-implementation is free and works today; its French voice is noticeably synthetic. Swapping in
+implementation is free and works today: recorded clips, plus the same Piper voice generated on the
+device for everything else. Swapping in
 ElevenLabs is a new file implementing that interface plus one line in `lib/speech/index.ts` — no app
 logic changes. Worth doing once you're using this daily, because the app's voice *is* your listening
 input.
@@ -254,8 +259,8 @@ week without use; opening the dashboard wakes them.
 ## Known limits
 
 - **Whisper is slower than the phone's recognizer.** A few seconds per answer on a phone, after a
-  one-time 77 MB download. The phone recognizer (Settings) is faster but needs a network and is
-  less accurate for learners.
+  one-time 77 MB download. iPhone uses Apple's recognizer by default for that reason.
+- **Echo's voice downloads once.** 63 MB (French) or 114 MB (Spanish) the first time; use Wi-Fi.
 - **No real pronunciation scoring.** The browser returns text, not phoneme scores. The app infers
   pronunciation problems from what the recognizer *heard* — if you say *tu* and it transcribes
   *tout*, that's a genuine /y/–/u/ signal. It's a decent proxy, not measurement. Phoneme-level

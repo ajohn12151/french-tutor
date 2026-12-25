@@ -48,7 +48,9 @@ export function getModelChoice(): ModelChoice {
 export function getModel(task: Task): ModelId {
   const c = getModelChoice();
   if (c !== "mix") return c;
-  return task === "analysis" ? "claude-sonnet-5-5" : "claude-haiku-5-5";
+  // Sonnet only where one call decides a lot (placing you, finding your mistakes);
+  // Haiku for every conversation turn and drill, which is where the volume is.
+  return task === "analysis" || task === "placement" ? "claude-sonnet-5-5" : "claude-haiku-5-5";
 }
 
 export function saveSettings(opts: { apiKey?: string | null; model?: ModelChoice }): void {
@@ -128,6 +130,23 @@ export interface LearnerContext {
  * the cache breakpoint. Opus 5's minimum cacheable prefix is 512 tokens, which
  * the persona plus rules plus trouble spots clears comfortably.
  */
+/** How much support the tutor gives, by level: beginners need scaffolding, not open questions. */
+function levelCoaching(cefr: string, lang: string): string {
+  if (cefr === "A0" || cefr === "A1" || !cefr) {
+    return [
+      "They are a beginner. Help them say things, not just answer:",
+      "- Use the most common words and the present tense. Six to ten words per sentence.",
+      "- Prefer questions they can answer by picking: two choices, or yes or no with one detail.",
+      `- When they answer in English or a mix, say the ${lang} version naturally and invite them to say it.`,
+      "- Reuse words they've just heard so each new word comes back two or three times.",
+    ].join("\n");
+  }
+  if (cefr === "A2") {
+    return "They can handle simple exchanges. Keep sentences short, bring in the past tense, and ask one open question per turn.";
+  }
+  return "They are past the basics. Talk at a natural pace with everyday idioms, and ask for opinions, stories and reasons.";
+}
+
 export function buildSystemPrefix(pack: LanguagePack, learner: LearnerContext): string {
   const troubleSpots = pack.troubleSpots
     .map((t) => `- ${t.label}: ${t.description}`)
@@ -147,6 +166,11 @@ export function buildSystemPrefix(pack: LanguagePack, learner: LearnerContext): 
     troubleSpots,
     "",
     `The learner is at CEFR level ${learner.cefr}.`,
+    levelCoaching(learner.cefr, pack.name),
+    "",
+    'A learner turn that reads "(silence)" means they said nothing: they are stuck or didn\'t understand.',
+    "Don't repeat yourself. Say it more simply, or give two choices to pick from, or say a short answer",
+    "they can copy and ask them to say it.",
     skills ? `Current skill estimates: ${skills}.` : "",
     learner.goals ? `Their stated goal: ${learner.goals}` : "",
     learner.weakSpots?.length

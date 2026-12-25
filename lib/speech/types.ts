@@ -40,6 +40,10 @@ export interface SpeechProvider {
   listen(opts: ListenOptions): Promise<Transcript>;
   /** Resolves when playback finishes, so turn-taking can be sequenced. */
   speak(text: string, opts: SpeakOptions): Promise<void>;
+  /** End the learner's turn now, keeping what they said. */
+  finish?(): void;
+  /** Start generating a line early so speak() can play it without a wait. */
+  prepare?(text: string, opts: SpeakOptions): void;
   /** Abort whatever is in flight — used when the user interrupts. */
   cancel(): void;
 }

@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     weakSpots: recentWeakSpots(profile.lang),
   });
 
-  const messages = buildMessages(body);
+  const messages = buildMessages(body, pack);
 
   let stream: ReturnType<ReturnType<typeof anthropic>["messages"]["stream"]>;
   try {
@@ -138,7 +138,7 @@ export async function POST(req: Request) {
   });
 }
 
-function buildMessages(body: ChatBody) {
+function buildMessages(body: ChatBody, pack: { name: string }) {
   const turns = body.history.map((t) => ({
     role: t.role === "learner" ? ("user" as const) : ("assistant" as const),
     content: t.text,
@@ -155,7 +155,7 @@ function buildMessages(body: ChatBody) {
     return [
       {
         role: "user" as const,
-        content: `${framing}\n\nOuvre la conversation en une ou deux phrases courtes.`,
+        content: `${framing}\n\nOpen the conversation in ${pack.name}, in one or two short sentences.`,
       },
     ];
   }

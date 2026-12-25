@@ -22,7 +22,7 @@ export const GATE_CONFIG = {
 
 export interface GateStatus {
   unlocked: boolean;
-  reason: "placement_credit" | "demo" | "threshold_met" | "locked";
+  reason: "placement_credit" | "demo" | "threshold_met" | "open";
   coreMastered: number;
   coreTotal: number;
   immersionMinutes: number;
@@ -54,11 +54,13 @@ export function talkGate(lang: string): GateStatus {
 
   const coreOk = total > 0 && mastered / total >= GATE_CONFIG.coreFractionRequired;
   const immersionOk = immersionMinutes >= GATE_CONFIG.minImmersionMinutes;
-  const unlocked = coreOk && immersionOk;
 
+  // Talk is open from day one: the tutor scales down to beginners (see
+  // levelCoaching in lib/anthropic.ts), and talking early is what people come
+  // for. The numbers above are still shown as progress, not as a lock.
   return {
-    unlocked,
-    reason: unlocked ? "threshold_met" : "locked",
+    unlocked: true,
+    reason: coreOk && immersionOk ? "threshold_met" : "open",
     coreMastered: mastered,
     coreTotal: total,
     immersionMinutes,

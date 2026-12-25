@@ -8,9 +8,29 @@ import {
   type Transcript,
 } from "./types";
 import { recordedUrls } from "./audio";
-import { cancelWhisper, listenWhisper, setAudioSession, unlockWhisperAudio } from "./whisper";
+import { cancelWhisper, finishWhisper, listenWhisper, setAudioSession, unlockWhisperAudio } from "./whisper";
+import { hasPiperVoice, preloadVoice, synthesize, voiceState } from "./piper";
 
 let speechUnlocked = false;
+let playerUnlocked = false;
+/**
+ * One audio element for every line the app plays, clips and generated speech
+ * alike. iPhone Safari lets an element play by itself (a reply arriving, Talk's
+ * next turn) only once a tap has started that same element, so unlockAudio()
+ * plays a moment of silence on it. Media elements also ignore the silent switch.
+ */
+let sharedPlayer: HTMLAudioElement | null = null;
+function player(): HTMLAudioElement {
+  if (!sharedPlayer) {
+    sharedPlayer = new Audio();
+    sharedPlayer.preload = "auto";
+    (sharedPlayer as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
+  }
+  return sharedPlayer;
+}
+// 0.05 s of silence, 8 kHz 8-bit mono WAV.
+const SILENCE =
+  "data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
 /**
  * Call from inside a tap. iPhone Safari only allows audio that a tap started:
  * this resumes the mic's AudioContext, primes the clip player and speech
@@ -22,6 +42,16 @@ export function unlockAudio(): void {
   if (typeof window === "undefined") return;
   setAudioSession("playback");
   unlockWhisperAudio();
+  if (!playerUnlocked) {
+    const el = player();
+    if (el.paused) {
+      el.src = SILENCE;
+      el.play().then(
+        () => (playerUnlocked = true),
+        () => {},
+      );
+    }
+  }
   if (!speechUnlocked && "speechSynthesis" in window) {
     speechUnlocked = true;
     const u = new SpeechSynthesisUtterance(" ");
@@ -29,6 +59,21 @@ export function unlockAudio(): void {
     window.speechSynthesis.speak(u);
   }
 }
+
+/** Splits a reply into sentences, keeping very short ones ("Oui !") with the next. */
+export function splitSentences(text: string): string[] {
+  const raw = text.match(/[^.!?…]+(?:[.!?…]+["»”)]*|$)\s*/g) ?? [text];
+  const out: string[] = [];
+  for (const piece of raw.map((p) => p.trim()).filter(Boolean)) {
+    const prev = out[out.length - 1];
+    if (prev !== undefined && prev.length < 12) out[out.length - 1] = `${prev} ${piece}`;
+    else out.push(piece);
+  }
+  return out.length ? out : [text];
+}
+
+/** Longest a single turn may keep the mic open. */
+const MAX_LISTEN_MS = 45_000;
 
 /** Which recognizer the mic uses: Whisper in the browser (accurate) or the phone's own. */
 export const MIC_ENGINE_KEY = "tutor.micEngine";
@@ -39,8 +84,13 @@ export function micEngine(): MicEngine {
   if (typeof window === "undefined") return "whisper";
   const saved = localStorage.getItem(MIC_ENGINE_KEY);
   const hasPhone = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const canWhisper = typeof navigator.mediaDevices?.getUserMedia === "function";
+  if (saved === "whisper" && canWhisper) return "whisper";
   if (hasPhone && (saved === "phone" || localStorage.getItem(WHISPER_FAILED_KEY))) return "phone";
-  return typeof navigator.mediaDevices?.getUserMedia === "function" ? "whisper" : "phone";
+  // iPhone: Apple's recognizer (Siri dictation) is far more accurate in French and
+  // Spanish than the small Whisper model an iPhone has the memory for.
+  if (hasPhone && /iPhone|iPad|iPod/.test(navigator.userAgent)) return "phone";
+  return canWhisper ? "whisper" : "phone";
 }
 
 /**
@@ -55,11 +105,10 @@ export class BrowserSpeechProvider implements SpeechProvider {
   readonly name = "browser";
 
   private recognition: SpeechRecognition | null = null;
+  private finishRecognition: (() => void) | null = null;
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private voiceCache = new Map<string, SpeechSynthesisVoice>();
   private keepAlive: ReturnType<typeof setInterval> | null = null;
-  /** One element, reused: iOS lets an element play again once a tap has started it. */
-  private player: HTMLAudioElement | null = null;
   private stopClips: (() => void) | null = null;
 
   get canListen(): boolean {
@@ -102,24 +151,28 @@ export class BrowserSpeechProvider implements SpeechProvider {
       rec.continuous = true;
       rec.maxAlternatives = 1;
 
-      let finalText = "";
+      let finalText = ""; // this recognition session
+      let earlier = ""; // sessions the browser ended on its own (see onend)
+      const joined = () => [earlier, finalText].filter(Boolean).join(" ").trim();
       let bestConfidence = 0;
+      let finishing = false; // we asked it to stop: onend really means done
       let speechStartedAt = 0;
       let settled = false;
       let silenceTimer: ReturnType<typeof setTimeout> | null = null;
 
-      const silenceMs = opts.silenceTimeoutMs ?? 1800;
+      const silenceMs = opts.silenceTimeoutMs ?? 2500;
 
-      const armSilenceTimer = () => {
+      const armSilenceTimer = (ms = silenceMs) => {
         if (silenceTimer) clearTimeout(silenceTimer);
         silenceTimer = setTimeout(() => {
           // Turn is over. stop() lets pending results flush; abort() would drop them.
+          finishing = true;
           try {
             rec.stop();
           } catch {
             /* already stopping */
           }
-        }, silenceMs);
+        }, ms);
       };
 
       const cleanup = () => {
@@ -129,6 +182,7 @@ export class BrowserSpeechProvider implements SpeechProvider {
         rec.onend = null;
         rec.onspeechstart = null;
         if (this.recognition === rec) this.recognition = null;
+        this.finishRecognition = null;
       };
 
       const settle = (value: Transcript) => {
@@ -151,19 +205,20 @@ export class BrowserSpeechProvider implements SpeechProvider {
       };
 
       rec.onresult = (ev) => {
-        let interim = "";
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        // Rebuilt from the whole list every time: Safari re-sends earlier results
+        // and flips them between interim and final, so appending only the new
+        // ones (resultIndex onward) dropped or doubled words there.
+        let all = "";
+        for (let i = 0; i < ev.results.length; i++) {
           const result = ev.results[i];
-          const alt = result[0];
-          if (result.isFinal) {
-            finalText += alt.transcript;
-            bestConfidence = Math.max(bestConfidence, alt.confidence || 0);
-          } else {
-            interim += alt.transcript;
-          }
+          const piece = result[0].transcript.trim();
+          if (piece) all = all ? `${all} ${piece}` : piece;
+          if (result.isFinal) bestConfidence = Math.max(bestConfidence, result[0].confidence || 0);
         }
+        // A restarted session (see onend) starts a fresh list: keep what came before.
+        finalText = all;
         if (!speechStartedAt) speechStartedAt = performance.now();
-        opts.onPartial?.((finalText + interim).trim());
+        opts.onPartial?.(joined());
         armSilenceTimer();
       };
 
@@ -171,7 +226,8 @@ export class BrowserSpeechProvider implements SpeechProvider {
         // "no-speech" and "aborted" are ordinary control flow, not failures:
         // the user simply didn't say anything, or we stopped them on purpose.
         if (ev.error === "no-speech" || ev.error === "aborted") {
-          settle({ text: finalText.trim(), confidence: bestConfidence, durationMs: 0 });
+          if (ev.error === "no-speech" && !finishing && !joined()) return; // onend restarts it
+          settle({ text: joined(), confidence: bestConfidence, durationMs: 0 });
           return;
         }
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
@@ -191,28 +247,83 @@ export class BrowserSpeechProvider implements SpeechProvider {
       };
 
       rec.onend = () => {
+        // iPhone ends recognition by itself after a short pause, often mid-thought.
+        // Unless our own silence timer (or "I'm done") stopped it, carry on listening.
+        if (!finishing && !settled && performance.now() - openedAt < MAX_LISTEN_MS) {
+          earlier = joined();
+          finalText = "";
+          try {
+            rec.start();
+            return;
+          } catch {
+            /* can't restart: finish with what we have */
+          }
+        }
         const durationMs = speechStartedAt ? Math.round(performance.now() - speechStartedAt) : 0;
-        settle({ text: finalText.trim(), confidence: bestConfidence, durationMs });
+        settle({ text: joined(), confidence: bestConfidence, durationMs });
+      };
+      this.finishRecognition = () => {
+        finishing = true;
+        try {
+          rec.stop();
+        } catch {
+          /* already stopping */
+        }
       };
 
+      const openedAt = performance.now();
       try {
         rec.start();
-        armSilenceTimer();
+        armSilenceTimer(Math.max(silenceMs, 6000)); // time to start talking, not a pause mid-sentence
       } catch (err) {
         fail(err instanceof Error ? err : new Error(String(err)));
       }
     });
   }
 
-  speak(text: string, opts: SpeakOptions): Promise<void> {
-    if (!text.trim()) return Promise.resolve();
+  async speak(text: string, opts: SpeakOptions): Promise<void> {
+    if (!text.trim()) return;
     setAudioSession("playback");
     // Anything bundled plays from a pre-recorded file: works even when the
     // phone has no voice for the language.
     const urls = recordedUrls(opts.lang, text);
     if (urls) return this.playClips(urls, opts);
-    if (!this.canSpeak) throw new SpeechUnsupportedError("Speech synthesis");
+    // Everything else is spoken by the same voice, generated in the browser.
+    // While it downloads the first time, a system voice fills in if the phone
+    // has one; if not (most iPhones for French), wait for the download.
+    if (hasPiperVoice(opts.lang)) {
+      const state = voiceState(opts.lang);
+      if (state.status !== "failed" && (state.status === "ready" || !this.hasRealVoiceFor(opts.lang))) {
+        preloadVoice(opts.lang);
+        const token = (this.speakToken = {});
+        try {
+          // Sentence by sentence: the first one plays while the rest are still being generated.
+          const parts = splitSentences(text);
+          const urls = parts.map((t) => synthesize(opts.lang, t, opts.rate ?? 1));
+          urls.forEach((u) => u.catch(() => {}));
+          for (let i = 0; i < urls.length; i++) {
+            const url = await urls[i];
+            if (this.speakToken !== token) return; // cancelled while generating
+            await this.playClips([url], { ...opts, rate: 1, onStart: i === 0 ? opts.onStart : undefined });
+            if (this.speakToken !== token) return;
+          }
+          return;
+        } catch {
+          if (this.speakToken !== token) return;
+          /* fall through to the system voice */
+        }
+      } else if (state.status !== "failed") {
+        preloadVoice(opts.lang);
+      }
+    }
+    return this.speakSystem(text, opts);
+  }
 
+  /** Set per generated line; cancel() clears it so a line still being generated never plays. */
+  private speakToken: object | null = null;
+
+  private speakSystem(text: string, opts: SpeakOptions): Promise<void> {
+    if (!this.canSpeak) throw new SpeechUnsupportedError("Speech synthesis");
     const synth = window.speechSynthesis;
     return new Promise<void>((resolve) => {
       // Cancel anything mid-flight, or Chrome queues rather than replaces. Only
@@ -267,8 +378,20 @@ export class BrowserSpeechProvider implements SpeechProvider {
     });
   }
 
-  /** Whether this device has any voice for the language (true while voices are still loading). */
+  /** Whether the app can speak this language: its own voice, or one on the device. */
   hasVoiceFor(lang: string): boolean {
+    return hasPiperVoice(lang) || this.hasSystemVoiceFor(lang);
+  }
+
+  /** A system voice that is actually listed (not just "voices haven't loaded yet"). */
+  private hasRealVoiceFor(lang: string): boolean {
+    if (!this.canSpeak) return false;
+    const base = lang.split("-")[0];
+    return window.speechSynthesis.getVoices().some((v) => v.lang.replace("_", "-").startsWith(base));
+  }
+
+  /** Whether this device has any voice for the language (true while voices are still loading). */
+  private hasSystemVoiceFor(lang: string): boolean {
     if (!this.canSpeak) return false;
     const voices = window.speechSynthesis.getVoices();
     const base = lang.split("-")[0];
@@ -278,24 +401,24 @@ export class BrowserSpeechProvider implements SpeechProvider {
   private playClips(urls: string[], opts: SpeakOptions): Promise<void> {
     this.stopClips?.();
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    const player = (this.player ??= new Audio());
+    const el = player();
     return new Promise<void>((resolve) => {
       let i = 0;
       let started = false;
       const finish = () => {
-        player.onended = player.onerror = null;
+        el.onended = el.onerror = null;
         this.stopClips = null;
         resolve();
       };
       this.stopClips = () => {
-        player.pause();
+        el.pause();
         finish();
       };
       const next = () => {
         if (i >= urls.length) return finish();
-        player.src = urls[i++];
-        player.playbackRate = opts.rate ?? 1;
-        player.play().then(
+        el.src = urls[i++];
+        el.playbackRate = opts.rate ?? 1;
+        el.play().then(
           () => {
             if (!started) {
               started = true;
@@ -305,13 +428,27 @@ export class BrowserSpeechProvider implements SpeechProvider {
           finish, // blocked or failed: never wedge the caller
         );
       };
-      player.onended = next;
-      player.onerror = finish;
+      el.onended = next;
+      el.onerror = finish;
       next();
     });
   }
 
+  /** End the learner's turn now and keep what they said (the "I'm done" button). */
+  finish(): void {
+    finishWhisper();
+    this.finishRecognition?.();
+  }
+
+  /** Start generating a line now so it's ready when speak() reaches it. */
+  prepare(text: string, opts: SpeakOptions): void {
+    if (!text.trim() || recordedUrls(opts.lang, text) || !hasPiperVoice(opts.lang)) return;
+    if (voiceState(opts.lang).status !== "ready" && this.hasRealVoiceFor(opts.lang)) return;
+    for (const part of splitSentences(text)) synthesize(opts.lang, part, opts.rate ?? 1).catch(() => {});
+  }
+
   cancel(): void {
+    this.speakToken = null;
     this.stopClips?.();
     cancelWhisper();
     this.stopKeepAlive();

@@ -1,6 +1,5 @@
 import { createSession, endSession, getProfile } from "@/lib/store";
 import { getPack } from "@/lib/languages";
-import { talkGate } from "@/lib/gate";
 import { db } from "@/lib/db";
 import type { Scenario } from "@/lib/languages/types";
 
@@ -10,16 +9,6 @@ export async function POST(req: Request) {
   const { mode = "conversation" } = (await req.json().catch(() => ({}))) as { mode?: string };
   const profile = getProfile();
   const pack = getPack(profile.lang);
-
-  if (mode === "conversation") {
-    const gate = talkGate(profile.lang);
-    if (!gate.unlocked) {
-      return Response.json(
-        { error: "Talk is still locked. Build the frequency-core deck and log immersion hours first.", gate },
-        { status: 403 },
-      );
-    }
-  }
 
   const scenario = mode === "conversation" ? pickScenario(pack.scenarios, profile.cefr_level) : null;
   const sessionId = createSession({ lang: profile.lang, mode, scenarioId: null });

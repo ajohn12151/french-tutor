@@ -76,31 +76,22 @@ export default function ImmersionPage() {
       </div>
 
       <p>
-        Watch native-level shows or podcasts outside the app, then log it here. This — not time spent
-        in this app — is what the gate below actually tracks: comprehension, not activity.
+        Watch shows or podcasts in the language outside the app, then log it here. Hours of listening you
+        mostly understand are what make conversation easier.
       </p>
 
       {gate && (
-        <div className={gate.unlocked ? "banner" : "banner warn"}>
-          {gate.unlocked ? (
-            <>
-              Talk is unlocked ({gate.reason === "placement_credit" ? "credited from your placement" : "comprehension threshold met"}).{" "}
-              <Link href="/session/conversation">Start talking →</Link>
-            </>
-          ) : (
-            <>
-              Talk is locked. Core vocabulary: {gate.coreMastered}/{gate.coreTotal} mastered. Immersion:{" "}
-              {immersionHours}h logged of {requiredHours}h needed.
-            </>
-          )}
+        <div className="banner">
+          Listening logged: {immersionHours}h of the {requiredHours}h that usually makes real-speed speech easy to follow.
+          Core words: {gate.coreMastered}/{gate.coreTotal}. <Link href="/session/conversation">Talk any time →</Link>
         </div>
       )}
 
       <div className="card">
         <h2>Core words</h2>
         <p>
-          The most common words, a few new ones each day, said out loud. Mastering them is most of what
-          unlocks Talk.
+          The most common words, a few new ones each day, said out loud. They cover most of what you&apos;ll
+          hear in everyday conversation.
         </p>
         <Link href="/session/core" style={{ display: "block" }}>
           <button className="ghost" style={{ width: "100%" }}>

@@ -20,3 +20,7 @@ next-env.d.ts
 *.db-shm
 
 .vercel
+
+# Copied from node_modules by scripts/copy-wasm.mjs
+public/ort/
+public/piper/

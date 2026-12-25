@@ -1204,6 +1204,40 @@ select.language option {
   color: var(--haze);
 }
 
+.banner.info {
+  background: var(--grape-2);
+  border-color: var(--tangerine-edge);
+  color: var(--cream);
+}
+
+.voice-progress {
+  display: grid;
+  gap: 10px;
+}
+
+.voice-progress .bar {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--grape-3);
+  overflow: hidden;
+}
+
+.voice-progress .bar > span {
+  display: block;
+  height: 100%;
+  background: var(--tangerine);
+  transition: width 0.3s ease;
+}
+
+button.link {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .banner.ok {
   background: #173a3c;
   border-color: var(--mint-edge);

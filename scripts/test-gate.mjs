@@ -19,10 +19,11 @@ const { addCard, grade, Rating } = await import("../lib/srs.ts");
 const { talkGate, GATE_CONFIG } = await import("../lib/gate.ts");
 const { logImmersion, updateProfile } = await import("../lib/store.ts");
 
-test("locked with no core deck and no immersion", () => {
+test("Talk is open from the start, with progress still reported", () => {
   const gate = talkGate("fr");
-  assert.equal(gate.unlocked, false);
-  assert.equal(gate.reason, "locked");
+  assert.equal(gate.unlocked, true);
+  assert.equal(gate.reason, "open");
+  assert.equal(gate.coreMastered, 0);
 });
 
 test("placement credit unlocks immediately when not starting from zero", () => {
@@ -43,7 +44,7 @@ test("mastering the core deck alone is not enough without immersion hours", () =
   }
   const gate = talkGate("de");
   assert.ok(gate.coreMastered / gate.coreTotal >= GATE_CONFIG.coreFractionRequired);
-  assert.equal(gate.unlocked, false, "immersion hours are still missing");
+  assert.equal(gate.reason, "open", "immersion hours are still missing");
 });
 
 test("adding enough logged immersion unlocks the gate", () => {
@@ -72,7 +73,7 @@ test("each language keeps its own level and demo unlock", async () => {
   updateProfile({ cefr_level: "B1", placed_at: new Date().toISOString() });
   setActiveLanguage("es");
   assert.equal(getProfile().cefr_level, "A0");
-  assert.equal(talkGate("es").unlocked, false);
+  assert.equal(talkGate("es").reason, "open");
   unlockDemo();
   assert.equal(talkGate("es").reason, "demo");
   setActiveLanguage("fr");

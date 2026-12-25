@@ -5,7 +5,9 @@ import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
-import { useVoiceLoop, type Turn } from "@/lib/useVoiceLoop";
+import { SILENCE, useVoiceLoop, type Turn } from "@/lib/useVoiceLoop";
+import Echo, { type Mood } from "@/app/Echo";
+import { VoiceCheck } from "@/app/Lesson";
 
 /** BCP-47 tag of the active language, read at call time (the DB loads after import). */
 const lang = () => activePack().bcp47;
@@ -47,10 +49,12 @@ export default function PlacementPage() {
   const finishedRef = useRef(false);
 
   const countLearnerTurns = (turns: Turn[]) => turns.filter((t) => t.role === "learner").length;
+  const countSpoken = (turns: Turn[]) => turns.filter((t) => t.role === "learner" && t.text !== SILENCE).length;
 
   const loop = useVoiceLoop({
     lang: lang(),
-    silenceTimeoutMs: 2500, // beginners pause a lot; don't cut them off
+    silenceTimeoutMs: 3000, // beginners pause a lot; don't cut them off
+    onSilence: "continue", // not knowing is an answer: the tutor makes it easier and goes on
     shouldContinue: (turns) => countLearnerTurns(turns) < MAX_LEARNER_TURNS,
   });
 
@@ -84,7 +88,7 @@ export default function PlacementPage() {
   useEffect(() => {
     if (stage !== "talking") return;
     if (loop.phase !== "paused") return;
-    if (countLearnerTurns(loop.turns) === 0) return;
+    if (countSpoken(loop.turns) === 0) return;
     void score();
   }, [loop.phase, loop.turns, stage, score]);
 
@@ -113,6 +117,9 @@ export default function PlacementPage() {
   }, [loop]);
 
   const spoken = countLearnerTurns(loop.turns);
+  const said = countSpoken(loop.turns);
+  const mood: Mood =
+    loop.phase === "listening" ? (loop.interim ? "hearing" : "listening") : loop.phase === "tutor" ? "speaking" : "thinking";
   const error = bootError ?? loop.error;
 
   return (
@@ -131,6 +138,7 @@ export default function PlacementPage() {
       </div>
 
       {error && <div className="banner error">{error}</div>}
+      <VoiceCheck />
 
       {stage === "intro" && (
         <>
@@ -142,7 +150,8 @@ export default function PlacementPage() {
             </p>
             <p style={{ marginTop: 10 }}>
               Say whatever you can, in {activePack().name}. If you genuinely don&apos;t know something, say so in{" "}
-              {activePack().name} if you can — or just stay quiet and it&apos;ll move on.
+              {activePack().name} if you can, or just stay quiet and it&apos;ll make the question easier. Tap Echo
+              when you&apos;ve finished an answer.
             </p>
           </div>
           <button className="primary" onClick={begin}>
@@ -156,33 +165,31 @@ export default function PlacementPage() {
           <div className="turns" ref={scrollRef}>
             {loop.turns.map((t, i) => (
               <div key={i} className={`turn ${t.role}`}>
-                {t.text}
+                {t.text === SILENCE ? "…" : t.text}
               </div>
             ))}
             {loop.interim && <div className="turn learner interim">{loop.interim}</div>}
           </div>
 
           <div className="mic-dock">
-            <div
-              className={
-                loop.phase === "listening"
-                  ? "mic listening"
-                  : loop.phase === "tutor"
-                    ? "mic speaking"
-                    : "mic thinking"
-              }
-              aria-hidden
+            <button
+              className="mic"
+              onClick={loop.phase === "listening" ? loop.finishTurn : loop.phase === "paused" ? loop.resume : undefined}
+              disabled={loop.phase !== "listening" && loop.phase !== "paused"}
+              aria-label={loop.phase === "listening" ? "I'm done talking" : "Echo"}
             >
-              {loop.phase === "listening" ? "◉" : loop.phase === "tutor" ? "🔊" : "…"}
-            </div>
-            <div className="status">
+              <Echo mood={mood} />
+            </button>
+            <div className={loop.phase === "listening" ? "status you" : loop.phase === "tutor" ? "status tutor" : "status"} aria-live="polite">
               {loop.phase === "listening"
-                ? "Your turn — say what you can"
+                ? "Your turn. Say what you can, then tap Echo."
                 : loop.phase === "tutor"
                   ? "Listen…"
-                  : "Thinking…"}
+                  : loop.phase === "paused"
+                    ? "Paused. Tap Echo to keep going."
+                    : "Thinking…"}
             </div>
-            <button className="ghost" onClick={score} disabled={spoken === 0}>
+            <button className="ghost" onClick={score} disabled={said === 0}>
               Stop and score me now
             </button>
           </div>

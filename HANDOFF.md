@@ -1,6 +1,6 @@
 # Handoff
 
-State of the app as of 2026-12-14. This note is for the next session working on it.
+State of the app as of 2026-12-25. This note is for the next session working on it.
 
 ## What's live
 
@@ -32,27 +32,29 @@ Commit `148c39b`, with later fixes.
 - **Pacing:** new words arrive in frequency order, 15 a day by default. Settings offers 5/10/15/20/30 (`lib/core-vocab.ts`).
 - **Lesson:** hear the word and its sentence, say it, and it joins Review. The Talk gate measures the whole deck.
 
-## Untested: Talk on iPhone
+## Fixed 2026-12-25: iPhone Talk, placement, Decode, Shadow
 
-Commit `6248a09`. It is live but hasn't been tried on a real iPhone. Alan said Talk "wasn't working that well". He hasn't said what failed yet.
+Alan reported (iPhone, iOS 18+, Safari tab): no sound in Talk, placement, Decode and Shadow; the mic
+caught only about 3 words; placement gave the wrong level. Causes and fixes:
 
-The commit fixes what most likely went wrong:
+- **Silence.** Every line that isn't pre-recorded used the phone's speech synthesis, and his iPhone
+  has no French voice. Now the same Piper voice runs in the browser: `lib/speech/piper.worker.ts`
+  (ONNX Runtime + the espeak phonemizer in `lib/speech/vendor/`), model from Hugging Face cached with
+  the Cache API, client in `lib/speech/piper.ts`. Boot starts the download; `VoiceCheck` shows
+  progress. Replies play sentence by sentence and are generated while the previous one plays.
+- **One audio element for everything**, primed with silence on the first tap (`unlockAudio`), so
+  iPhone lets later lines play by themselves.
+- **Mic.** iPhone now defaults to Apple's recognizer (much better than whisper-tiny). Results are
+  rebuilt from the whole list each event (Safari re-sends them), and recognition restarts if Safari
+  ends it mid-thought. Tap Echo = "I'm done" (`finish()`). Whisper: quieter speech threshold, longer
+  silence window, 45 s cap. Its ONNX Runtime files are now served from `/ort/`, not jsdelivr.
+- **Talk is open from the start** (`lib/gate.ts` always unlocks; progress still shown).
+- **Placement**: silence makes the tutor ease off instead of ending the test; scoring runs on Sonnet.
+- **Teaching**: `levelCoaching` in `lib/anthropic.ts` gives beginners choices and model answers.
 
-- **One AudioContext for the whole page.** iPhone only starts audio from a tap. Before, each answer made its own, so after the first turn the mic heard nothing.
-- **Any tap unlocks audio** (`unlockAudio` in `lib/speech/browser.ts`, attached in `app/Boot.tsx`).
-- **Silent-switch fix.** Safari's audio session is set to `playback`, so the silent switch shouldn't mute the tutor (iOS 17+).
-- **Paused mic.** If the browser still keeps the mic paused, the turn ends after 3 s with "Tap the mic to keep going".
-
-Still open:
-
-- **Talk on iPhone.** Ask Alan which of these still happens:
-  - the mic stops hearing him;
-  - he can't hear the tutor;
-  - it gets his words wrong;
-  - it's too slow;
-  - the replies are bad.
-- **Silent tutor if the silent-switch fix isn't enough.** The tutor's replies aren't pre-recorded, and his iPhone has no French voice. A voice that runs in the browser (Piper on WASM) would fix that.
-- **Say it on iPhone.** Whether it works after the whisper-tiny fix (`edcdf6e`) isn't confirmed either.
+Tested in headless Chromium with a fake mic and mocked Claude replies: the tutor spoke, Whisper heard
+the full sentence, the tutor answered. Not yet confirmed on Alan's iPhone, and Apple's recognizer
+path can't be tested off-device.
 
 ## Next: Mandarin and Hindi
 
@@ -69,7 +71,7 @@ Then build each pack. Alan wants this only once French and Spanish are "perfect"
 ## What needs Alan
 
 - **His Anthropic API key.** He has added his key to the app on his phone. Never ask him to paste it into chat. Real conversations can only be tested with a key.
-- **Testing on his iPhone:** Talk and Say it. He uses Safari on iPhone and also a laptop.
+- **Testing on his iPhone:** Talk, placement, Decode, Shadow and Say it, after the 2026-12-25 fixes. He uses Safari on iPhone and also a laptop.
 - **Supabase:** his project URL and anon key, after he runs `supabase/schema.sql` and sets the Site URL and redirect URLs. Then get his OK before adding them to Vercel and redeploying.
 
 ## Rules

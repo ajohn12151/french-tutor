@@ -14,6 +14,9 @@ import { readSSE } from "./sse";
  * conversation and the analysis that runs on it afterwards.
  */
 
+/** Stands for a turn where the learner said nothing; the tutor and the scorer both read it. */
+export const SILENCE = "(silence)";
+
 export type Phase = "idle" | "tutor" | "listening" | "thinking" | "paused" | "error";
 
 export interface Turn {
@@ -34,6 +37,12 @@ export interface VoiceLoopOptions {
   shouldContinue?: (turns: Turn[]) => boolean;
   /** Silence before we decide the learner's turn is over. */
   silenceTimeoutMs?: number;
+  /**
+   * What a turn with nothing said does. "stop" (default) pauses the loop;
+   * "continue" tells the tutor and moves on, up to two silent turns in a row
+   * (placement: not knowing is an answer too).
+   */
+  onSilence?: "stop" | "continue";
 }
 
 export function useVoiceLoop(opts: VoiceLoopOptions) {
@@ -103,6 +112,7 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
               : [...prev, streaming];
           setTurns(turnsRef.current);
 
+          speech.prepare?.(text, { lang: opts.lang }); // generate now, play when its turn comes
           chain = chain.then(() =>
             runningRef.current ? speech.speak(text, { lang: opts.lang }) : Promise.resolve(),
           );
@@ -137,7 +147,7 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
     const result = await getSpeech().listen({
       lang: opts.lang,
       onPartial: setInterim,
-      silenceTimeoutMs: opts.silenceTimeoutMs ?? 2000,
+      silenceTimeoutMs: opts.silenceTimeoutMs ?? 2500,
     });
 
     setInterim("");
@@ -164,17 +174,25 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
 
       try {
         if (config.opening) await tutorTurn("", true);
+        let silentRuns = 0;
 
         while (runningRef.current) {
           const said = await learnerTurn();
           if (!runningRef.current) break;
 
           if (!said) {
+            silentRuns++;
+            if (opts.onSilence === "continue" && silentRuns < 3) {
+              pushTurn({ role: "learner", text: SILENCE, at: new Date().toISOString() });
+              await tutorTurn(SILENCE, false);
+              continue;
+            }
             // Silence. Stop rather than spinning on an empty microphone.
             runningRef.current = false;
             setPhase("paused");
             return;
           }
+          silentRuns = 0;
 
           if (opts.shouldContinue && !opts.shouldContinue(turnsRef.current)) {
             runningRef.current = false;
@@ -200,6 +218,9 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
     setPhase("paused");
   }, []);
 
+  /** The learner says they've finished their turn (the "I'm done" button). */
+  const finishTurn = useCallback(() => getSpeech().finish?.(), []);
+
   const resume = useCallback(async () => {
     if (sessionIdRef.current === null) return;
     await start({
@@ -219,6 +240,7 @@ export function useVoiceLoop(opts: VoiceLoopOptions) {
     start,
     stop,
     resume,
+    finishTurn,
     setError,
   };
 }

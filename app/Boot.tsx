@@ -6,6 +6,7 @@ import { pull, startSync } from "@/lib/sync";
 import { unlockAudio } from "@/lib/speech";
 import { getApiKey } from "@/lib/anthropic";
 import KeySetup from "./KeySetup";
+import { preloadVoice } from "@/lib/speech/piper";
 import LanguagePicker from "./LanguagePicker";
 import Echo from "./Echo";
 import { activePack } from "@/lib/store";
@@ -49,6 +50,8 @@ export default function Boot({ children }: { children: React.ReactNode }) {
         startSync(() => void pull(preferAccountProgress).then((replaced) => replaced && location.reload()).catch(() => {}));
         setNeedsKey(!getApiKey() && !sessionStorage.getItem(BROWSE_FLAG));
         setReady(true);
+        // Echo's voice for unrecorded lines: download it now so it's ready by the first lesson.
+        preloadVoice(activePack().bcp47);
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)));
   }, []);

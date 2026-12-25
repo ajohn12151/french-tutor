@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { activePack } from "@/lib/store";
-import { getSpeech, waitForVoices } from "@/lib/speech";
+import { onVoiceState, preloadVoice, voiceState, VOICE_MB } from "@/lib/speech/piper";
 import { Close } from "./icons";
 
 /** Shared chrome for lesson-style screens (sound pairs, core words). */
@@ -50,24 +50,42 @@ export function Confetti() {
 }
 
 /**
- * Bundled lines play from recordings; anything else (Talk, cards from your own
- * sessions) needs the phone's text-to-speech voice. Say so when there is none.
+ * Lines nobody recorded in advance (Talk, placement, drills, cards from your
+ * own sessions) are spoken by Echo's voice, generated on the phone. It
+ * downloads once; until then, say so instead of staying silent.
  */
 export function VoiceCheck() {
-  const [missing, setMissing] = useState(false);
+  const lang = activePack().bcp47;
+  const [state, setState] = useState(() => voiceState(lang));
   useEffect(() => {
-    void waitForVoices(3000).then(() =>
-      // Still no voices at all after waiting means the device has none, not "loading".
-      setMissing(speechSynthesis.getVoices().length === 0 || !getSpeech().hasVoiceFor(activePack().bcp47)),
+    preloadVoice(lang);
+    setState(voiceState(lang));
+    return onVoiceState(() => setState(voiceState(lang)));
+  }, [lang]);
+  if (state.status === "loading" && state.pct < 100) {
+    return (
+      <div className="banner info voice-progress" role="status">
+        <span>
+          Getting Echo&apos;s voice ready ({VOICE_MB[lang.split("-")[0]] ?? 60} MB, once): {state.pct}%
+        </span>
+        <span className="bar" aria-hidden>
+          <span style={{ width: `${state.pct}%` }} />
+        </span>
+      </div>
     );
-  }, []);
-  if (!missing) return null;
-  return (
-    <div className="banner warn">
-      Built-in lines play from recordings, but this phone has no {activePack().name} voice, so lines from your
-      own Talk sessions will be silent. <Link href="/settings">Sound check</Link>
-    </div>
-  );
+  }
+  if (state.status === "failed") {
+    return (
+      <div className="banner warn">
+        Echo&apos;s voice didn&apos;t download ({state.error}). Check your connection,{" "}
+        <button className="link" onClick={() => preloadVoice(lang)}>
+          then try again
+        </button>
+        .
+      </div>
+    );
+  }
+  return null;
 }
 
 /** "Go back to the previous item and redo it", shared by every lesson-style screen. */

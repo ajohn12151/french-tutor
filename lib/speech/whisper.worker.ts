@@ -7,7 +7,13 @@
  *   { type: "progress", pct } | { type: "ready" } | { type: "error", id?, message }
  *   { type: "result", id, text }
  */
-import { pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers";
+import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers";
+
+// ONNX Runtime's WebAssembly comes from this site (copied by scripts/copy-wasm.mjs), not a CDN.
+// The plain build is enough for device "wasm"; the CDN default was the larger WebGPU-capable one.
+if (env.backends.onnx.wasm) {
+  env.backends.onnx.wasm.wasmPaths = { mjs: "/ort/ort-wasm-simd-threaded.mjs", wasm: "/ort/ort-wasm-simd-threaded.wasm" };
+}
 
 const MODELS: Record<string, string> = {
   base: "onnx-community/whisper-base", // ~77 MB q8

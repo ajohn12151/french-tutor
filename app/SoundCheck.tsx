@@ -12,6 +12,7 @@ import {
   whisperReady,
   type MicEngine,
 } from "@/lib/speech";
+import { preloadVoice } from "@/lib/speech/piper";
 
 /**
  * Settings card that shows what this phone can actually do: plain audio,
@@ -57,7 +58,7 @@ export default function SoundCheck() {
         Browser: browserName(),
         "Can speak": getSpeech().canSpeak ? "yes" : "no",
         "Voices on this phone": String(voices.length),
-        [`Phone ${pack.name} voice (Talk only)`]: mine.length ? mine.map((v) => v.name).join(", ") : "none",
+        [`Phone ${pack.name} voice`]: mine.length ? mine.map((v) => v.name).join(", ") : "none (Echo's own voice is used)",
         "Phone recognizer": window.SpeechRecognition || window.webkitSpeechRecognition ? "yes" : "no",
         "Secure page": window.isSecureContext ? "yes" : "no",
       });
@@ -91,8 +92,22 @@ export default function SoundCheck() {
         onStart: () => (started = true),
       });
       return started
-        ? "The recorded voice played. Lessons, sound pairs, review and drills use these recordings."
+        ? "The recorded voice played. Lessons, sound pairs and review use these recordings."
         : "The recorded voice did not play. Tell me what the info lines above say.";
+    });
+
+  // A line that was never recorded, so it has to come from Echo's generated voice.
+  const echo = () =>
+    run("Echo's voice", async () => {
+      let started = false;
+      preloadVoice(pack.bcp47);
+      await getSpeech().speak(
+        pack.code === "es" ? "Esta frase no está grabada, la digo yo ahora mismo." : "Cette phrase n'est pas enregistrée, je la dis maintenant.",
+        { lang: pack.bcp47, onStart: () => (started = true) },
+      );
+      return started
+        ? "Echo's voice works. Talk, placement and the drills use it."
+        : "Echo's voice did not play. Check the download note at the top of a lesson.";
     });
 
   const listen = () =>
@@ -119,8 +134,11 @@ export default function SoundCheck() {
         <button className="ghost" onClick={say} disabled={busy}>
           2. Voice
         </button>
+        <button className="ghost" onClick={echo} disabled={busy}>
+          3. Echo&apos;s voice
+        </button>
         <button className="ghost" onClick={listen} disabled={busy}>
-          3. Mic
+          4. Mic
         </button>
       </div>
       {result && <p style={{ marginTop: 10 }}>{result}</p>}
@@ -128,8 +146,8 @@ export default function SoundCheck() {
       <label style={{ display: "block", marginTop: 16 }}>
         Mic understands you with
         <select value={engine} onChange={(e) => chooseEngine(e.target.value as MicEngine)} style={{ display: "block", marginTop: 6 }}>
-          <option value="whisper">Whisper on this device (accurate, free)</option>
-          <option value="phone">The browser&apos;s own recognizer (faster)</option>
+          <option value="phone">Your phone&apos;s recognizer (best on iPhone)</option>
+          <option value="whisper">Whisper on this device (best on computers)</option>
         </select>
       </label>
       {whisperFailed && engine === "phone" && (

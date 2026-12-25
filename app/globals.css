@@ -1754,3 +1754,475 @@ textarea:focus-visible {
   font-size: 15px !important;
   pointer-events: none;
 }
+
+/* =====================================================================
+   Skin v2: glass and glow, played like a game.
+   Night sky (Aurora) behind frosted glass panels; everything you press is a
+   glossy 3D candy button with a glow in its own colour. Same voice colours:
+   tangerine = Echo, mint = you, sun = the next step.
+   ===================================================================== */
+
+:root {
+  --night: #0b0820;
+  --glass: rgba(255, 255, 255, 0.065);
+  --glass-2: rgba(255, 255, 255, 0.1);
+  --glass-line: rgba(255, 255, 255, 0.13);
+  --glass-hi: rgba(255, 255, 255, 0.22);
+  --blur: blur(18px) saturate(150%);
+}
+
+html,
+body {
+  background: var(--night);
+}
+
+body {
+  background: transparent;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- the sky ---- */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #1d1446 0%, #120c30 45%, var(--night) 100%);
+  pointer-events: none;
+}
+
+.aurora i {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.aurora .a1 {
+  width: 120vw;
+  height: 70vh;
+  left: -40vw;
+  top: -22vh;
+  background: radial-gradient(closest-side, rgba(155, 123, 255, 0.42), rgba(155, 123, 255, 0) 100%);
+}
+
+.aurora .a2 {
+  width: 100vw;
+  height: 60vh;
+  right: -45vw;
+  top: 18vh;
+  background: radial-gradient(closest-side, rgba(46, 230, 166, 0.2), rgba(46, 230, 166, 0) 100%);
+}
+
+.aurora .a3 {
+  width: 110vw;
+  height: 60vh;
+  left: -30vw;
+  bottom: -28vh;
+  background: radial-gradient(closest-side, rgba(255, 138, 61, 0.26), rgba(255, 138, 61, 0) 100%);
+}
+
+.aurora .stars {
+  inset: 0;
+  border-radius: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 64% 32%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 46% 84%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 92%, #fff 50%, transparent 51%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* ---- glass panels ---- */
+
+.card,
+.goalbar,
+.goal,
+.wordcard,
+.sheet,
+.banner {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+.card {
+  padding: 18px 20px;
+}
+
+a:hover .card,
+.link-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pill,
+select.language,
+.chip {
+  background: var(--glass-2);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+
+.pill.streak:not(.cold) {
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 18px -4px rgba(255, 201, 60, 0.6);
+}
+
+.pill.xp {
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 18px -6px rgba(155, 123, 255, 0.7);
+}
+
+.banner.error {
+  background: rgba(255, 92, 122, 0.16);
+  border-color: rgba(255, 92, 122, 0.5);
+}
+
+.banner.warn {
+  background: rgba(255, 201, 60, 0.12);
+  border-color: rgba(255, 201, 60, 0.4);
+}
+
+/* ---- candy buttons: glossy face, a solid edge you press down, a glow ---- */
+
+button {
+  --glow: transparent;
+  border: 0;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 52%),
+    var(--face);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12),
+    0 var(--press) 0 var(--edge),
+    0 calc(var(--press) + 10px) 26px -8px var(--glow);
+}
+
+button:active:not(:disabled) {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.12),
+    0 0 0 var(--edge),
+    0 6px 18px -8px var(--glow);
+}
+
+button.primary {
+  --glow: rgba(255, 201, 60, 0.75);
+}
+
+button.go {
+  --glow: rgba(46, 230, 166, 0.7);
+}
+
+button.wrong {
+  --glow: rgba(255, 92, 122, 0.7);
+}
+
+button.ghost,
+button.danger {
+  background: var(--glass-2);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 0 1px var(--glass-line),
+    0 var(--press) 0 rgba(0, 0, 0, 0.35);
+}
+
+button.ghost:active:not(:disabled),
+button.danger:active:not(:disabled) {
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-line);
+}
+
+button.quiet,
+button.link,
+.mic,
+.mic:disabled {
+  background: transparent;
+  box-shadow: none;
+}
+
+button:disabled {
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line), 0 var(--press) 0 rgba(0, 0, 0, 0.3);
+  --ink-on: #8d86b6;
+}
+
+/* ---- home: the stage ---- */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  grid-template-areas: "echo bubble" "cta cta";
+  align-items: center;
+  gap: 14px 12px;
+  padding: 18px 18px 14px;
+  margin: 6px 0 4px;
+  border-radius: 30px;
+  background:
+    radial-gradient(90% 120% at 15% 0%, rgba(255, 138, 61, 0.25), transparent 60%),
+    radial-gradient(80% 100% at 100% 100%, rgba(155, 123, 255, 0.28), transparent 60%),
+    var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 50px -24px rgba(0, 0, 0, 0.8);
+}
+
+.stage-echo {
+  grid-area: echo;
+  position: relative;
+  filter: drop-shadow(0 14px 18px rgba(255, 138, 61, 0.35));
+}
+
+.stage-echo .echo {
+  width: 118px;
+  height: 118px;
+}
+
+.stage .bubble {
+  grid-area: bubble;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.stage-cta {
+  grid-area: cta;
+}
+
+.stage-cta button.quiet {
+  margin-bottom: 0;
+}
+
+/* ---- the path: glossy orbs on a glowing trail ---- */
+
+.path {
+  position: relative;
+}
+
+.pathline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pathline path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.pathline .trail-dim {
+  stroke: rgba(185, 178, 221, 0.38);
+  stroke-width: 5;
+  stroke-dasharray: 0.1 13;
+}
+
+.pathline .trail-lit {
+  stroke-width: 6;
+  filter: drop-shadow(0 0 6px rgba(255, 201, 60, 0.7));
+}
+
+.node {
+  z-index: 1;
+}
+
+.node .disc {
+  position: relative;
+  width: 80px;
+  height: 74px;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.75) 0 7%, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle at 50% 30%, var(--face) 40%, var(--edge) 120%);
+  box-shadow:
+    inset 0 -6px 10px rgba(0, 0, 0, 0.18),
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    0 7px 0 var(--edge),
+    0 18px 30px -10px var(--face);
+}
+
+.node:active .disc {
+  box-shadow:
+    inset 0 -6px 10px rgba(0, 0, 0, 0.18),
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    0 1px 0 var(--edge),
+    0 8px 18px -10px var(--face);
+}
+
+.node.locked .disc {
+  background: radial-gradient(circle at 50% 30%, #3a3263 40%, #241d47 120%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1), 0 7px 0 var(--locked-edge);
+}
+
+.node.current .disc {
+  outline: none;
+}
+
+.node.current .disc::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 201, 60, 0.55);
+  animation: ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes ring-pulse {
+  from {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.node .name {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.node .here {
+  box-shadow: 0 8px 20px -6px rgba(255, 201, 60, 0.6);
+}
+
+/* ---- meters glow ---- */
+
+.meter {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.meter > i {
+  background: linear-gradient(90deg, var(--sun-edge), var(--fill, var(--sun)));
+  box-shadow: 0 0 14px -2px var(--fill, var(--sun));
+}
+
+.lessonbar .meter > i {
+  --fill: var(--mint);
+}
+
+.week span {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.week span.on {
+  box-shadow: 0 0 12px -2px var(--sun);
+}
+
+.meter-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.meter-fill {
+  background: linear-gradient(90deg, var(--violet-edge), var(--violet));
+  box-shadow: 0 0 12px -2px var(--violet);
+}
+
+.ring-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.ring-fill {
+  filter: drop-shadow(0 0 6px rgba(46, 230, 166, 0.7));
+}
+
+.chart .bar {
+  fill: var(--mint);
+}
+
+/* ---- Talk: Echo in a glowing orb ---- */
+
+.mic {
+  width: 172px;
+  height: 172px;
+}
+
+.mic::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 70%);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+.mic .halo {
+  inset: -18px;
+}
+
+.mic .echo {
+  width: 128px;
+  height: 128px;
+}
+
+.turn {
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-width: 1px;
+  border-bottom-width: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+}
+
+.turn.tutor {
+  background: linear-gradient(160deg, rgba(255, 138, 61, 0.2), rgba(255, 138, 61, 0.07));
+  border-color: rgba(255, 138, 61, 0.45);
+}
+
+.turn.learner {
+  background: linear-gradient(200deg, rgba(46, 230, 166, 0.2), rgba(46, 230, 166, 0.07));
+  border-color: rgba(46, 230, 166, 0.45);
+}
+
+.lessonbar .close,
+.icon-link {
+  border-radius: 50%;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  width: 40px;
+  height: 40px;
+}
+
+.lessonbar .close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.words span {
+  background: rgba(46, 230, 166, 0.12);
+  border: 1px solid rgba(46, 230, 166, 0.45);
+  box-shadow: 0 0 14px -6px var(--mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node.current .disc::before {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Echo stays on screen however long the conversation gets */
+.mic-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 -18px;
+  padding: 18px 18px calc(8px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(11, 8, 32, 0) 0%, rgba(11, 8, 32, 0.85) 30%, rgba(11, 8, 32, 0.96) 100%);
+}

@@ -67,6 +67,12 @@ Core words judge single words with `lib/speech/match.ts` (sound keys, the recogn
 near misses); Core words stops listening as soon as the word shows up. Tapping "Listening…" ends a
 turn on both screens.
 
+Skin v2 (end of globals.css): glass and glow. Static night-sky `Aurora` behind frosted glass
+panels (kept static: animating under backdrop-filter stalls phones), glossy candy buttons with a
+glow in their own colour, path stops as glossy orbs joined by a measured `PathLine` trail, Echo in
+a glass orb in Talk with a sticky mic dock. `scripts/ios-speech-test.cjs` runs every speaking and
+listening screen with a fake Safari recognizer; run it after any speech change.
+
 Tested in headless Chromium with a fake mic and mocked Claude replies: the tutor spoke, Whisper heard
 the full sentence, the tutor answered. Not yet confirmed on Alan's iPhone, and Apple's recognizer
 path can't be tested off-device.

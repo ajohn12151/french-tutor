@@ -11,6 +11,7 @@ import { getApiKey } from "@/lib/anthropic";
 import { minimalPairs } from "@/lib/pairs";
 import { xpSummary } from "@/lib/xp";
 import Echo from "./Echo";
+import PathLine from "./PathLine";
 import LanguagePicker from "./LanguagePicker";
 import { Bolt, Book, Cards, Chat, Ear, Flame, Gear, Lock, Repeat, Check, Speaker, Target, Trophy, Wave } from "./icons";
 
@@ -172,34 +173,41 @@ export default function Home() {
         </div>
       )}
 
-      <section className="hero">
-        <Echo mood="idle" />
+      <section className="stage">
+        <motion.div
+          className="stage-echo"
+          animate={{ y: [0, -8, 0] }}
+          transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
+        >
+          <Echo mood="idle" />
+        </motion.div>
         <div className="bubble">
           <span className="said" lang={pack.bcp47}>
             {hello}
           </span>
           {gloss}
         </div>
+        <div className="stage-cta">
+          {!hasKey ? (
+            <Link href="/session/core" style={{ display: "block" }}>
+              <button className="primary">Learn today&apos;s words</button>
+            </Link>
+          ) : !profile.placed_at ? (
+            <>
+              <Link href="/session/placement" style={{ display: "block" }}>
+                <button className="primary">Find my level</button>
+              </Link>
+              <Link href="/session/conversation" style={{ display: "block", marginTop: 2 }}>
+                <button className="quiet">Or start talking now</button>
+              </Link>
+            </>
+          ) : (
+            <Link href="/session/conversation" style={{ display: "block" }}>
+              <button className="primary">Start talking</button>
+            </Link>
+          )}
+        </div>
       </section>
-
-      {!hasKey ? (
-        <Link href="/session/core" style={{ display: "block" }}>
-          <button className="primary">Learn today&apos;s words</button>
-        </Link>
-      ) : !profile.placed_at ? (
-        <>
-          <Link href="/session/placement" style={{ display: "block" }}>
-            <button className="primary">Find my level</button>
-          </Link>
-          <Link href="/session/conversation" style={{ display: "block", marginTop: 6 }}>
-            <button className="quiet">Or start talking now</button>
-          </Link>
-        </>
-      ) : (
-        <Link href="/session/conversation" style={{ display: "block" }}>
-          <button className="primary">Start talking</button>
-        </Link>
-      )}
 
       <div className="goalbar">
         <div style={{ flex: 1 }}>
@@ -223,6 +231,7 @@ export default function Home() {
       </div>
 
       <nav className="path" aria-label="Your path">
+        <PathLine current={current} />
         {steps.map((s, i) => {
           const cls = `node ${s.locked ? "locked" : s.done ? "done" : s.color}${i === current ? " current" : ""}`;
           // Each stop drops into place down the path, one after another.

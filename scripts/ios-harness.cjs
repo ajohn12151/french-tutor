@@ -66,9 +66,9 @@ module.exports=async function run(route, utterances, script, {replies}={}){
   await p.goto('http://localhost:3300'+route);
   await p.waitForTimeout(1500);
   const out={log,calls:()=>calls,bodies};
-  try{ await script(p,out); }catch(e){ log.push('SCRIPT FAIL '+e.message.split('\n')[0]); }
+  try{ await script(p,out); }catch(e){ log.push('SCRIPT FAIL '+e.message.split('\n').slice(0,8).join(' ~ ')); }
   out.rec=await p.evaluate(()=>window.__recLog).catch(()=>[]);
   out.plays=await p.evaluate(()=>window.__plays).catch(()=>[]);
-  await p.screenshot({path:SS+'ios'+route.replace(/\W/g,'_')+'.png'});
+  await p.evaluate(()=>window.scrollTo(0,1e6)); await p.waitForTimeout(600); await p.screenshot({path:SS+'ios'+route.replace(/\W/g,'_')+'.png'});
   await b.close(); return out;
 };

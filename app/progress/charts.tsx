@@ -79,7 +79,7 @@ export function SpeakingBars({ days }: { days: Day[] }) {
           );
         })}
         {/* gridline values drawn last, haloed, so a tall bar never hides them */}
-        {[0.5, 1].map((f) => (
+        {days.some((d) => d.minutes > 0) && [0.5, 1].map((f) => (
           <text key={f} x={2} y={y(nice * f) - 4} className="tick halo">
             {Math.round(nice * f)} min
           </text>

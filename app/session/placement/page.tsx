@@ -61,6 +61,8 @@ export default function PlacementPage() {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    // The page itself scrolls once the conversation is longer than the screen.
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   }, [loop.turns, loop.interim]);
 
   const score = useCallback(async () => {

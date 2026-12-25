@@ -20,7 +20,7 @@ const report=(name,o,extra='')=>{
       const words=await p.$$eval('.choices button',b=>b.map(x=>x.childNodes[0].textContent));
       const right=await p.$eval('.choices button.right',b=>b.childNodes[0].textContent);
       for (const w of [right, words.find(x=>x!==right), right==='vin'?'vingt':right]) {
-        await say(p,w); await p.click('button.primary.listen'); await p.waitForFunction(()=>/Say it/.test([...document.querySelectorAll('button.listen')].map(b=>b.textContent).join()),null,{timeout:30000});
+        await say(p,w); await p.click('button.listen:has-text("Say it")'); await p.waitForFunction(()=>/Say it/.test([...document.querySelectorAll('button.listen')].map(b=>b.textContent).join()),null,{timeout:30000});
         res+=`\n   said "${w}" (answer ${right}) -> ${await p.$eval('.sheet p',e=>e.textContent)}`;
       }});
     report('pairs',o,res); },

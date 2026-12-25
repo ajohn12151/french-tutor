@@ -33,9 +33,10 @@ Everything runs in the browser. There is no backend:
   doesn't depend on the phone having a voice for the language.
 - **Echo's voice**: anything not recorded in advance (Talk replies, placement, Decode and Shadow
   lines) is spoken by the same Piper voice, run in the browser (`lib/speech/piper.worker.ts`, ONNX
-  Runtime). One-time download from Hugging Face (63 MB for French, 114 MB for Spanish), kept in the
-  browser's cache. Long replies start playing after the first sentence.
-- **Mic**: on iPhone, Apple's own recognizer (Siri dictation), which is accurate and free. Elsewhere
+  Runtime). One-time download from Hugging Face (63 MB for French; 114 MB for Spanish, or a 63 MB
+  Mexican voice on iPhone), kept in the browser's cache. Long replies start playing after the first sentence.
+- **Mic**: on iPhone, always Apple's own recognizer (Siri dictation), which is accurate and free and
+  leaves memory for Echo's voice. Elsewhere
   [Whisper](https://huggingface.co/onnx-community/whisper-base) runs in the browser (transformers.js,
   Web Worker; one-time ~77 MB download). Settings can switch either way. Tap Echo to end your turn,
   or pause for a few seconds.

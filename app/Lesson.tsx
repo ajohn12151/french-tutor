@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { activePack } from "@/lib/store";
-import { onVoiceState, preloadVoice, voiceState, VOICE_MB } from "@/lib/speech/piper";
+import { onVoiceState, preloadVoice, voiceMB, voiceState } from "@/lib/speech/piper";
 import { Close } from "./icons";
 
 /** Shared chrome for lesson-style screens (sound pairs, core words). */
@@ -66,7 +66,7 @@ export function VoiceCheck() {
     return (
       <div className="banner info voice-progress" role="status">
         <span>
-          Getting Echo&apos;s voice ready ({VOICE_MB[lang.split("-")[0]] ?? 60} MB, once): {state.pct}%
+          Getting Echo&apos;s voice ready ({voiceMB(lang)} MB, once): {state.pct}%
         </span>
         <span className="bar" aria-hidden>
           <span style={{ width: `${state.pct}%` }} />

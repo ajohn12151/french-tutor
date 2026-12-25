@@ -52,6 +52,14 @@ caught only about 3 words; placement gave the wrong level. Causes and fixes:
 - **Placement**: silence makes the tutor ease off instead of ending the test; scoring runs on Sonnet.
 - **Teaching**: `levelCoaching` in `lib/anthropic.ts` gives beginners choices and model answers.
 
+Follow-up the same day: on his iPhone, Echo's voice worked once and then the downloads failed with
+a memory error. Whisper plus the voice was too much for the page. iPhone now always uses Apple's
+recognizer (no Whisper option there), the voice download streams into the Cache API instead of being
+held twice in memory, and the ONNX session uses lean settings. Spanish on iPhone uses
+es_MX-ald-medium (63 MB) instead of es_MX-claude-high (114 MB). Don't switch French to
+fr_FR-siwis-low: it has no nasal vowels. The mic waits longer when the last word heard can't end a
+sentence ("et", "de", "je"…; `endsMidSentence` in `lib/speech/browser.ts`).
+
 Tested in headless Chromium with a fake mic and mocked Claude replies: the tutor spoke, Whisper heard
 the full sentence, the tutor answered. Not yet confirmed on Alan's iPhone, and Apple's recognizer
 path can't be tested off-device.

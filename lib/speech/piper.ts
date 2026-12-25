@@ -6,9 +6,23 @@
  * it on the same audio element as the pre-recorded clips.
  */
 
-const VOICE_FOR: Record<string, string> = { fr: "fr_FR-siwis-medium", es: "es_MX-claude-high" };
-/** Download size, for the "getting the voice ready" note. */
-export const VOICE_MB: Record<string, number> = { fr: 63, es: 114 };
+/**
+ * iPhone gives a web page little memory, so Spanish there uses a smaller Mexican
+ * voice. French keeps the full voice everywhere: the smaller build of it has no
+ * nasal vowels ("bonjour" comes out "bojour"), which a tutor can't have.
+ */
+const isIOS = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+const VOICE_FOR = (): Record<string, string> =>
+  isIOS() ? { fr: "fr_FR-siwis-medium", es: "es_MX-ald-medium" } : { fr: "fr_FR-siwis-medium", es: "es_MX-claude-high" };
+const MB: Record<string, number> = {
+  "fr_FR-siwis-medium": 63,
+  "es_MX-ald-medium": 63,
+  "es_MX-claude-high": 114,
+};
+/** Download size in MB for a language's voice, for the "getting the voice ready" note. */
+export function voiceMB(bcp47: string): number {
+  return MB[voiceOf(bcp47) ?? ""] ?? 60;
+}
 
 type Msg =
   | { type: "progress"; voice: string; pct: number }
@@ -54,12 +68,15 @@ function getWorker(): Worker {
     const err = new Error(`Voice worker failed: ${e.message || "could not start"}`);
     pending.forEach((p) => p.reject(err));
     pending.clear();
+    // A crashed worker (often out of memory on a phone) took any half-loaded voice with it.
+    for (const v of progress.keys()) if (!ready.has(v)) failed.set(v, err.message);
     worker = null;
+    notify();
   };
   return worker;
 }
 
-const voiceOf = (bcp47: string) => VOICE_FOR[bcp47.split("-")[0].toLowerCase()];
+const voiceOf = (bcp47: string): string | undefined => VOICE_FOR()[bcp47.split("-")[0].toLowerCase()];
 
 export function hasPiperVoice(bcp47: string): boolean {
   return Boolean(voiceOf(bcp47));
@@ -89,6 +106,12 @@ export function onVoiceState(fn: () => void): () => void {
 export function preloadVoice(bcp47: string): void {
   const v = voiceOf(bcp47);
   if (!v || ready.has(v) || (progress.has(v) && !failed.has(v))) return;
+  if (failed.has(v)) {
+    // A worker that ran out of memory stays broken: start a fresh one.
+    worker?.terminate();
+    worker = null;
+    ready.clear();
+  }
   failed.delete(v);
   progress.set(v, 0);
   notify();

@@ -17,8 +17,9 @@ import { createPiperPhonemize } from "./vendor/piper-phonemize.js";
 
 const HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main";
 const VOICES: Record<string, string> = {
-  "fr_FR-siwis-medium": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium", // ~63 MB, same voice as the French clips
-  "es_MX-claude-high": "es/es_MX/claude/high/es_MX-claude-high", // ~114 MB, same voice as the Spanish clips
+  "fr_FR-siwis-medium": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium", // 63 MB, same voice as the French clips
+  "es_MX-claude-high": "es/es_MX/claude/high/es_MX-claude-high", // 114 MB, same voice as the Spanish clips
+  "es_MX-ald-medium": "es/es_MX/ald/medium/es_MX-ald-medium", // 63 MB, Mexican Spanish: for iPhone's memory
 };
 const CACHE = "piper-voices-v1";
 
@@ -30,6 +31,23 @@ interface Config {
   espeak: { voice: string };
   inference: { noise_scale: number; length_scale: number; noise_w: number };
   speaker_id_map?: Record<string, number>;
+  phoneme_id_map?: Record<string, number[]>;
+}
+
+/**
+ * The phonemizer numbers phonemes from Piper's full table. The low-quality
+ * voices use the same numbers but a shorter table, so drop the few symbols a
+ * voice doesn't have (each with the pad after it) instead of crashing on them.
+ */
+function fitToVoice(ids: number[], map?: Record<string, number[]>): number[] {
+  if (!map) return ids;
+  const known = new Set(Object.values(map).flat());
+  const out: number[] = [];
+  for (let i = 0; i < ids.length; i++) {
+    if (known.has(ids[i])) out.push(ids[i]);
+    else if (ids[i + 1] === 0) i++; // skip its pad too
+  }
+  return out;
 }
 interface Loaded {
   session: ort.InferenceSession;
@@ -38,7 +56,12 @@ interface Loaded {
 
 const loaded = new Map<string, Promise<Loaded>>();
 
-/** Fetch through the Cache API so the model downloads once, then works offline. */
+/**
+ * Fetch through the Cache API so the model downloads once, then works offline.
+ * The download streams straight into the cache instead of being collected in
+ * memory first: iPhone gives a page little memory, and holding two copies of a
+ * model while the speech engine starts up is what made it fail there.
+ */
 async function cachedFetch(url: string, onProgress?: (pct: number) => void): Promise<ArrayBuffer> {
   const cache = await caches.open(CACHE).catch(() => null);
   const hit = await cache?.match(url);
@@ -49,26 +72,24 @@ async function cachedFetch(url: string, onProgress?: (pct: number) => void): Pro
   const res = await fetch(url);
   if (!res.ok || !res.body) throw new Error(`Couldn't download the voice (${res.status})`);
   const total = Number(res.headers.get("content-length")) || 0;
-  const reader = res.body.getReader();
-  const parts: Uint8Array[] = [];
+  if (!cache) return res.arrayBuffer();
+
+  const [forCache, forProgress] = res.body.tee();
+  const stored = cache.put(url, new Response(forCache, { headers: { "content-type": "application/octet-stream" } }));
+  const reader = forProgress.getReader();
   let got = 0;
   let last = -1;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    parts.push(value);
-    got += value.length;
+    got += value.length; // counted, not kept
     const pct = total ? Math.floor((got / total) * 100) : 0;
     if (pct !== last) onProgress?.((last = pct));
   }
-  const buf = new Uint8Array(got);
-  let o = 0;
-  for (const p of parts) {
-    buf.set(p, o);
-    o += p.length;
-  }
-  await cache?.put(url, new Response(buf, { headers: { "content-type": "application/octet-stream" } })).catch(() => {});
-  return buf.buffer;
+  await stored;
+  const saved = await cache.match(url);
+  if (!saved) throw new Error("Couldn't save the voice on this device");
+  return saved.arrayBuffer();
 }
 
 function load(voice: string): Promise<Loaded> {
@@ -78,8 +99,16 @@ function load(voice: string): Promise<Loaded> {
   if (!path) return Promise.reject(new Error(`Unknown voice ${voice}`));
   p = (async () => {
     const config = JSON.parse(new TextDecoder().decode(await cachedFetch(`${HF}/${path}.onnx.json`))) as Config;
-    const model = await cachedFetch(`${HF}/${path}.onnx`, (pct) => self.postMessage({ type: "progress", voice, pct }));
-    const session = await ort.InferenceSession.create(new Uint8Array(model), { executionProviders: ["wasm"] });
+    let model: ArrayBuffer | null = await cachedFetch(`${HF}/${path}.onnx`, (pct) => self.postMessage({ type: "progress", voice, pct }));
+    // Lean settings: no memory arena or pattern planning, light graph optimization.
+    // Slightly slower to start, much less memory at its peak.
+    const session = await ort.InferenceSession.create(new Uint8Array(model), {
+      executionProviders: ["wasm"],
+      graphOptimizationLevel: "basic",
+      enableCpuMemArena: false,
+      enableMemPattern: false,
+    });
+    model = null; // let the download be collected; the session has its own copy
     return { session, config };
   })();
   p.then(
@@ -102,9 +131,14 @@ function phonemizer() {
   return phonemizerFiles;
 }
 
-async function phonemeIds(text: string, espeakVoice: string): Promise<number[]> {
+interface Phonemized {
+  phoneme_ids: number[];
+  phonemes?: string[];
+}
+
+async function phonemize(text: string, espeakVoice: string): Promise<Phonemized> {
   const { wasm, data } = await phonemizer();
-  return new Promise<number[]>((resolve, reject) => {
+  return new Promise<Phonemized>((resolve, reject) => {
     let out = "";
     createPiperPhonemize({
       wasmBinary: wasm,
@@ -113,7 +147,7 @@ async function phonemeIds(text: string, espeakVoice: string): Promise<number[]> 
       print: (line: string) => {
         out += line;
         try {
-          resolve(JSON.parse(out).phoneme_ids as number[]);
+          resolve(JSON.parse(out) as Phonemized);
         } catch {
           /* partial line */
         }
@@ -130,7 +164,8 @@ async function phonemeIds(text: string, espeakVoice: string): Promise<number[]> 
 
 async function speak(voice: string, text: string, rate = 1): Promise<{ pcm: Float32Array; sampleRate: number }> {
   const { session, config } = await load(voice);
-  const ids = await phonemeIds(text, config.espeak.voice);
+  const ph = await phonemize(text, config.espeak.voice);
+  const ids = fitToVoice(ph.phoneme_ids, config.phoneme_id_map);
   const { noise_scale, length_scale, noise_w } = config.inference;
   const feeds: Record<string, ort.Tensor> = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),

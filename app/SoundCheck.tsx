@@ -48,6 +48,7 @@ export default function SoundCheck() {
       return "Speech model ready. It stays on this device.";
     });
   const pack = activePack();
+  const ios = typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
 
   useEffect(() => {
     void waitForVoices(3000).then(() => {
@@ -143,34 +144,43 @@ export default function SoundCheck() {
       </div>
       {result && <p style={{ marginTop: 10 }}>{result}</p>}
 
-      <label style={{ display: "block", marginTop: 16 }}>
-        Mic understands you with
-        <select value={engine} onChange={(e) => chooseEngine(e.target.value as MicEngine)} style={{ display: "block", marginTop: 6 }}>
-          <option value="phone">Your phone&apos;s recognizer (best on iPhone)</option>
-          <option value="whisper">Whisper on this device (best on computers)</option>
-        </select>
-      </label>
-      {whisperFailed && engine === "phone" && (
-        <p style={{ marginTop: 8 }}>
-          Whisper couldn&apos;t run on this device ({whisperFailed}), so the browser&apos;s recognizer is in use.{" "}
-          <button className="ghost" onClick={() => chooseEngine("whisper")} disabled={busy}>
-            Try Whisper again
-          </button>
+      {ios ? (
+        <p style={{ marginTop: 16 }}>
+          On iPhone the mic uses Apple&apos;s own recognizer, the same one as dictation. It&apos;s the most accurate
+          option here, and it leaves the phone enough memory for Echo&apos;s voice.
         </p>
-      )}
-      {engine === "whisper" && (
-        <p style={{ marginTop: 8 }}>
-          {modelPct === 100 ? (
-            "Speech model downloaded."
-          ) : (
-            <>
-              Whisper needs a one-time download of 40 to 77 MB (use Wi-Fi).{" "}
-              <button className="ghost" onClick={download} disabled={busy}>
-                {modelPct === null ? "Download now" : `Downloading ${modelPct}%`}
-              </button>
-            </>
-          )}
-        </p>
+      ) : (
+        <>
+        <label style={{ display: "block", marginTop: 16 }}>
+          Mic understands you with
+          <select value={engine} onChange={(e) => chooseEngine(e.target.value as MicEngine)} style={{ display: "block", marginTop: 6 }}>
+            <option value="phone">The browser&apos;s own recognizer (faster)</option>
+            <option value="whisper">Whisper on this device (best on computers)</option>
+          </select>
+        </label>
+        {whisperFailed && engine === "phone" && (
+          <p style={{ marginTop: 8 }}>
+            Whisper couldn&apos;t run on this device ({whisperFailed}), so the browser&apos;s recognizer is in use.{" "}
+            <button className="ghost" onClick={() => chooseEngine("whisper")} disabled={busy}>
+              Try Whisper again
+            </button>
+          </p>
+        )}
+        {engine === "whisper" && (
+          <p style={{ marginTop: 8 }}>
+            {modelPct === 100 ? (
+              "Speech model downloaded."
+            ) : (
+              <>
+                Whisper needs a one-time download of 40 to 77 MB (use Wi-Fi).{" "}
+                <button className="ghost" onClick={download} disabled={busy}>
+                  {modelPct === null ? "Download now" : `Downloading ${modelPct}%`}
+                </button>
+              </>
+            )}
+          </p>
+        )}
+        </>
       )}
     </div>
   );

@@ -72,6 +72,28 @@ export function splitSentences(text: string): string[] {
   return out.length ? out : [text];
 }
 
+export const isIOSDevice = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+
+/**
+ * Words a sentence doesn't end on: articles, prepositions, conjunctions and
+ * subject pronouns. When the last word heard is one of these, the learner is
+ * mid-sentence, so the turn waits longer before it ends.
+ */
+const DANGLING: Record<string, Set<string>> = {
+  fr: new Set(
+    "et mais ou donc car parce que qu qui quand si comme le la les l un une des du de d au aux à en dans sur sous avec pour par sans chez vers je j tu il elle on nous vous ils elles ce c ça mon ma mes ton ta tes son sa ses notre votre leur leurs très plus moins est suis ai a euh".split(" "),
+  ),
+  es: new Set(
+    "y e pero o u porque que quien cuando si como el la los las lo un una unos unas de del al a en con por para sin sobre entre hacia yo tú él ella nosotros vosotros ellos ellas mi mis tu tus su sus muy más menos es soy estoy he ha eh este".split(" "),
+  ),
+};
+
+export function endsMidSentence(text: string, bcp47: string): boolean {
+  const words = text.toLowerCase().normalize("NFC").match(/[\p{L}]+/gu);
+  if (!words?.length) return false;
+  return DANGLING[bcp47.split("-")[0]]?.has(words[words.length - 1]) ?? false;
+}
+
 /** Longest a single turn may keep the mic open. */
 const MAX_LISTEN_MS = 45_000;
 
@@ -85,11 +107,12 @@ export function micEngine(): MicEngine {
   const saved = localStorage.getItem(MIC_ENGINE_KEY);
   const hasPhone = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
   const canWhisper = typeof navigator.mediaDevices?.getUserMedia === "function";
+  // iPhone: always Apple's recognizer (Siri dictation). It's far more accurate in
+  // French and Spanish than the Whisper model an iPhone can fit, and running
+  // Whisper beside Echo's voice ran the page out of memory.
+  if (hasPhone && isIOSDevice()) return "phone";
   if (saved === "whisper" && canWhisper) return "whisper";
   if (hasPhone && (saved === "phone" || localStorage.getItem(WHISPER_FAILED_KEY))) return "phone";
-  // iPhone: Apple's recognizer (Siri dictation) is far more accurate in French and
-  // Spanish than the small Whisper model an iPhone has the memory for.
-  if (hasPhone && /iPhone|iPad|iPod/.test(navigator.userAgent)) return "phone";
   return canWhisper ? "whisper" : "phone";
 }
 
@@ -162,7 +185,9 @@ export class BrowserSpeechProvider implements SpeechProvider {
 
       const silenceMs = opts.silenceTimeoutMs ?? 2500;
 
-      const armSilenceTimer = (ms = silenceMs) => {
+      // A pause after "et", "mais", "je"... is someone thinking, not someone done.
+      const pauseFor = () => (endsMidSentence(joined(), opts.lang) ? Math.max(silenceMs * 1.8, 4500) : silenceMs);
+      const armSilenceTimer = (ms = pauseFor()) => {
         if (silenceTimer) clearTimeout(silenceTimer);
         silenceTimer = setTimeout(() => {
           // Turn is over. stop() lets pending results flush; abort() would drop them.

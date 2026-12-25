@@ -60,6 +60,13 @@ es_MX-ald-medium (63 MB) instead of es_MX-claude-high (114 MB). Don't switch Fre
 fr_FR-siwis-low: it has no nasal vowels. The mic waits longer when the last word heard can't end a
 sentence ("et", "de", "je"…; `endsMidSentence` in `lib/speech/browser.ts`).
 
+Later the same day: Progress page rebuilt with charts (14-day speaking bars, skill meters, ring,
+review accuracy; one hue per chart, table view under the bar chart). `motion` added for the path,
+Talk bubbles and Echo's halo, with `MotionConfig reducedMotion="user"` in Boot. Sound pairs and
+Core words judge single words with `lib/speech/match.ts` (sound keys, the recognizer's alternatives,
+near misses); Core words stops listening as soon as the word shows up. Tapping "Listening…" ends a
+turn on both screens.
+
 Tested in headless Chromium with a fake mic and mocked Claude replies: the tutor spoke, Whisper heard
 the full sentence, the tutor answered. Not yet confirmed on Alan's iPhone, and Apple's recognizer
 path can't be tested off-device.

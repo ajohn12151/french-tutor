@@ -9,6 +9,8 @@ export interface Transcript {
   confidence: number;
   /** Milliseconds of actual speech, used for the "hours spoken" metric. */
   durationMs: number;
+  /** Other readings the recognizer offered, where it gives them (single words mostly). */
+  alternatives?: string[];
 }
 
 export interface ListenOptions {

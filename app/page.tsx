@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { motion } from "motion/react";
 import { db } from "@/lib/db";
 import { getPack } from "@/lib/languages";
 import { talkGate } from "@/lib/gate";
@@ -23,7 +24,8 @@ const HELLO: Record<string, [string, string]> = {
 };
 
 /** Horizontal offsets that make the path wind like a river. */
-const WIND = ["0px", "54px", "78px", "54px", "0px", "-54px", "-78px", "-54px"];
+const WIND = [0, 54, 78, 54, 0, -54, -78, -54];
+const MotionLink = motion.create(Link);
 
 interface Step {
   href: string;
@@ -223,7 +225,13 @@ export default function Home() {
       <nav className="path" aria-label="Your path">
         {steps.map((s, i) => {
           const cls = `node ${s.locked ? "locked" : s.done ? "done" : s.color}${i === current ? " current" : ""}`;
-          const style = { "--x": WIND[i % WIND.length] } as React.CSSProperties;
+          // Each stop drops into place down the path, one after another.
+          const anim = {
+            style: { x: WIND[i % WIND.length] },
+            initial: { opacity: 0, y: 18, scale: 0.9 },
+            animate: { opacity: 1, y: 0, scale: 1 },
+            transition: { delay: 0.05 + i * 0.045, type: "spring" as const, stiffness: 320, damping: 22 },
+          };
           const body = (
             <>
               {i === current && <span className="here">Start here</span>}
@@ -234,13 +242,13 @@ export default function Home() {
             </>
           );
           return s.locked ? (
-            <div key={s.href} className={cls} style={style} aria-disabled="true">
+            <motion.div key={s.href} className={cls} {...anim} aria-disabled="true">
               {body}
-            </div>
+            </motion.div>
           ) : (
-            <Link key={s.href} href={s.href} className={cls} style={style}>
+            <MotionLink key={s.href} href={s.href} className={cls} {...anim}>
               {body}
-            </Link>
+            </MotionLink>
           );
         })}
       </nav>

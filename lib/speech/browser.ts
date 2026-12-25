@@ -172,12 +172,14 @@ export class BrowserSpeechProvider implements SpeechProvider {
       // `continuous` keeps the mic open across pauses; we decide when a turn is
       // over via our own silence timer rather than letting Chrome guess.
       rec.continuous = true;
-      rec.maxAlternatives = 1;
+      // More than one guess: for a single word, the right one is often second.
+      rec.maxAlternatives = 5;
 
       let finalText = ""; // this recognition session
       let earlier = ""; // sessions the browser ended on its own (see onend)
       const joined = () => [earlier, finalText].filter(Boolean).join(" ").trim();
       let bestConfidence = 0;
+      const alternatives = new Set<string>();
       let finishing = false; // we asked it to stop: onend really means done
       let speechStartedAt = 0;
       let settled = false;
@@ -239,6 +241,10 @@ export class BrowserSpeechProvider implements SpeechProvider {
           const piece = result[0].transcript.trim();
           if (piece) all = all ? `${all} ${piece}` : piece;
           if (result.isFinal) bestConfidence = Math.max(bestConfidence, result[0].confidence || 0);
+          for (let k = 1; k < result.length; k++) {
+            const alt = result[k]?.transcript.trim();
+            if (alt) alternatives.add(alt);
+          }
         }
         // A restarted session (see onend) starts a fresh list: keep what came before.
         finalText = all;
@@ -252,7 +258,7 @@ export class BrowserSpeechProvider implements SpeechProvider {
         // the user simply didn't say anything, or we stopped them on purpose.
         if (ev.error === "no-speech" || ev.error === "aborted") {
           if (ev.error === "no-speech" && !finishing && !joined()) return; // onend restarts it
-          settle({ text: joined(), confidence: bestConfidence, durationMs: 0 });
+          settle({ text: joined(), confidence: bestConfidence, durationMs: 0, alternatives: [...alternatives] });
           return;
         }
         if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
@@ -285,7 +291,7 @@ export class BrowserSpeechProvider implements SpeechProvider {
           }
         }
         const durationMs = speechStartedAt ? Math.round(performance.now() - speechStartedAt) : 0;
-        settle({ text: joined(), confidence: bestConfidence, durationMs });
+        settle({ text: joined(), confidence: bestConfidence, durationMs, alternatives: [...alternatives] });
       };
       this.finishRecognition = () => {
         finishing = true;

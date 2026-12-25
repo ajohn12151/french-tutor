@@ -1,5 +1,7 @@
 "use client";
 
+import { MotionConfig } from "motion/react";
+
 import { useEffect, useState } from "react";
 import { initDb } from "@/lib/db";
 import { pull, startSync } from "@/lib/sync";
@@ -88,7 +90,8 @@ export default function Boot({ children }: { children: React.ReactNode }) {
   return (
     <>
       {problem && <div className="banner error">{problem}</div>}
-      {children}
+      {/* motion follows the phone's Reduce Motion setting */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </>
   );
 }

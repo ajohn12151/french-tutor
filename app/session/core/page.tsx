@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { introduceToday, type CoreWord } from "@/lib/core-vocab";
-import { ratingFromSpokenAnswer, Rating } from "@/lib/srs";
+import { soundsLike } from "@/lib/speech/match";
 import { logRound } from "@/lib/xp";
 import Echo, { type Mood } from "@/app/Echo";
 import { BackButton, Bar, Confetti } from "@/app/Lesson";
@@ -59,8 +59,15 @@ export default function CoreLesson() {
     setError(null);
     setBusy("listening");
     try {
-      const t = await speech.listen({ lang: lang(), silenceTimeoutMs: 1500 });
-      const ok = ratingFromSpokenAnswer(t.text, word.word) >= Rating.Good;
+      // Done the moment the recognizer shows the word: no waiting for silence.
+      const t = await speech.listen({
+        lang: lang(),
+        silenceTimeoutMs: 1000,
+        onPartial: (p) => {
+          if (soundsLike(p, word.word, lang())) speech.finish?.();
+        },
+      });
+      const ok = soundsLike([t.text, ...(t.alternatives ?? [])], word.word, lang());
       setHeard({ text: t.text, ok });
       if (ok) setSaid((s) => new Set(s).add(index));
     } catch (err) {
@@ -195,8 +202,8 @@ export default function CoreLesson() {
           </p>
           <div className="row">
             {speech.canListen && (
-              <button className="ghost listen" style={{ flex: 1 }} onClick={say} disabled={busy !== null}>
-                <Mic /> {busy === "listening" ? "Listening…" : "Again"}
+              <button className="ghost listen" style={{ flex: 1 }} onClick={busy === "listening" ? () => speech.finish?.() : say} disabled={busy === "playing"}>
+                <Mic /> {busy === "listening" ? "Listening… tap when done" : "Again"}
               </button>
             )}
             <button className={heard?.ok ? "go" : "wrong"} style={{ flex: 1.4 }} onClick={next}>
@@ -207,8 +214,12 @@ export default function CoreLesson() {
       ) : (
         <div className="actions">
           {speech.canListen && (
-            <button className="primary listen" onClick={say} disabled={busy !== null}>
-              <Mic /> {busy === "listening" ? "Listening…" : "Say it"}
+            <button
+              className="primary listen"
+              onClick={busy === "listening" ? () => speech.finish?.() : say}
+              disabled={busy === "playing"}
+            >
+              <Mic /> {busy === "listening" ? "Listening… tap when done" : "Say it"}
             </button>
           )}
           <button className="quiet" onClick={next}>

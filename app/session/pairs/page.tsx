@@ -8,6 +8,7 @@ import { getPack } from "@/lib/languages";
 import { addCard } from "@/lib/srs";
 import { minimalPairs, whichWordHeard, type MinimalPair } from "@/lib/pairs";
 import { logRound } from "@/lib/xp";
+import { closerOf } from "@/lib/speech/match";
 import { BackButton, Bar, Confetti } from "@/app/Lesson";
 import Echo, { type Mood } from "@/app/Echo";
 import { Check, Close, Mic, Speaker } from "@/app/icons";
@@ -89,8 +90,13 @@ export default function PairsDrill() {
     setError(null);
     setBusy("listening");
     try {
-      const t = await speech.listen({ lang: lang(), silenceTimeoutMs: 1500 });
-      const side = whichWordHeard(t.text, pair);
+      // A short pause ends it. Not the instant a word shows up: in plein/pleine
+      // or an/âne the shorter word appears first while you're still saying the longer one.
+      const t = await speech.listen({ lang: lang(), silenceTimeoutMs: 900 });
+      const guesses = [t.text, ...(t.alternatives ?? [])];
+      // Exact word first (in any of the recognizer's guesses), then the nearer-sounding one.
+      const side =
+        guesses.map((g) => whichWordHeard(g, pair)).find(Boolean) ?? closerOf(guesses, pair.a.word, pair.b.word, lang());
       setHeard({ text: t.text, side });
       const ok = side === played;
       if (!saidScored.current.has(index)) {
@@ -254,8 +260,8 @@ export default function PairsDrill() {
           </p>
           <div className="row">
             {speech.canListen && (
-              <button className="ghost listen" style={{ flex: 1 }} onClick={say} disabled={busy !== null}>
-                <Mic /> {busy === "listening" ? "Listening…" : "Say it"}
+              <button className="ghost listen" style={{ flex: 1 }} onClick={busy === "listening" ? () => speech.finish?.() : say} disabled={busy === "playing"}>
+                <Mic /> {busy === "listening" ? "Listening… tap when done" : "Say it"}
               </button>
             )}
             <button className={right ? "go" : "wrong"} style={{ flex: 1.4 }} onClick={next}>

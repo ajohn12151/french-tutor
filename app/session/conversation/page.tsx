@@ -4,6 +4,7 @@ import { activePack } from "@/lib/store";
 import { apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { getSpeech, waitForVoices } from "@/lib/speech";
 import { useVoiceLoop, type ScenarioFraming } from "@/lib/useVoiceLoop";
 import Echo, { type Mood } from "@/app/Echo";
@@ -139,9 +140,16 @@ export default function ConversationPage() {
       <div className="convo">
         <div className="turns" ref={scrollRef}>
           {loop.turns.map((t, i) => (
-            <div key={i} className={`turn ${t.role}`}>
+            <motion.div
+              key={i}
+              className={`turn ${t.role}`}
+              initial={{ opacity: 0, y: 14, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 380, damping: 26 }}
+              style={{ transformOrigin: t.role === "tutor" ? "bottom left" : "bottom right" }}
+            >
               {t.text}
-            </div>
+            </motion.div>
           ))}
           {loop.interim && <div className="turn learner interim">{loop.interim}</div>}
         </div>
@@ -153,6 +161,23 @@ export default function ConversationPage() {
             disabled={phase === "boot" || phase === "thinking"}
             aria-label={phase === "listening" ? "I'm done talking" : phase === "tutor" ? "Pause" : "Resume conversation"}
           >
+            {/* a soft halo in the voice's colour: breathing while it listens, steady while it talks */}
+            <AnimatePresence>
+              {(phase === "listening" || phase === "tutor") && (
+                <motion.span
+                  key={phase}
+                  className={`halo ${phase}`}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={
+                    phase === "listening"
+                      ? { opacity: [0.35, 0.8, 0.35], scale: loop.interim ? [1.02, 1.16, 1.02] : [0.96, 1.06, 0.96] }
+                      : { opacity: 0.45, scale: [1, 1.04, 1] }
+                  }
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ repeat: Infinity, duration: loop.interim ? 0.9 : 1.8, ease: "easeInOut" }}
+                />
+              )}
+            </AnimatePresence>
             <Echo mood={mood} />
           </button>
 

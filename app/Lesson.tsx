@@ -57,11 +57,29 @@ export function Confetti() {
 export function VoiceCheck() {
   const lang = activePack().bcp47;
   const [state, setState] = useState(() => voiceState(lang));
+  const [problem, setProblem] = useState<string | null>(null);
   useEffect(() => {
     preloadVoice(lang);
     setState(voiceState(lang));
     return onVoiceState(() => setState(voiceState(lang)));
   }, [lang]);
+  useEffect(() => {
+    const on = (e: Event) => setProblem((e as CustomEvent<string>).detail);
+    const clear = () => setProblem(null);
+    window.addEventListener("tutor-voice-problem", on);
+    document.addEventListener("click", clear, true);
+    return () => {
+      window.removeEventListener("tutor-voice-problem", on);
+      document.removeEventListener("click", clear, true);
+    };
+  }, []);
+  if (problem) {
+    return (
+      <div className="banner warn" role="alert">
+        {problem}
+      </div>
+    );
+  }
   if (state.status === "loading" && state.pct < 100) {
     return (
       <div className="banner info voice-progress" role="status">

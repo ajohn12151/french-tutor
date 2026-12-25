@@ -118,6 +118,25 @@ export function preloadVoice(bcp47: string): void {
   getWorker().postMessage({ type: "load", voice: v });
 }
 
+/**
+ * Throw the voice engine away and start a fresh one. iPhone can kill a worker
+ * that runs short of memory without telling us, which leaves every line
+ * waiting forever; this is the way out.
+ */
+export function resetVoice(bcp47: string): void {
+  worker?.terminate();
+  worker = null;
+  const err = new Error("Echo's voice engine restarted");
+  pending.forEach((p) => p.reject(err));
+  pending.clear();
+  made.clear();
+  ready.clear();
+  progress.clear();
+  failed.clear();
+  notify();
+  preloadVoice(bcp47);
+}
+
 // Replaying a line (the "again" button, going back a card) shouldn't synthesize it twice.
 const made = new Map<string, Promise<string>>();
 const MAX_MADE = 60;
@@ -131,7 +150,23 @@ export function synthesize(bcp47: string, text: string, rate = 1): Promise<strin
   if (hit) return hit;
   const id = nextId++;
   const p = new Promise<string>((resolve, reject) => {
-    pending.set(id, { resolve, reject });
+    // A line takes about a second once the voice is loaded; the first download can take minutes.
+    const limit = ready.has(v) ? 20_000 : 180_000;
+    const timer = setTimeout(() => {
+      if (!pending.has(id)) return;
+      pending.delete(id);
+      reject(new Error("Echo's voice took too long"));
+    }, limit);
+    pending.set(id, {
+      resolve: (u: string) => {
+        clearTimeout(timer);
+        resolve(u);
+      },
+      reject: (e: Error) => {
+        clearTimeout(timer);
+        reject(e);
+      },
+    });
     getWorker().postMessage({ type: "speak", id, voice: v, text, rate });
   });
   made.set(key, p);

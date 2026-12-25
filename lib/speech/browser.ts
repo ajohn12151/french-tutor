@@ -9,7 +9,7 @@ import {
 } from "./types";
 import { recordedUrls } from "./audio";
 import { cancelWhisper, finishWhisper, listenWhisper, setAudioSession, unlockWhisperAudio } from "./whisper";
-import { hasPiperVoice, preloadVoice, synthesize, voiceState } from "./piper";
+import { hasPiperVoice, preloadVoice, resetVoice, synthesize, voiceState } from "./piper";
 
 let speechUnlocked = false;
 let playerUnlocked = false;
@@ -70,6 +70,11 @@ export function splitSentences(text: string): string[] {
     else out.push(piece);
   }
   return out.length ? out : [text];
+}
+
+/** Tell the screen Echo's voice failed, so it can say so instead of going quiet. */
+export function voiceProblem(message: string): void {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("tutor-voice-problem", { detail: message }));
 }
 
 export const isIOSDevice = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -172,8 +177,9 @@ export class BrowserSpeechProvider implements SpeechProvider {
       // `continuous` keeps the mic open across pauses; we decide when a turn is
       // over via our own silence timer rather than letting Chrome guess.
       rec.continuous = true;
-      // More than one guess: for a single word, the right one is often second.
-      rec.maxAlternatives = 5;
+      // One guess, as when Talk last worked well on iPhone. Single words are
+      // matched by sound instead (lib/speech/match.ts).
+      rec.maxAlternatives = 1;
 
       let finalText = ""; // this recognition session
       let earlier = ""; // sessions the browser ended on its own (see onend)
@@ -327,22 +333,31 @@ export class BrowserSpeechProvider implements SpeechProvider {
       if (state.status !== "failed" && (state.status === "ready" || !this.hasRealVoiceFor(opts.lang))) {
         preloadVoice(opts.lang);
         const token = (this.speakToken = {});
-        try {
-          // Sentence by sentence: the first one plays while the rest are still being generated.
-          const parts = splitSentences(text);
-          const urls = parts.map((t) => synthesize(opts.lang, t, opts.rate ?? 1));
-          urls.forEach((u) => u.catch(() => {}));
-          for (let i = 0; i < urls.length; i++) {
-            const url = await urls[i];
-            if (this.speakToken !== token) return; // cancelled while generating
-            await this.playClips([url], { ...opts, rate: 1, onStart: i === 0 ? opts.onStart : undefined });
+        const parts = splitSentences(text);
+        let played = 0;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            // Sentence by sentence: the first one plays while the rest are still being generated.
+            const urls = parts.slice(played).map((t) => synthesize(opts.lang, t, opts.rate ?? 1));
+            urls.forEach((u) => u.catch(() => {}));
+            for (let i = 0; i < urls.length; i++) {
+              const url = await urls[i];
+              if (this.speakToken !== token) return; // cancelled while generating
+              await this.playClips([url], { ...opts, rate: 1, onStart: played === 0 ? opts.onStart : undefined });
+              played++;
+              if (this.speakToken !== token) return;
+            }
+            return;
+          } catch (err) {
             if (this.speakToken !== token) return;
+            if (attempt === 0) {
+              resetVoice(opts.lang); // a dead or stuck engine: start a fresh one and try again
+              continue;
+            }
+            voiceProblem(`Echo's voice couldn't play (${err instanceof Error ? err.message : err}). Tap Echo to try again.`);
           }
-          return;
-        } catch {
-          if (this.speakToken !== token) return;
-          /* fall through to the system voice */
         }
+        if (!this.hasRealVoiceFor(opts.lang)) return; // no other voice to fall back on
       } else if (state.status !== "failed") {
         preloadVoice(opts.lang);
       }
@@ -456,7 +471,16 @@ export class BrowserSpeechProvider implements SpeechProvider {
               opts.onStart?.();
             }
           },
-          finish, // blocked or failed: never wedge the caller
+          (err: unknown) => {
+            // Blocked or failed: never wedge the caller, but say so instead of going quiet.
+            const name = err instanceof Error ? err.name : "";
+            voiceProblem(
+              name === "NotAllowedError"
+                ? "Your phone blocked Echo's voice until you tap. Tap Echo to hear it."
+                : "Echo's voice couldn't play. Check that your phone isn't on silent with the volume down.",
+            );
+            finish();
+          },
         );
       };
       el.onended = next;

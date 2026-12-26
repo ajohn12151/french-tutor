@@ -14,6 +14,11 @@ function sse(text){
 }
 const fakeRec = () => {
   window.__recLog=[];
+  // Safari's rule (WebCore DOMAudioSession / MediaSessionManagerCocoa): a type set on
+  // navigator.audioSession overrides the category even while the mic records, so
+  // "playback" means the mic records silence.
+  const sess={_t:'auto',get type(){return this._t},set type(v){this._t=v; window.__recLog.push('session='+v)}};
+  Object.defineProperty(navigator,'audioSession',{value:sess,configurable:true});
   window.__utter = window.__utter || [];
   class FakeRec {
     constructor(){ this.lang='';this.continuous=false;this.interimResults=false;this.maxAlternatives=1;this._t=[]; }
@@ -22,7 +27,8 @@ const fakeRec = () => {
       this._on=true; const me=this;
       // a person waits for the reply: a restart right after they spoke hears silence
       const soon = window.__lastSpoke && performance.now()-window.__lastSpoke < 4000;
-      const said = soon ? null : window.__utter.shift();
+      let said = soon ? null : window.__utter.shift();
+      if (said && navigator.audioSession.type==='playback') { window.__recLog.push('MUTED (session is playback): lost "'+said+'"'); said=null; }
       window.__recLog.push('start '+(said??'(nothing)')+' maxAlt='+this.maxAlternatives);
       const T=(ms,f)=>me._t.push(setTimeout(f,ms));
       if(!said){ T(5000,()=>{me.onerror?.({error:'no-speech'}); me._end();}); return; }
@@ -34,9 +40,10 @@ const fakeRec = () => {
         if(me.maxAlternatives>1) alts.push({transcript:text.toUpperCase(),confidence:0});
         const r=Object.assign(alts,{isFinal:fin}); return {resultIndex:0,results:[r]};
       };
-      words.forEach((_,i)=>T(800+i*220,()=>me.onresult?.(mk(i+1,false))));
+      const live=(f)=>()=>{ if(navigator.audioSession.type==='playback'){window.__recLog.push('MUTED mid-turn'); return;} f(); };
+      words.forEach((_,i)=>T(800+i*220,live(()=>me.onresult?.(mk(i+1,false)))));
       const done=800+words.length*220;
-      T(done+600,()=>{me.onresult?.(mk(words.length,true)); window.__lastSpoke=performance.now();});
+      T(done+600,live(()=>{me.onresult?.(mk(words.length,true)); window.__lastSpoke=performance.now();}));
       // Safari ends by itself about a second after you stop
       T(done+1500,()=>me._end());
     }

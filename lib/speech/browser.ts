@@ -38,9 +38,17 @@ const SILENCE =
  * silent switch doesn't mute the tutor. Later audio started by the app itself
  * (Talk reopening the mic, a reply arriving) then works too.
  */
+/**
+ * True while Apple's recognizer has the mic. Safari applies the page's audio
+ * session type even during recording: left on "playback", the mic records
+ * silence. So the mic sets "play-and-record" while open and nothing else may
+ * switch it back until it closes.
+ */
+let micOpen = false;
+
 export function unlockAudio(): void {
   if (typeof window === "undefined") return;
-  setAudioSession("playback");
+  if (!micOpen) setAudioSession("playback");
   unlockWhisperAudio();
   if (!playerUnlocked) {
     const el = player();
@@ -209,6 +217,8 @@ export class BrowserSpeechProvider implements SpeechProvider {
       };
 
       const cleanup = () => {
+        micOpen = false;
+        setAudioSession("playback"); // Echo's voice back to full volume, silent switch ignored
         if (silenceTimer) clearTimeout(silenceTimer);
         rec.onresult = null;
         rec.onerror = null;
@@ -309,18 +319,37 @@ export class BrowserSpeechProvider implements SpeechProvider {
       };
 
       const openedAt = performance.now();
-      try {
-        rec.start();
-        armSilenceTimer(Math.max(silenceMs, 6000)); // time to start talking, not a pause mid-sentence
-      } catch (err) {
-        fail(err instanceof Error ? err : new Error(String(err)));
+      // Open the mic the way Talk does, where it works: nothing playing, and the
+      // session switched to recording a moment before the recognizer starts.
+      // A tap can otherwise start it while a word is still playing on the same
+      // audio session, and Safari then records nothing.
+      micOpen = true;
+      this.stopClips?.();
+      player().pause();
+      if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        window.speechSynthesis.cancel();
       }
+      setAudioSession("play-and-record");
+      setTimeout(() => {
+        if (settled) return;
+        if (this.recognition !== rec) {
+          // cancelled before it started: Safari fires no events for that, so finish here
+          settle({ text: "", confidence: 0, durationMs: 0 });
+          return;
+        }
+        try {
+          rec.start();
+          armSilenceTimer(Math.max(silenceMs, 6000)); // time to start talking, not a pause mid-sentence
+        } catch (err) {
+          fail(err instanceof Error ? err : new Error(String(err)));
+        }
+      }, 150);
     });
   }
 
   async speak(text: string, opts: SpeakOptions): Promise<void> {
     if (!text.trim()) return;
-    setAudioSession("playback");
+    if (!micOpen) setAudioSession("playback");
     // Anything bundled plays from a pre-recorded file: works even when the
     // phone has no voice for the language.
     const urls = recordedUrls(opts.lang, text);

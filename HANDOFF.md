@@ -73,6 +73,13 @@ glow in their own colour, path stops as glossy orbs joined by a measured `PathLi
 a glass orb in Talk with a sticky mic dock. `scripts/ios-speech-test.cjs` runs every speaking and
 listening screen with a fake Safari recognizer; run it after any speech change.
 
+Mic on iPhone, Apple recognizer path: Safari applies navigator.audioSession.type even while
+recording (WebCore MediaSessionManagerCocoa: a category override beats the capture category), so
+"playback" there means the mic records silence. The recognizer now sets "play-and-record" while
+open (`micOpen` in browser.ts), stops any playing clip first and starts 150 ms later; nothing else
+switches the session back until it closes. This is why the tap-started screens (pairs, core words,
+review, sound check) heard nothing. The test harness enforces the same rule.
+
 Tested in headless Chromium with a fake mic and mocked Claude replies: the tutor spoke, Whisper heard
 the full sentence, the tutor answered. Not yet confirmed on Alan's iPhone, and Apple's recognizer
 path can't be tested off-device.

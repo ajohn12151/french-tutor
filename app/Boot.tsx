@@ -3,6 +3,7 @@
 import { MotionConfig } from "motion/react";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { initDb } from "@/lib/db";
 import { pull, startSync } from "@/lib/sync";
 import { unlockAudio } from "@/lib/speech";
@@ -26,6 +27,38 @@ export default function Boot({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [, rerender] = useState(0);
+
+  // Home Screen app: there's no browser back button, so a swipe in from the
+  // left edge goes back a screen (home if there's nowhere to go back to).
+  const router = useRouter();
+  const pathname = usePathname();
+  useEffect(() => {
+    if (pathname === "/") return;
+    let x0 = 0;
+    let y0 = 0;
+    let fromEdge = false;
+    const start = (e: TouchEvent) => {
+      const t = e.touches[0];
+      fromEdge = t.clientX < 28;
+      x0 = t.clientX;
+      y0 = t.clientY;
+    };
+    const end = (e: TouchEvent) => {
+      if (!fromEdge) return;
+      fromEdge = false;
+      const t = e.changedTouches[0];
+      if (t.clientX - x0 > 80 && Math.abs(t.clientY - y0) < 60) {
+        if (window.history.length > 1) router.back();
+        else router.push("/");
+      }
+    };
+    document.addEventListener("touchstart", start, { passive: true });
+    document.addEventListener("touchend", end, { passive: true });
+    return () => {
+      document.removeEventListener("touchstart", start);
+      document.removeEventListener("touchend", end);
+    };
+  }, [pathname, router]);
 
   // Any tap unlocks audio for later automatic playback and listening (iPhone needs this).
   useEffect(() => {
